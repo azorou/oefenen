@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oefenen – Niederländisch</title>
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="Alltags-Niederländisch für Deutschsprachige – offline, mit Sync.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/heute" aria-label="Start"><span class="logo">nl</span><span class="brand-name">oefenen</span></a>
+    <nav class="tabs" id="nav" aria-label="Hauptmenü">
+      <a href="#/heute" data-route="heute">Heute</a>
+      <a href="#/szenarien" data-route="szenarien">Szenarien</a>
+      <a href="#/ueben" data-route="ueben">Üben</a>
+      <a href="#/vokabeln" data-route="vokabeln">Vokabeln</a>
+      <a href="#/einstellungen" data-route="einstellungen">Mehr</a>
+    </nav>
+    <div class="status">
+      <span id="sync-pill" class="pill" title="Sync-Status">lokal</span>
+      <span id="xp-pill" class="pill pill-xp" title="XP · Streak">0 XP</span>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1" aria-live="polite"></main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p style="padding:2rem">Diese App benötigt JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

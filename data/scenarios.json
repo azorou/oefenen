@@ -1,0 +1,1012 @@
+{
+ "scenarios": [
+  {
+   "id": "cafe-bestellen",
+   "title": "Im Café bestellen",
+   "type": "dialog",
+   "level": "A1",
+   "intro": "Du betrittst ein Café in Amsterdam. Die Bedienung spricht dich an – du verstehst die Fragen und bestellst höflich.",
+   "phrases": [
+    {
+     "nl": "Een koffie, alstublieft.",
+     "de": "Einen Kaffee, bitte."
+    },
+    {
+     "nl": "Mag ik de kaart?",
+     "de": "Darf ich die Karte haben?"
+    },
+    {
+     "nl": "Kan ik pinnen?",
+     "de": "Kann ich mit Karte zahlen?"
+    },
+    {
+     "nl": "De rekening, alstublieft.",
+     "de": "Die Rechnung, bitte."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was fragt die Bedienung?",
+     "options": [
+      "Was darf es sein?",
+      "Wie geht es Ihnen?",
+      "Wo möchten Sie sitzen?",
+      "Wie spät ist es?"
+     ],
+     "short": "„Wat kan ik voor u doen?\" = „Was kann ich für Sie tun?\" – die übliche Bestell-Frage.",
+     "long": "Wortwörtlich: „wat\" = was, „kan ik\" = kann ich, „voor u doen\" = für Sie tun. „u\" ist die höfliche Anrede.",
+     "lesson": "politeness",
+     "hideContext": true,
+     "transcript_de": "Guten Tag, was kann ich für Sie tun?",
+     "audio": {
+      "id": "sc-cafe-bestellen-1",
+      "text": "Goedemiddag, wat kan ik voor u doen?"
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Bestelle höflich einen Kaffee (formell).",
+     "answer": "een koffie, alstublieft",
+     "accept": [
+      "een koffie alstublieft",
+      "een koffie, graag",
+      "een koffie graag",
+      "koffie, alstublieft"
+     ],
+     "short": "Formell sagt man „alstublieft\", locker „alsjeblieft\" oder einfach „graag\".",
+     "long": "„Een koffie, alstublieft\" ist die Standardform. „graag\" (gern) klingt freundlich und ist sehr häufig.",
+     "lesson": "politeness",
+     "sub": "Tipp: een + koffie + bitte"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was wird gefragt?",
+     "options": [
+      "Mit Milch und Zucker?",
+      "Zum Mitnehmen oder hier?",
+      "Groß oder klein?",
+      "Mit Eis?"
+     ],
+     "short": "„Met melk en suiker?\" = mit Milch und Zucker?",
+     "long": "met = mit, melk = Milch, suiker = Zucker (ui = œy, kein deutscher Laut).",
+     "lesson": "cat:Urlaub/Bestellen",
+     "hideContext": true,
+     "transcript_de": "Mit Milch und Zucker?",
+     "audio": {
+      "id": "sc-cafe-bestellen-3",
+      "text": "Met melk en suiker?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie viel sollst du zahlen?",
+     "options": [
+      "3,50 €",
+      "3,15 €",
+      "13,50 €",
+      "5,30 €"
+     ],
+     "short": "„drie euro vijftig\" = 3,50 €. Bei Preisen sagt man erst Euro, dann die Cent-Zahl.",
+     "long": "vijftig (50) und vijftien (15) werden oft verwechselt: -tig endet auf „-əx\", -tien auf „-in\" und ist betont.",
+     "lesson": "numbers",
+     "hideContext": true,
+     "transcript_de": "Das macht dann 3,50 Euro.",
+     "audio": {
+      "id": "sc-cafe-bestellen-4",
+      "text": "Dat is dan drie euro vijftig."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Du willst mit Karte zahlen. Was sagst du?",
+     "options": [
+      "Kan ik pinnen?",
+      "Mag ik de kaart?",
+      "Heeft u contant?",
+      "Is er korting?"
+     ],
+     "short": "„pinnen\" = mit Karte zahlen. „De kaart\" wäre die Speisekarte!",
+     "long": "In den Niederlanden zahlt man fast überall mit Debitkarte – „Kan ik pinnen?\" ist die gängige Frage.",
+     "lesson": "cat:Urlaub/Bestellen",
+     "context": "Du hast kein Bargeld dabei."
+    }
+   ]
+  },
+  {
+   "id": "restaurant-reservieren",
+   "title": "Tisch reservieren & Allergien",
+   "type": "dialog",
+   "level": "A2",
+   "intro": "Abends im Restaurant: Reservierung, Nachfragen zur Karte und Hinweise zu Allergien.",
+   "phrases": [
+    {
+     "nl": "Ik heb gereserveerd.",
+     "de": "Ich habe reserviert."
+    },
+    {
+     "nl": "Een tafel voor vier, graag.",
+     "de": "Einen Tisch für vier, bitte."
+    },
+    {
+     "nl": "Ik heb een allergie voor noten.",
+     "de": "Ich habe eine Nussallergie."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was fragt der Kellner?",
+     "options": [
+      "Haben Sie reserviert?",
+      "Haben Sie bestellt?",
+      "Haben Sie bezahlt?",
+      "Haben Sie Hunger?"
+     ],
+     "short": "„Hebt u gereserveerd?\" = Haben Sie reserviert? (gereserveerd = Partizip von reserveren).",
+     "long": "Das Partizip beginnt mit „ge-\" wie im Deutschen: gereserveerd, besteld, betaald.",
+     "lesson": "politeness",
+     "hideContext": true,
+     "transcript_de": "Guten Abend. Haben Sie reserviert?",
+     "audio": {
+      "id": "sc-restaurant-reservieren-1",
+      "text": "Goedenavond. Hebt u gereserveerd?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie viele Personen?",
+     "options": [
+      "Vier",
+      "Vierzehn",
+      "Vierzig",
+      "Zwei"
+     ],
+     "short": "„voor vier personen\" = für vier Personen.",
+     "long": "vier (4) – veertien (14) – veertig (40): auf die Endungen achten.",
+     "lesson": "numbers",
+     "hideContext": true,
+     "transcript_de": "Ja, ein Tisch für vier Personen, das geht.",
+     "audio": {
+      "id": "sc-restaurant-reservieren-2",
+      "text": "Ja, een tafel voor vier personen, dat kan."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sag: „Ich habe eine Allergie gegen Nüsse.\"",
+     "answer": "ik heb een allergie voor noten",
+     "accept": [
+      "ik heb een notenallergie",
+      "ik ben allergisch voor noten",
+      "ik ben allergisch voor noten"
+     ],
+     "short": "Auf Niederländisch: „allergie voor\" (nicht „gegen\").",
+     "long": "„voor\" steht hier wie „für\". Alternativ: „Ik ben allergisch voor noten\".",
+     "lesson": "cat:Urlaub/Bestellen"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „Nog iets erbij?\"",
+     "options": [
+      "Noch etwas dazu?",
+      "Noch einmal bitte?",
+      "Wie war das Essen?",
+      "Zahlen Sie bar?"
+     ],
+     "short": "„Nog iets erbij?\" = Möchten Sie noch etwas dazu? (nog = noch, erbij = dazu).",
+     "long": "„erbij\" = „dabei/dazu\"; sehr typisch beim Bestellen und an der Kasse.",
+     "lesson": "cat:Urlaub/Bestellen",
+     "hideContext": true,
+     "transcript_de": "Noch etwas dazu?",
+     "audio": {
+      "id": "sc-restaurant-reservieren-4",
+      "text": "Nog iets erbij?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bakker-supermarkt",
+   "title": "Bäcker & Supermarkt",
+   "type": "dialog",
+   "level": "A2",
+   "intro": "Einkaufen: Mengen, Preise, Rückfragen an der Kasse.",
+   "phrases": [
+    {
+     "nl": "Een half brood, graag.",
+     "de": "Ein halbes Brot, bitte."
+    },
+    {
+     "nl": "Wilt u een tasje?",
+     "de": "Möchten Sie eine Tüte?"
+    },
+    {
+     "nl": "Heeft u een bonuskaart?",
+     "de": "Haben Sie eine Bonuskarte?"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was möchte die Kundin kaufen?",
+     "options": [
+      "Ein halbes Brot",
+      "Zwei Brote",
+      "Ein Brötchen",
+      "Einen Kuchen"
+     ],
+     "short": "„een half brood\" = ein halbes Brot (half = halb, brood = Brot).",
+     "long": "Vorsicht bei Uhrzeiten: „half vier\" = 3:30 Uhr – hier aber einfach „halb\".",
+     "lesson": "cat:Urlaub/Bestellen",
+     "hideContext": true,
+     "transcript_de": "Ein halbes Brot, bitte, und zwei Käsebrötchen.",
+     "audio": {
+      "id": "sc-bakker-supermarkt-1",
+      "text": "Een half brood, graag, en twee broodjes kaas."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was fragt die Kassiererin?",
+     "options": [
+      "Möchten Sie eine Tüte?",
+      "Brauchen Sie die Quittung?",
+      "Wollen Sie bar zahlen?",
+      "Sind Sie Kunde?"
+     ],
+     "short": "„Wilt u een tasje?\" = Möchten Sie eine Tüte? („tas\" + „-je\" = kleine Tasche).",
+     "long": "Das Suffix „-je\" ist die Verkleinerung (wie -chen): broodje, tasje, kopje.",
+     "lesson": "cat:Urlaub/Bestellen",
+     "hideContext": true,
+     "transcript_de": "Möchten Sie eine Tüte?",
+     "audio": {
+      "id": "sc-bakker-supermarkt-2",
+      "text": "Wilt u een tasje?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie viel kostet es insgesamt?",
+     "options": [
+      "2,90 €",
+      "2,19 €",
+      "12,90 €",
+      "9,20 €"
+     ],
+     "short": "„twee euro negentig\" = 2,90 €.",
+     "long": "negen (9) klingt ähnlich wie „neh-chen\"; negentig = 90.",
+     "lesson": "numbers",
+     "hideContext": true,
+     "transcript_de": "Das macht dann 2,90 Euro.",
+     "audio": {
+      "id": "sc-bakker-supermarkt-3",
+      "text": "Dat is dan twee euro negentig."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „Houdbaar tot 12-05\"?",
+     "options": [
+      "Haltbar bis 12. Mai",
+      "Gekauft am 12. Mai",
+      "Geöffnet bis 12 Uhr",
+      "Gültig ab 12. Mai"
+     ],
+     "short": "„houdbaar tot\" = haltbar bis (Mindesthaltbarkeitsdatum).",
+     "long": "Niederländisches Datum: Tag-Monat. 12-05 = 12. Mai.",
+     "lesson": "signs",
+     "context": "Houdbaar tot 12-05\nKoel bewaren"
+    }
+   ]
+  },
+  {
+   "id": "veerboot-boarding",
+   "title": "Fähre: Boarding & Decks",
+   "type": "announcement",
+   "level": "A2",
+   "intro": "Du bist am Fährhafen. Die Durchsagen kommen schnell – du achtest auf Zahlen, Decks und Zeiten.",
+   "phrases": [
+    {
+     "nl": "Geachte passagiers",
+     "de": "Sehr geehrte Fahrgäste"
+    },
+    {
+     "nl": "U kunt nu instappen.",
+     "de": "Sie können jetzt einsteigen."
+    },
+    {
+     "nl": "Het restaurant is op dek vijf.",
+     "de": "Das Restaurant ist auf Deck fünf."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was wird angekündigt?",
+     "options": [
+      "Abfahrt in zehn Minuten – bitte an Bord gehen",
+      "Das Schiff hat zehn Minuten Verspätung",
+      "Das Restaurant öffnet in zehn Minuten",
+      "Alle Fahrzeuge müssen das Schiff verlassen"
+     ],
+     "short": "„Wij vertrekken over tien minuten\" = Wir fahren in zehn Minuten ab. „over\" = in (zeitlich).",
+     "long": "„aan boord gaan\" = an Bord gehen. Das Verb „worden verzocht\" = werden gebeten (formell).",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Sehr geehrte Fahrgäste, wir fahren in zehn Minuten ab. Alle Fahrgäste werden gebeten, an Bord zu gehen.",
+     "audio": {
+      "id": "sc-veerboot-boarding-1",
+      "text": "Geachte passagiers, wij vertrekken over tien minuten. Alle passagiers worden verzocht aan boord te gaan."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wo ist das Restaurant?",
+     "options": [
+      "Auf Deck 5, oben",
+      "Auf Deck 5, unter Deck",
+      "Auf Deck 1, oben",
+      "Im Hafengebäude"
+     ],
+     "short": "„bovendeks\" = oben an Deck, „benedendeks\" = unter Deck.",
+     "long": "boven = oben, beneden = unten. Beide Wörter enden auf „-deks\" (Genitiv von „dek\").",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Das Restaurant befindet sich auf Deck fünf, oben an Deck.",
+     "audio": {
+      "id": "sc-veerboot-boarding-2",
+      "text": "Het restaurant bevindt zich op dek vijf, bovendeks."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie lange verzögert sich die Überfahrt?",
+     "options": [
+      "Etwa 20 Minuten, wegen einer Störung",
+      "Sie wird gestrichen",
+      "Etwa 12 Minuten früher",
+      "Etwa 20 Minuten früher"
+     ],
+     "short": "„vertraging\" = Verspätung; „twintig\" = 20; „storing\" = Störung.",
+     "long": "twaalf (12) vs. twintig (20): twaalf beginnt mit tw-aa, twintig hat ein kurzes „i\".",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Wegen einer Störung hat die Überfahrt etwa zwanzig Minuten Verspätung.",
+     "audio": {
+      "id": "sc-veerboot-boarding-3",
+      "text": "Wegens een storing heeft de overtocht ongeveer twintig minuten vertraging."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet das für dich?",
+     "options": [
+      "Du kommst nicht mehr zu deinem Auto",
+      "Du musst dein Auto umparken",
+      "Die Autodecks öffnen jetzt",
+      "Du darfst zum Auto zurück"
+     ],
+     "short": "„worden gesloten\" = werden geschlossen; „niet meer\" = nicht mehr.",
+     "long": "„u kunt niet meer naar uw auto\" = Sie können nicht mehr zu Ihrem Auto.",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Achtung, die Autodecks werden jetzt geschlossen. Sie können nicht mehr zu Ihrem Auto.",
+     "audio": {
+      "id": "sc-veerboot-boarding-4",
+      "text": "Let op, de autodekken worden nu gesloten. U kunt niet meer naar uw auto."
+     }
+    }
+   ]
+  },
+  {
+   "id": "veerboot-aankomst",
+   "title": "Fähre: Ankunft & Ausstieg",
+   "type": "announcement",
+   "level": "A2",
+   "intro": "Kurz vor der Ankunft: Anweisungen zu Gepäck, Ausgängen und Sicherheit.",
+   "phrases": [
+    {
+     "nl": "Wij naderen de haven.",
+     "de": "Wir nähern uns dem Hafen."
+    },
+    {
+     "nl": "Uitstappen via dek vier.",
+     "de": "Aussteigen über Deck vier."
+    },
+    {
+     "nl": "Vergeet uw bagage niet.",
+     "de": "Vergessen Sie Ihr Gepäck nicht."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was geschieht gerade?",
+     "options": [
+      "Das Schiff nähert sich dem Hafen",
+      "Das Schiff verlässt den Hafen",
+      "Das Schiff hat eine Panne",
+      "Es gibt Frühstück"
+     ],
+     "short": "„naderen\" = sich nähern; „de haven\" = Hafen.",
+     "long": "„wij naderen de haven\" – ähnlich „nahen\".",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Wir nähern uns dem Hafen von Hoek van Holland. Nehmen Sie bitte Ihr Gepäck mit.",
+     "audio": {
+      "id": "sc-veerboot-aankomst-1",
+      "text": "Wij naderen de haven van Hoek van Holland. Wilt u uw bagage meenemen?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Über welches Deck steigst du aus?",
+     "options": [
+      "Deck 4",
+      "Deck 14",
+      "Deck 40",
+      "Deck 2"
+     ],
+     "short": "„dek vier\" = Deck 4.",
+     "long": "Bei Zahlen immer die Endung hören: vier / veertien / veertig.",
+     "lesson": "numbers",
+     "hideContext": true,
+     "transcript_de": "Fußgänger können über Deck vier aussteigen.",
+     "audio": {
+      "id": "sc-veerboot-aankomst-2",
+      "text": "Voetgangers kunnen uitstappen via dek vier."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wohin gehst du, wenn du „links\" hörst?",
+     "options": [
+      "Zur linken Seite",
+      "Zur rechten Seite",
+      "Geradeaus",
+      "Nach unten"
+     ],
+     "short": "„links\" = links, „rechts\" = rechts, „rechtdoor\" = geradeaus.",
+     "long": "Gleiche Wörter wie im Deutschen – aber „rechtdoor\" nicht mit „rechts\" verwechseln.",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Der Ausgang ist auf der linken Seite des Schiffes.",
+     "audio": {
+      "id": "sc-veerboot-aankomst-3",
+      "text": "De uitgang is aan de linkerkant van het schip."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wo liegt die Rettungsweste?",
+     "options": [
+      "Unter deinem Sitz",
+      "Im Restaurant",
+      "Beim Ausgang",
+      "Im Auto"
+     ],
+     "short": "„reddingsvest\" = Rettungsweste; „onder uw stoel\" = unter Ihrem Sitz.",
+     "long": "onder = unter, stoel = Stuhl/Sitz.",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Die Rettungswesten befinden sich unter Ihrem Sitz.",
+     "audio": {
+      "id": "sc-veerboot-aankomst-4",
+      "text": "De reddingsvesten bevinden zich onder uw stoel."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trein-durchsagen",
+   "title": "Bahnhof: Zug-Durchsagen",
+   "type": "announcement",
+   "level": "A2",
+   "intro": "Gleise, Uhrzeiten, Verspätungen und Umsteigen – typische Durchsagen auf NS-Bahnhöfen.",
+   "phrases": [
+    {
+     "nl": "Spoor vijf",
+     "de": "Gleis fünf"
+    },
+    {
+     "nl": "Vijf voor half vier",
+     "de": "15:25 Uhr"
+    },
+    {
+     "nl": "Deze trein is geannuleerd.",
+     "de": "Dieser Zug ist gestrichen."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was hat sich geändert?",
+     "options": [
+      "Gleis 5 statt Gleis 3",
+      "Gleis 3 statt Gleis 5",
+      "Der Zug fällt aus",
+      "Der Zug ist 5 Minuten später"
+     ],
+     "short": "„in plaats van\" = anstelle von. Neu: spoor vijf.",
+     "long": "Gleise heißen „spoor\" (oder „perron\" für den Bahnsteig).",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Der Intercity nach Amsterdam fährt heute von Gleis fünf statt Gleis drei ab.",
+     "audio": {
+      "id": "sc-trein-durchsagen-1",
+      "text": "De intercity naar Amsterdam vertrekt vandaag van spoor vijf, in plaats van spoor drie."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wann fährt der Zug?",
+     "options": [
+      "15:25 Uhr",
+      "15:35 Uhr",
+      "16:25 Uhr",
+      "03:55 Uhr"
+     ],
+     "short": "„vijf voor half vier\" = fünf vor halb vier = 15:25.",
+     "long": "Niederländisch zählt zur halben Stunde hin – „half vier\" = 3:30, wie im Deutschen. „voor half\" = vor halb, „over half\" = nach halb.",
+     "lesson": "time",
+     "hideContext": true,
+     "transcript_de": "Der Zug nach Utrecht fährt um fünf vor halb vier ab.",
+     "audio": {
+      "id": "sc-trein-durchsagen-2",
+      "text": "De trein naar Utrecht vertrekt om vijf voor half vier."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet die Durchsage?",
+     "options": [
+      "Der Zug fällt aus",
+      "Der Zug hat Verspätung",
+      "Der Zug fährt von einem anderen Gleis",
+      "Der Zug ist ausgebucht"
+     ],
+     "short": "„geannuleerd\" = gestrichen/annulliert.",
+     "long": "Nach „geannuleerd\" kommt oft: „Reizigers worden verzocht...\" = Reisende werden gebeten …",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Dieser Zug ist gestrichen. Reisende nach Leiden können den nächsten Zug nehmen.",
+     "audio": {
+      "id": "sc-trein-durchsagen-3",
+      "text": "Deze trein is geannuleerd. Reizigers naar Leiden kunnen de volgende trein nemen."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was musst du tun?",
+     "options": [
+      "In Amersfoort umsteigen",
+      "In Amersfoort aussteigen und warten",
+      "Den Zug wechseln, wenn er hält",
+      "Nach Utrecht fahren"
+     ],
+     "short": "„overstappen\" = umsteigen; „in Amersfoort\" = Ort.",
+     "long": "„over\" bedeutet hier „um-/hinüber\": overstappen, overlopen (hinübergehen).",
+     "lesson": "announcements",
+     "hideContext": true,
+     "transcript_de": "Reisende nach Zwolle müssen in Amersfoort umsteigen.",
+     "audio": {
+      "id": "sc-trein-durchsagen-4",
+      "text": "Reizigers naar Zwolle moeten overstappen in Amersfoort."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bahnhof-schilder",
+   "title": "Bahnhof: Schilder lesen",
+   "type": "sign",
+   "level": "A1",
+   "intro": "Schilder, Hinweise und kurze Texte am Bahnhof. Lies genau – ohne Audio.",
+   "phrases": [
+    {
+     "nl": "Uitgang",
+     "de": "Ausgang"
+    },
+    {
+     "nl": "Fietsenstalling",
+     "de": "Fahrradparkhaus"
+    },
+    {
+     "nl": "Geen toegang",
+     "de": "Kein Zutritt"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Du willst zu Gleis 2. Wohin gehst du?",
+     "options": [
+      "Geradeaus",
+      "Nach rechts",
+      "Nach links",
+      "Du nimmst den Ausgang"
+     ],
+     "short": "„↑ Perron 1–4\" zeigt geradeaus.",
+     "long": "Pfeil nach oben = geradeaus; Perron = Bahnsteig.",
+     "lesson": "signs",
+     "context": "UITGANG →\nPERRON 1–4 ↑\nFIETSENSTALLING ←"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeuten diese Hinweise?",
+     "options": [
+      "Rauchen verboten; Zutritt nur für Befugte",
+      "Rauchen erlaubt; Zutritt frei",
+      "Nicht stören; Zutritt frei",
+      "Notausgang; nicht blockieren"
+     ],
+     "short": "„niet roken\" = nicht rauchen; „toegang verboten\" = Zutritt verboten.",
+     "long": "„onbevoegden\" = Unbefugte (on- = un-, bevoegd = befugt).",
+     "lesson": "signs",
+     "context": "NIET ROKEN\nTOEGANG VERBODEN VOOR ONBEVOEGDEN"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was sagt dieses Schild?",
+     "options": [
+      "Aufzug außer Betrieb – bitte Treppe nehmen",
+      "Aufzug nur im Erdgeschoss",
+      "Treppe gesperrt",
+      "Aufzug nur für Rollstühle"
+     ],
+     "short": "„buiten gebruik\" = außer Betrieb; „de trap\" = Treppe.",
+     "long": "„buiten\" = außerhalb; „gebruik\" = Gebrauch.",
+     "lesson": "signs",
+     "context": "Deze lift is buiten gebruik.\nGebruik de trap."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Auf der Tür steht TREKKEN. Was tust du?",
+     "options": [
+      "Ziehen",
+      "Drücken",
+      "Klingeln",
+      "Klopfen"
+     ],
+     "short": "„trekken\" = ziehen, „duwen\" = drücken.",
+     "long": "trekken ≈ „Trecker/ziehen\".",
+     "lesson": "signs",
+     "context": "TREKKEN"
+    }
+   ]
+  },
+  {
+   "id": "supermarkt-etiketten",
+   "title": "Supermarkt: Etiketten & Angebote",
+   "type": "sign",
+   "level": "A2",
+   "intro": "Verpackungstexte und Aktionsschilder – oft wichtig bei Allergien und Haltbarkeit.",
+   "phrases": [
+    {
+     "nl": "Koel bewaren",
+     "de": "Kühl aufbewahren"
+    },
+    {
+     "nl": "Bevat sporen van noten",
+     "de": "Kann Spuren von Nüssen enthalten"
+    },
+    {
+     "nl": "Statiegeld",
+     "de": "Pfand"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Wie lagerst du das Produkt?",
+     "options": [
+      "Kühl, höchstens 7 °C",
+      "Warm lagern",
+      "Gefroren",
+      "Bei Raumtemperatur ohne Limit"
+     ],
+     "short": "„koel bewaren\" = kühl aufbewahren.",
+     "long": "„max.\" = maximal; „°C\" = Celsius.",
+     "lesson": "signs",
+     "context": "Koel bewaren (max. 7 °C)\nHoudbaar tot: zie bovenkant"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „1+1 gratis\"?",
+     "options": [
+      "Zwei zum Preis von einem",
+      "Eins kostet doppelt",
+      "Nur eins ist gratis, nicht beide",
+      "Pfand ist gratis"
+     ],
+     "short": "„1+1 gratis\" = beim Kauf von einem gibt es eines gratis dazu.",
+     "long": "Weitere Muster: „2e halve prijs\" = zweites zum halben Preis.",
+     "lesson": "signs",
+     "context": "AANBIEDING!\n1+1 gratis"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Warum ist dieser Hinweis wichtig bei einer Nussallergie?",
+     "options": [
+      "Kann Spuren von Nüssen enthalten",
+      "Enthält garantiert keine Nüsse",
+      "Nur für Kinder geeignet",
+      "Nüsse sind Hauptbestandteil"
+     ],
+     "short": "„bevat sporen van\" = kann/enthält Spuren von.",
+     "long": "„noten\" = Nüsse; „pinda's\" = Erdnüsse.",
+     "lesson": "signs",
+     "context": "Bevat sporen van noten en melk."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „Statiegeld € 0,25\"?",
+     "options": [
+      "25 Cent Pfand pro Flasche",
+      "25 Cent Rabatt",
+      "25 Cent Preis pro Liter",
+      "25 Cent Gebühr für die Tüte"
+     ],
+     "short": "„statiegeld\" = Pfand.",
+     "long": "Pfandflaschen gibst du im Supermarkt am Automaten zurück.",
+     "lesson": "signs",
+     "context": "Fles met statiegeld € 0,25"
+    }
+   ]
+  },
+  {
+   "id": "podcast-tempo",
+   "title": "Podcast: Tempo & Füllwörter",
+   "type": "podcast",
+   "level": "A2",
+   "intro": "Echtes, schnelles Niederländisch: Füllwörter, verschluckte Silben, Redewendungen.",
+   "phrases": [
+    {
+     "nl": "Eigenlijk vind ik het best lastig.",
+     "de": "Eigentlich finde ich es ziemlich schwierig."
+    },
+    {
+     "nl": "Weet je, zeg maar…",
+     "de": "Weißt du, sozusagen …"
+    },
+    {
+     "nl": "'t is niet zo erg, hè?",
+     "de": "Es ist nicht so schlimm, oder?"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was findet die Sprecherin schwierig?",
+     "options": [
+      "Dass alle schnell sprechen und Silben verschlucken",
+      "Dass die Grammatik kompliziert ist",
+      "Dass es keine Untertitel gibt",
+      "Dass die Leute zu leise sprechen"
+     ],
+     "short": "„slikken\" = schlucken; „halve woorden inslikken\" = Wörter halb verschlucken.",
+     "long": "Füllwörter wie „eigenlijk\", „gewoon\", „best\", „weet je\" haben kaum Inhalt – sie helfen beim Hörrhythmus.",
+     "lesson": "spoken",
+     "hideContext": true,
+     "transcript_de": "Na, eigentlich finde ich es einfach ziemlich schwierig, weißt du. Sie sprechen so schnell, sie verschlucken fast die Hälfte der Wörter.",
+     "audio": {
+      "id": "sc-podcast-tempo-1",
+      "text": "Nou, eigenlijk vind ik het gewoon best lastig, weet je. Ze praten zo snel, ze slikken bijna de helft van de woorden in."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was macht der Sprecher zuerst?",
+     "options": [
+      "Kaffee trinken",
+      "Einkaufen gehen",
+      "Zum Bäcker gehen",
+      "Den Zug nehmen"
+     ],
+     "short": "„bakkie koffie\" = Tasse Kaffee (umgangssprachlich).",
+     "long": "„even\" = kurz; „straks\" = gleich/später; „eerst\" = zuerst.",
+     "lesson": "spoken",
+     "hideContext": true,
+     "transcript_de": "Ich gehe gleich kurz in den Supermarkt, aber zuerst eine Tasse Kaffee.",
+     "audio": {
+      "id": "sc-podcast-tempo-2",
+      "text": "Ik ga straks even naar de supermarkt, maar eerst een bakkie koffie."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „hè\" am Satzende?",
+     "options": [
+      "Nicht wahr? (Bestätigung suchen)",
+      "Was? (nachfragen)",
+      "Hallo",
+      "Genug!"
+     ],
+     "short": "„hè?\" = oder/nicht wahr? – wie „ne?\" im Deutschen.",
+     "long": "Verschluckte Formen: „het is\" → „’t is\", „ik heb\" → „ik heb/’k heb\".",
+     "lesson": "spoken",
+     "hideContext": true,
+     "transcript_de": "Es ist nicht so schlimm, oder?",
+     "audio": {
+      "id": "sc-podcast-tempo-3",
+      "text": "'t Is niet zo erg, hè?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie war der Abend?",
+     "options": [
+      "Gemütlich und nett",
+      "Langweilig",
+      "Teuer",
+      "Laut und anstrengend"
+     ],
+     "short": "„gezellig\" = gemütlich/nett – das Allround-Lob.",
+     "long": "„echt heel gezellig\" = wirklich sehr gemütlich; „zeg maar\" ist ein Füllwort.",
+     "lesson": "spoken",
+     "hideContext": true,
+     "transcript_de": "Ja, das war wirklich sehr gemütlich, sozusagen.",
+     "audio": {
+      "id": "sc-podcast-tempo-4",
+      "text": "Ja, dat was echt heel gezellig, zeg maar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "smalltalk-nachfragen",
+   "title": "Smalltalk: Nachfragen & Antworten",
+   "type": "podcast",
+   "level": "A1",
+   "intro": "Einheimische sprechen dich an. Du verstehst kurze Fragen und weißt, wie du um Wiederholung bittest.",
+   "phrases": [
+    {
+     "nl": "Kunt u dat herhalen?",
+     "de": "Können Sie das wiederholen?"
+    },
+    {
+     "nl": "Kunt u langzamer praten?",
+     "de": "Können Sie langsamer sprechen?"
+    },
+    {
+     "nl": "Ik begrijp het niet.",
+     "de": "Ich verstehe das nicht."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was wird gefragt?",
+     "options": [
+      "Woher kommen Sie?",
+      "Wie heißen Sie?",
+      "Wo wohnen Sie?",
+      "Was arbeiten Sie?"
+     ],
+     "short": "„Waar komt u vandaan?\" = Woher kommen Sie?",
+     "long": "„waar\" = wo, „vandaan\" = von … her.",
+     "lesson": "politeness",
+     "hideContext": true,
+     "transcript_de": "Woher kommen Sie?",
+     "audio": {
+      "id": "sc-smalltalk-nachfragen-1",
+      "text": "Waar komt u vandaan?"
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Du hast es nicht verstanden. Bitte um Wiederholung (formell).",
+     "answer": "kunt u dat herhalen",
+     "accept": [
+      "kunt u dat herhalen?",
+      "kunt u dat alstublieft herhalen",
+      "kunt u dat nog een keer zeggen"
+     ],
+     "short": "Höflich: „Kunt u dat herhalen?\"",
+     "long": "Alternativ: „Sorry, wat zei u?\" (Entschuldigung, was sagten Sie?)",
+     "lesson": "politeness"
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was möchte dein Gegenüber?",
+     "options": [
+      "Dass du langsamer sprichst",
+      "Dass du schneller sprichst",
+      "Dass du Englisch sprichst",
+      "Dass du leiser bist"
+     ],
+     "short": "„langzamer\" = langsamer; „praten\" = reden.",
+     "long": "„-er\" bildet den Komparativ: langzaam → langzamer.",
+     "lesson": "politeness",
+     "hideContext": true,
+     "transcript_de": "Entschuldigung, können Sie etwas langsamer sprechen?",
+     "audio": {
+      "id": "sc-smalltalk-nachfragen-3",
+      "text": "Sorry, kunt u wat langzamer praten?"
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was antwortest du auf „Spreekt u Engels?\" wenn du es kannst?",
+     "options": [
+      "Ja, een beetje",
+      "Nee, ik begrijp het niet",
+      "Ja, graag een koffie",
+      "Goedemorgen"
+     ],
+     "short": "„een beetje\" = ein bisschen.",
+     "long": "Grundmuster: Ja, een beetje. / Nee, helaas niet.",
+     "lesson": "politeness",
+     "context": "Spreekt u Engels?"
+    }
+   ]
+  }
+ ],
+ "lessons": {
+  "politeness": {
+   "title": "Höflich bestellen: u / je, alstublieft / graag",
+   "html": "<p>Niederländisch kennt <b>u</b> (formell, Fremde, Bedienung) und <b>je</b> (locker, Freunde, Jüngere). Im Zweifel: <b>u</b>.</p><ul><li><code>alstublieft</code> – bitte (formell), <code>alsjeblieft</code> – bitte/hier bitte (locker)</li><li><code>graag</code> – gern, macht jede Bitte freundlich: <code>Een koffie, graag.</code></li><li><code>Mag ik …?</code> – Darf ich …? · <code>Ik wil graag …</code> – Ich möchte gern …</li><li><code>Kunt u dat herhalen?</code> – Können Sie das wiederholen?</li></ul>"
+  },
+  "numbers": {
+   "title": "Zahlen & Preise hören",
+   "html": "<p>Verwechslungsgefahr beim Hören:</p><ul><li><code>veertien</code> (14, betont -tien) vs. <code>veertig</code> (40, -tig = „-əx\")</li><li><code>zeven</code> (7) vs. <code>zes</code> (6)</li><li><code>negen</code> (9) klingt wie „Nehchen\"</li><li>Preise: <code>drie euro vijftig</code> = 3,50 €</li></ul><p>Tipp: Bei Durchsagen auf die Endung achten (-tien / -tig).</p>"
+  },
+  "time": {
+   "title": "Uhrzeiten: half, kwart, over, voor",
+   "html": "<p><code>half vier</code> = 3:30 (wie im Deutschen!). <code>tien over drie</code> = 3:10. <code>vijf voor half vier</code> = 3:25. <code>kwart over drie</code> = 3:15, <code>kwart voor vier</code> = 3:45.</p><p>Fahrpläne nennen oft 24-Stunden-Zeiten: <code>vijftien uur dertig</code>.</p>"
+  },
+  "announcements": {
+   "title": "Durchsagen verstehen",
+   "html": "<p>Typische Bausteine:</p><ul><li><code>Geachte passagiers</code> – Sehr geehrte Fahrgäste</li><li><code>wegens …</code> – wegen … · <code>vertraging</code> – Verspätung · <code>storing</code> – Störung</li><li><code>vertrekt van spoor …</code> – fährt von Gleis … ab</li><li><code>worden verzocht</code> – werden gebeten</li><li><code>bovendeks / benedendeks</code> – oben / unten an Deck</li></ul><p>Strategie: erst Zahlen und Ortswörter erfassen, dann den Rest.</p>"
+  },
+  "spoken": {
+   "title": "Gesprochenes Niederländisch: Tempo & Füllwörter",
+   "html": "<p>Muttersprachler verschlucken Silben: <code>het is</code> → <code>’t is</code>, <code>mijn</code> → <code>m’n</code>, <code>ik heb</code> → <code>’k heb</code>.</p><p>Häufige Füllwörter: <code>eigenlijk, gewoon, best, wel, toch, even, nou, hè, zeg maar, weet je</code>. Sie tragen kaum Bedeutung – hör auf die Wörter dazwischen.</p>"
+  },
+  "signs": {
+   "title": "Schilder & Verpackungen lesen",
+   "html": "<p>Wichtige Muster: <code>verboden</code> (verboten), <code>geen toegang</code> (kein Zutritt), <code>buiten gebruik</code> (außer Betrieb), <code>houdbaar tot</code> (haltbar bis), <code>koel bewaren</code> (kühl lagern), <code>bevat sporen van</code> (Spuren von).</p><p>Datum: Tag-Monat-Jahr (12-05 = 12. Mai).</p>"
+  },
+  "spell-ij": {
+   "title": "Schreibung: ij / ei",
+   "html": "<p><code>ij</code> und <code>ei</code> klingen gleich (/ɛi/), wie deutsches „ei\". Merke: viele häufige Wörter mit <code>ij</code>: mijn, wijn, prijs, tijd, vijf, blij.</p>"
+  },
+  "spell-ui": {
+   "title": "Schreibung: ui",
+   "html": "<p><code>ui</code> = /œy/: Lippen rund wie bei „u\", Zunge wie bei „e\". Kein deutsches Pendant – am nächsten ist „öü\". Wörter: huis, uit, buiten, suiker, uitgang.</p>"
+  },
+  "spell-eu": {
+   "title": "Schreibung: eu",
+   "html": "<p><code>eu</code> = langes „ö\" /øː/ wie in „schön\": leuk, deur, neus, euro. Nicht wie deutsches „eu\" (oi)!</p>"
+  },
+  "spell-oe": {
+   "title": "Schreibung: oe",
+   "html": "<p><code>oe</code> = „u\" /u/ wie in „gut\": boek, goed, moe, doei. Nicht wie deutsches „oe\".</p>"
+  },
+  "spell-ou": {
+   "title": "Schreibung: ou / au",
+   "html": "<p><code>ou</code> und <code>au</code> klingen gleich (/ʌu/): oud, koud, vrouw, auto. Bei Fremdwörtern oft <code>au</code> (auto, augustus), bei heimischen <code>ou</code>.</p>"
+  },
+  "spell-sch": {
+   "title": "Schreibung: sch",
+   "html": "<p><code>sch</code> wird <b>nicht</b> wie deutsches „sch\" gesprochen: „s\" + Kratzlaut (/sx/): school, schip, schoon. Am Wortende oft nur /s/: Frans.</p>"
+  },
+  "cat:Urlaub/Bestellen": {
+   "title": "Urlaub & Bestellen",
+   "html": "<p>Alles fürs Café, Restaurant und den Supermarkt. Kernsätze: <code>Ik wil graag …</code>, <code>Mag ik …?</code>, <code>De rekening, alstublieft.</code>, <code>Kan ik pinnen?</code></p>"
+  },
+  "cat:Durchsagen": {
+   "title": "Durchsagen",
+   "html": "<p>Zahlen, Gleise, Decks, Verspätungen und Richtungen – Wortschatz für Bahnhof, Fähre und Hafen.</p>"
+  },
+  "cat:Schilder": {
+   "title": "Schilder & Hinweise",
+   "html": "<p>Kurze, oft stark verkürzte Texte: Verbote, Öffnungszeiten, Etiketten.</p>"
+  },
+  "cat:Podcast/Alltag": {
+   "title": "Podcast & Alltag",
+   "html": "<p>Hochfrequente Wörter und Füllwörter, die in echten Gesprächen ständig vorkommen.</p>"
+  }
+ }
+}
