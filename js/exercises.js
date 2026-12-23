@@ -231,12 +231,13 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
   const settings = Store.state.progress.settings;
   items = [...items];
   let built = [], recState = 'idle', recMsg = '', t0 = Date.now(), hintTile = -1;
+  let retry = [];
   let i = 0, sel = null, phase = 'ask', results = [], revealed = false, hintLvl = 0, showHint = false, showCtx = false, xp = 0, finished = false, destroyed = false;
   const elim = new Set();
   const cur = () => items[i];
 
   const head = () => `<div class="ex-head"><a class="btn sm ghost" href="${backHref}" aria-label="Beenden">✕</a>
-    <div class="bar"><i style="width:${Math.round(i / items.length * 100)}%"></i></div><span class="mono small mute">${Math.min(i + 1, items.length)}/${items.length}</span></div>`;
+    <div class="bar"><i style="width:${Math.round(i / items.length * 100)}%"></i></div><span class="mono small mute">${Math.min(i + 1, items.length)}/${items.length}</span>${cur() && cur().retry ? '<span class="tag carry">Korrektur</span>' : ''}</div>`;
 
   const speedPref = () => Store.state.progress.settings.speed || 'normal';
   const audioBar = it => {
@@ -254,7 +255,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
 
   function feedback(ok, extra = '') {
     const it = cur(), ex = it.explain || {};
-    const lesson = ex.lesson ? `<p><a href="${lessonHref(ex.lesson.id)}">→ ${esc(ex.lesson.label)}</a></p>` : '';
+    const lesson = ex.lesson ? `<p><a href="${lessonHref(ex.lesson.id)}" target="_blank" rel="noopener">→ ${esc(ex.lesson.label)}</a></p>` : '';
     const trans = it.transcriptDe && it.transcript && it.hideCtx ? `<p class="small mute">„${esc(it.transcript)}" = ${esc(it.transcriptDe)}</p>` : '';
     return `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="h">${ok ? 'Richtig!' : 'Nicht ganz.'}</div>
       <div>${esc(ex.short || '')}${extra}</div>${trans}
@@ -343,6 +344,8 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
 
   function bind() {
     root.onclick = e => {
+      const a = e.target.closest('a.ghost[aria-label="Beenden"]');
+      if (a && !finished && i > 0 && !confirm('Übung abbrechen? Die Aufgaben dieser Runde gehen verloren.')) { e.preventDefault(); return; }
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.opt != null) return answerMc(+b.dataset.opt);
       if (b.dataset.tile != null) { built.push(+b.dataset.tile); hintTile = -1; return render(); }
@@ -382,7 +385,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     } else if (it.kind === 'card' && !revealed) { showHint = true; render(); }
   }
   function award(n) { xp += n; Store.addXP(n); }
-  function log(ok) { Store.logAnswer(ok); Store.logTime(Math.min(45, (Date.now() - t0) / 1000)); }
+  function log(ok) { if (cur() && cur().retry) return; Store.logAnswer(ok); Store.logTime(Math.min(45, (Date.now() - t0) / 1000)); }
   function checkBuild() {
     const it = cur(); if (phase !== 'ask' || it.kind !== 'build' || built.length !== it.tiles.length) return;
     const text = built.map(k => it.tiles[k].w).join(' ');
@@ -410,7 +413,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
   }
 
   function srsUpdate(it, correct) {
-    if (!it.vocabId || it.noSrs) return;
+    if (!it.vocabId || it.noSrs || it.retry) return;
     Store.saveReview(applyGrade(Store.state.reviews[it.vocabId] || newReview(it.vocabId), correct ? 2 : 0));
   }
   function answerMc(k) {
@@ -438,12 +441,17 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     if (g === 0 && !it.requeued) items.push({ ...it, requeued: true });
     next();
   }
+  const shuffleArr = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
   function next() {
     const it = cur();
     if (it.kind === 'learn' && !Store.state.reviews[it.vocabId]) {
       const r = newReview(it.vocabId); r.due = Date.now(); Store.saveReview(r);
     }
-    i++; phase = 'ask'; sel = null; built = []; hintTile = -1; recState = 'idle'; recMsg = ''; t0 = Date.now(); revealed = false; hintLvl = 0; showHint = false; showCtx = false; elim.clear();
+    const last = results[results.length - 1];
+    if (last && last.item === it && !last.correct && it.kind !== 'card' && it.kind !== 'learn' && (it.tries || 0) < 3) retry.push({ ...it, retry: true, tries: (it.tries || 0) + 1 });
+    i++;
+    if (i >= items.length && retry.length) { items.push(...shuffleArr(retry)); retry = []; }
+    phase = 'ask'; sel = null; built = []; hintTile = -1; recState = 'idle'; recMsg = ''; t0 = Date.now(); revealed = false; hintLvl = 0; showHint = false; showCtx = false; elim.clear();
     render();
     autoplay();
   }
@@ -454,7 +462,8 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
 
   function finish() {
     if (finished) return; finished = true;
-    const graded = results.filter(r => r.item.kind !== 'learn');
+    const graded = results.filter(r => r.item.kind !== 'learn' && !r.item.retry);
+    const fixed = new Set(results.filter(r => r.item.retry && r.correct).map(r => r.item.prompt || r.item.word || r.item.vocabId)).size;
     const ok = graded.filter(r => r.correct).length, total = graded.length;
     if (total) award(10);
     const res = { results: graded, correct: ok, total, xp };
@@ -462,7 +471,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     const wrong = graded.filter(r => !r.correct);
     const lessons = [...new Map(wrong.map(r => r.item.explain && r.item.explain.lesson).filter(Boolean).map(l => [l.id, l])).values()];
     root.innerHTML = `<div class="ex"><h1>${total ? (ok === total ? 'Perfekt!' : 'Geschafft') : 'Fertig'}</h1>
-      <div class="stats"><div class="stat"><b>${ok}/${total}</b><span>richtig</span></div><div class="stat"><b>+${xp}</b><span>XP</span></div>
+      <div class="stats"><div class="stat"><b>${ok}/${total}</b><span>richtig</span></div><div class="stat"><b>+${xp}</b><span>XP</span></div>${fixed ? `<div class="stat"><b>${fixed}</b><span>korrigiert</span></div>` : ''}
       <div class="stat"><b>${Store.state.progress.streak}</b><span>Tage Streak</span></div></div>
       ${wrong.length ? `<h2>Zum Nachschauen</h2><div class="card">${wrong.map(r => `<div style="margin:.3rem 0"><b>${esc(r.item.word || (r.item.v && r.item.v.nl) || r.item.prompt)}</b> <span class="mute small">${esc((r.item.explain && r.item.explain.short) || '')}</span></div>`).join('')}</div>` : ''}
       ${lessons.length ? `<p>${lessons.map(l => `<a class="btn sm" href="${lessonHref(l.id)}">${esc(l.label)}</a>`).join(' ')}</p>` : ''}

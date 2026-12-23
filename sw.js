@@ -1,7 +1,7 @@
 // Service Worker: App-Shell offline, Daten & Audio gecacht.
 // Kennung muss zu js/appid.js passen. Nur Caches mit diesem Präfix werden angefasst (andere Projekte auf derselben Domain bleiben unberührt).
 const APP_ID = 'oefenen-nl-k7q2m9';
-const BUILD = '4';   // bei jedem Deploy erhöhen → löst den Update-Hinweis aus
+const BUILD = '5';   // bei jedem Deploy erhöhen → löst den Update-Hinweis aus
 const VERSION = APP_ID + '-v' + BUILD;
 const SHELL = [
   './', 'index.html', 'manifest.json', 'css/style.css',

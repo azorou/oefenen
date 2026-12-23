@@ -111,13 +111,15 @@ function viewHeute() {
   view.innerHTML = `
     <div class="row sp"><div><h1>Heute dran</h1><p class="sub">${esc(date)}</p></div>
       <div class="seg" role="group" aria-label="Dauer">${Object.entries(DURATIONS).map(([k, d]) => `<button data-dur="${k}" class="${k === dur ? 'on' : ''}" title="${d.range}">${d.label}</button>`).join('')}</div></div>
-    <div class="stats">
+    <div class="stats compact">
       <div class="stat"><b>${sum.due}</b><span>fällig</span></div>
-      <div class="stat"><b>${sum.seen}/${sum.total}</b><span>Wörter gesehen</span></div>
-      <div class="stat"><b>${st.progress.streak}</b><span>Tage Streak</span></div>
-      <div class="stat"><b>${pr.pct}%</b><span>heute erledigt</span></div></div>
+      <div class="stat"><b>${sum.seen}/${sum.total}</b><span>gesehen</span></div>
+      <div class="stat"><b>${st.progress.streak}</b><span>Streak</span></div>
+      <div class="stat"><b>${pr.pct}%</b><span>erledigt</span></div></div>
     <div class="bar" style="margin:.8rem 0"><i style="width:${pr.pct}%"></i></div>
-    ${plan.tasks.length ? plan.tasks.map(t => `<a class="task ${t.done ? 'done' : ''}" href="${t.href}">
+    ${(() => { const nx = plan.tasks.find(t => !t.done); return nx ? `<a class="hero" href="${nx.href}"><span class="small">Als Nächstes</span><b>${esc(nx.label)}</b><span class="small">${esc(nx.sub || '')} · ~${nx.est} Min</span><span class="go">Los geht's →</span></a>` : ''; })()}
+    ${plan.tasks.length > 1 ? '<h2>Heute außerdem</h2>' : ''}
+    ${plan.tasks.length ? plan.tasks.filter(t => t !== plan.tasks.find(x => !x.done)).map(t => `<a class="task ${t.done ? 'done' : ''}" href="${t.href}">
       <span class="ic">${t.done ? '✓' : taskIcon(t)}</span><span style="flex:1"><span class="t">${esc(t.label)}</span>
       ${t.carry ? '<span class="tag carry">von früher</span>' : ''}<br><span class="meta">${esc(t.sub || '')}</span></span><span class="meta mono">~${t.est} Min</span></a>`).join('')
       : '<div class="card">Heute ist nichts fällig. Mach gern einen <a href="#/ueben">Schnell-Drill</a>.</div>'}

@@ -67,7 +67,10 @@ export function unitItems(ctx, st, unit, phase) {
   }
   const vc = ctxVocab(c, vocab);
   if (phase === 'practice') {
-    return shuffle([...take(cl, 6).map(clozeItem), ...take(sn, 4).map(buildItem), ...take(sn, 3).map(translateItem),
+    const lastSeen = r => (r.log && r.log.length ? r.log[r.log.length - 1].ts : r.due || 0);
+    const old = Object.values(st.reviews).filter(r => !ids.includes(r.id) && ctx.vocabById[r.id]).sort((x, y) => lastSeen(x) - lastSeen(y)).slice(0, 12);
+    const refresh = take(old, 4).map(r => mcFromVocab(ctx, ctx.vocabById[r.id], Math.random() < .5 ? 'nl2de' : 'de2nl'));
+    return shuffle([...refresh, ...take(cl, 6).map(clozeItem), ...take(sn, 4).map(buildItem), ...take(sn, 3).map(translateItem),
       ...take(vocab, 4).map(v => mcFromVocab(vc, v, 'de2nl')), ...take(vocab, 2).map(v => typeFromVocab(v, false))]);
   }
   // test

@@ -98,3 +98,16 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .banner{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--acc);border-radius:var(--r);padding:.6rem 1rem;margin:.5rem 0}
 .lesson h3{color:var(--acc)}.lesson table td,.lesson table th{font-size:.9rem}.lesson .ex{min-height:0;display:block;margin:.3rem 0}.lesson .ex b{color:var(--acc)}
 .banners{max-width:860px;margin:0 auto;padding:0 1rem}
+
+/* --- v5: übersichtlicher --- */
+.stats.compact{grid-template-columns:repeat(4,1fr);gap:.4rem}
+.stats.compact .stat{padding:.5rem .6rem}.stats.compact .stat b{font-size:1.15rem}.stats.compact .stat span{font-size:.72rem}
+.hero{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem;margin:.6rem 0 1rem;border-radius:var(--r);background:linear-gradient(135deg,var(--acc),#c2410c);color:#fff;text-decoration:none}
+.hero b{font-size:1.2rem}.hero .small{opacity:.9;color:#fff}.hero .go{margin-top:.4rem;font-weight:700}
+.hero:hover{filter:brightness(1.08)}
+h2{margin:1.4rem 0 .4rem}
+.unit .small.mute{display:none}.unit.rec .small.mute{display:block}
+.unit{padding:.55rem .9rem;margin:.3rem 0}
+.unit .mute.mono{font-size:.72rem;white-space:nowrap}
+.ex{max-width:640px;margin-inline:auto}
+@media(max-width:640px){.tabs a{flex:1;text-align:center;padding:.45rem .3rem;font-size:.8rem}}
