@@ -53,7 +53,7 @@ async def render(edge_tts, items, voice, rate, force, jobs, slow_rate=None):
 
     async def one(i, text, rate=rate, suffix=''):
         nonlocal done, skipped, failed
-        out = AUDIO / f"{i}{suffix}.mp3"
+        out = AUDIO / f"{safe(i)}{suffix}.mp3"
         if out.exists() and out.stat().st_size > 500 and not force:
             skipped += 1
             return
@@ -78,8 +78,19 @@ async def render(edge_tts, items, voice, rate, force, jobs, slow_rate=None):
     return done, skipped, failed
 
 
+RESERVED = {"con", "prn", "aux", "nul", *(f"com{n}" for n in range(1, 10)), *(f"lpt{n}" for n in range(1, 10))}
+def safe(i):
+    """Windows-reservierte Namen (z. B. nul = „null") bekommen einen Unterstrich: nul_.mp3"""
+    return i + "_" if i.lower() in RESERVED else i
+
+def key_of(stem):
+    stem = stem.replace(".slow", "~slow")
+    base, sep, rest = stem.partition("~")
+    base = base[:-1] if base.endswith("_") and base[:-1].lower() in RESERVED else base
+    return base + sep + rest
+
 def write_manifest():
-    manifest = {p.stem.replace(".slow", "~slow"): f"audio/{p.name}" for p in sorted(AUDIO.glob("*.mp3")) if p.stat().st_size > 500}
+    manifest = {key_of(p.stem): f"audio/{p.name}" for p in sorted(AUDIO.glob("*.mp3")) if p.stat().st_size > 500}
     (AUDIO / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(manifest)
 
