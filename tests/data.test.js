@@ -5,7 +5,7 @@ const J = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url))
 const vocab = J('vocab.json'), course = J('course.json'), sc = J('scenarios.json');
 
 test('Vokabel-IDs eindeutig, ≥ 500 Einträge', () => {
-  assert.equal(new Set(vocab.map(v => v.id)).size, vocab.length); assert.ok(vocab.length >= 500);
+  assert.equal(new Set(vocab.map(v => v.id)).size, vocab.length); assert.ok(vocab.length >= 650);
 });
 test('Jede Einheit hat Lektion, Wörter, Sätze, Lückentexte', () => {
   for (const u of course.units) {

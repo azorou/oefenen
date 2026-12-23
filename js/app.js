@@ -439,8 +439,9 @@ function kursList() {
   const st = Store.state, nx = nextStep(ctx, st), c = st.progress.course;
   const done = ctx.units.filter(u => unitProg(st, u.id).done).length;
   view.innerHTML = `<h1>Kurs: Niederländisch von Grund auf</h1>
-    <p class="sub">${ctx.units.length} Einheiten von A1 bis B1-Vorschau. Jede Einheit: Lektion → Wörter → Üben → Abschlusstest. ${done}/${ctx.units.length} geschafft.</p>
+    <p class="sub">${ctx.units.length} Einheiten von A1 bis A2 mit allen Grammatikthemen. Jede Einheit: Lektion → Wörter → Üben → Abschlusstest. ${done}/${ctx.units.length} geschafft.</p>
     <div class="bar" style="margin-bottom:1rem"><i style="width:${ctx.units.length ? Math.round(done / ctx.units.length * 100) : 0}%"></i></div>
+    <p class="row" style="gap:.4rem;flex-wrap:wrap">${['grammatik', 'a1check', 'a2check', 'aussprache', 'falschefreunde'].filter(k => ctx.lessons[k]).map(k => `<a class="btn sm" href="#/lektion/${k}">${esc(ctx.lessons[k].title)}</a>`).join('')}</p>
     ${!c.placed ? '<div class="card row sp"><span>Du hast schon Vorkenntnisse?</span><a class="btn sm" href="#/kurs/test">Einstufungstest</a></div>' : ''}
     ${['A1', 'A2', 'B1'].map(l => { const us = ctx.units.filter(u => u.level === l); if (!us.length) return ''; return `<h2>${l}</h2>` + us.map(u => {
       const p = unitProg(st, u.id), w = wordStats(ctx, st, u), rec = nx && nx.unit === u;

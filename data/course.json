@@ -569,6 +569,114 @@
    ]
   },
   {
+   "id": "u19",
+   "title": "Personalpronomen & Fälle",
+   "level": "A1",
+   "goal": "Ich/mich/mir sauber unterscheiden: Subjekt- und Objektpronomen, betont und unbetont.",
+   "lesson": [
+    {
+     "h": "Es gibt nur zwei Formen",
+     "html": "<p>Niederländisch hat (fast) keine Fälle mehr. Pronomen haben <b>Subjektform</b> (wer?) und <b>Objektform</b> (wen/wem?). Dativ und Akkusativ sind zusammengefallen.</p><table><tr><th>Subjekt</th><th>Objekt unbetont</th><th>Objekt betont</th><th>Deutsch</th></tr><tr><td>ik</td><td>me</td><td>mij</td><td>ich / mich, mir</td></tr><tr><td>jij / je</td><td>je</td><td>jou</td><td>du / dich, dir</td></tr><tr><td>u</td><td>u</td><td>u</td><td>Sie / Sie, Ihnen</td></tr><tr><td>hij</td><td>hem</td><td>hem</td><td>er / ihn, ihm</td></tr><tr><td>zij / ze</td><td>haar</td><td>haar</td><td>sie / sie, ihr</td></tr><tr><td>het</td><td>het</td><td>–</td><td>es</td></tr><tr><td>wij / we</td><td>ons</td><td>ons</td><td>wir / uns</td></tr><tr><td>jullie</td><td>jullie</td><td>jullie</td><td>ihr / euch</td></tr><tr><td>zij / ze</td><td>hen / hun</td><td>hen / hun</td><td>sie / sie, ihnen</td></tr></table>"
+    },
+    {
+     "h": "Betont oder unbetont?",
+     "html": "<p>Im Alltag nimmst du die <b>kurzen</b> Formen (je, me, ze, we). Die langen (jij, mij, wij, zij) benutzt du, wenn du <b>betonst</b> oder gegenüberstellst:</p><div class=\"ex\"><b>Jij</b> bent aardig, maar <b>hij</b> niet. (du … er)</div><div class=\"ex\">Dat is <b>voor mij</b>. – Ik zie <b>je</b>.</div><div class=\"ex\">Geef <b>me</b> de sleutel. (gib mir)  –  Ik bel <b>hem</b>. (ich rufe ihn an)</div>"
+    },
+    {
+     "h": "Gesprächs-Fallen",
+     "html": "<p><b>hen</b> = sie (Akkusativ, Objekt/nach Präposition: <i>met hen</i>), <b>hun</b> = ihnen (Dativ: <i>Ik geef hun een boek</i>). In der Umgangssprache nimmt man oft <b>ze</b> für beides. <b>Jullie</b> ist das Plural-„ihr\", <b>u</b> das höfliche Singular-und-Plural-„Sie\".</p><p><b>Merke:</b> <b>je</b> kann „du\", „dich/dir\" <i>und</i> „man\" heißen: <i>Je moet oppassen.</i> = Man muss aufpassen.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik zie je morgen.",
+     "Ich sehe dich morgen."
+    ],
+    [
+     "Kun je me helpen?",
+     "Kannst du mir helfen?"
+    ],
+    [
+     "Dit is voor jou.",
+     "Das ist für dich."
+    ],
+    [
+     "Ik ken hem niet.",
+     "Ich kenne ihn nicht."
+    ],
+    [
+     "Hij geeft haar een boek.",
+     "Er gibt ihr ein Buch."
+    ],
+    [
+     "Hoe gaat het met jullie?",
+     "Wie geht es euch?"
+    ]
+   ],
+   "cloze": [
+    [
+     "Ich rufe ihn an: Ik bel ___.",
+     "hem",
+     [
+      "hij",
+      "ons",
+      "jullie"
+     ],
+     "Objekt (ihn) = hem."
+    ],
+    [
+     "Gib ___ den Schlüssel. (mir)",
+     "me",
+     [
+      "ik",
+      "mijn",
+      "ben"
+     ],
+     "Objekt (mir) = me."
+    ],
+    [
+     "Das ist für ___. (dich, betont)",
+     "jou",
+     [
+      "jij",
+      "mij",
+      "u"
+     ],
+     "Nach „voor\" mit Betonung: jou."
+    ],
+    [
+     "Wie geht es ___? (euch)",
+     "jullie",
+     [
+      "jij",
+      "ons",
+      "hij"
+     ],
+     "jullie = ihr/euch."
+    ],
+    [
+     "___ ben moe. (ich)",
+     "Ik",
+     [
+      "Me",
+      "Mij",
+      "Mijn"
+     ],
+     "Subjekt = ik."
+    ],
+    [
+     "Ik ken ___ niet. (sie, Plural)",
+     "hen",
+     [
+      "hem",
+      "hij",
+      "ik"
+     ],
+     "hen = sie (Objekt, Plural)."
+    ]
+   ]
+  },
+  {
    "id": "u06",
    "title": "hebben, geen & niet",
    "level": "A1",
@@ -809,6 +917,114 @@
    ]
   },
   {
+   "id": "u21",
+   "title": "Bitten, Befehle & Höflichkeit",
+   "level": "A1",
+   "goal": "Imperativ bilden und im Alltag höflich bitten, danken und widersprechen.",
+   "lesson": [
+    {
+     "h": "Der Imperativ",
+     "html": "<p>Du-Form: einfach der <b>Verbstamm</b>. Höflich (Sie): <b>Stamm + u</b> oder mit „kunt u / wilt u\".</p><div class=\"ex\"><b>Kom</b> binnen! (komm rein)  –  <b>Wacht</b> even. (warte kurz)</div><div class=\"ex\"><b>Kom</b> maar binnen, <b>gaat u</b> zitten. – <b>Neemt u</b> plaats.</div><p>Ihr: Stamm + t (<i>Komt binnen!</i>); wir („lass uns\"): <b>laten we</b> + Infinitiv: <i>Laten we gaan!</i></p><p>Verneinung: <b>niet</b> + Imperativ: <i>Wacht niet!</i>  Verbot-Schild: <i>Niet roken.</i></p>"
+    },
+    {
+     "h": "Höflich bitten",
+     "html": "<table><tr><th>Direkt</th><th>Höflich</th></tr><tr><td>Geef me water.</td><td><b>Mag ik</b> water, alstublieft?</td></tr><tr><td>Help me.</td><td><b>Kunt u</b> me helpen?</td></tr><tr><td>Zeg het nog eens.</td><td><b>Zou u dat</b> kunnen herhalen?</td></tr></table><p><b>Alstublieft</b> = bitte (beim Bitten <i>und</i> beim Geben). <b>Dank u wel</b> / <b>bedankt</b> = danke. <b>Graag gedaan</b> = gern geschehen. <b>Pardon</b> / <b>sorry</b> = Entschuldigung.</p>"
+    },
+    {
+     "h": "Alltagsphrasen & Reaktion",
+     "html": "<p><b>Natuurlijk!</b> (natürlich), <b>Geen probleem.</b>, <b>Prima.</b> (prima), <b>Helaas niet.</b> (leider nicht), <b>Nee, dank u.</b> (nein, danke), <b>Eén moment, alstublieft.</b> (einen Moment bitte).</p><p>Sehr niederländisch: <b>Doe maar gewoon</b> – „tu einfach normal\". Direktheit gilt nicht als unhöflich; mit <i>alstublieft</i> und <i>even</i> (kurz) wirken Bitten freundlich.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Kom binnen!",
+     "Komm herein!"
+    ],
+    [
+     "Gaat u zitten.",
+     "Setzen Sie sich."
+    ],
+    [
+     "Kunt u me helpen?",
+     "Können Sie mir helfen?"
+    ],
+    [
+     "Laten we gaan!",
+     "Lass uns gehen!"
+    ],
+    [
+     "Wacht even.",
+     "Warte kurz."
+    ],
+    [
+     "Graag gedaan!",
+     "Gern geschehen!"
+    ]
+   ],
+   "cloze": [
+    [
+     "___ binnen! (Komm, du)",
+     "Kom",
+     [
+      "Komt",
+      "Komen",
+      "Kommen"
+     ],
+     "Imperativ du = Stamm."
+    ],
+    [
+     "___ we gaan! (Lass uns)",
+     "Laten",
+     [
+      "Laat",
+      "Late",
+      "Lat"
+     ],
+     "laten we + Infinitiv."
+    ],
+    [
+     "Kunt u ___ helpen?",
+     "me",
+     [
+      "ik",
+      "mijn",
+      "ben"
+     ],
+     "Objekt = me."
+    ],
+    [
+     "Niet ___. (rauchen)",
+     "roken",
+     [
+      "rook",
+      "rookt",
+      "gerookt"
+     ],
+     "Schild: niet + Infinitiv."
+    ],
+    [
+     "___ gedaan! (gern geschehen)",
+     "Graag",
+     [
+      "Veel",
+      "Goed",
+      "Heel"
+     ],
+     "Graag gedaan."
+    ],
+    [
+     "Wacht ___ . (kurz)",
+     "even",
+     [
+      "nooit",
+      "altijd",
+      "vaak"
+     ],
+     "even = kurz."
+    ]
+   ]
+  },
+  {
    "id": "u08",
    "title": "Essen bestellen & Modalverben",
    "level": "A1",
@@ -1021,6 +1237,212 @@
    ]
   },
   {
+   "id": "u22",
+   "title": "Datum, Ordnungszahlen & große Zahlen",
+   "level": "A1",
+   "goal": "Datum, Geburtstage, Jahreszahlen und große Zahlen verstehen und sagen.",
+   "lesson": [
+    {
+     "h": "Ordnungszahlen",
+     "html": "<p>Meist Zahl + <b>-de</b> (ab 20) oder <b>-ste</b>. Unregelmäßig: <b>eerste</b> (1.), <b>tweede</b> (2.), <b>derde</b> (3.), <b>vierde</b>, <b>vijfde</b>, <b>zesde</b>, <b>zevende</b>, <b>achtste</b>, <b>negende</b>, <b>tiende</b> … <b>twintigste</b>, <b>dertigste</b>.</p><div class=\"ex\">de <b>eerste</b> verdieping (1. Stock), de <b>derde</b> straat links.</div>"
+    },
+    {
+     "h": "Datum sagen",
+     "html": "<p>Formel: <b>de</b> + Ordnungszahl + Monat. <i>Het is vandaag <b>de tweeëntwintigste december</b>.</i> Geburtstag: <i>Ik ben <b>op</b> 5 mei jarig.</i> Jahr: <i>in <b>tweeduizend zesentwintig</b></i> (2026), <i>negentienhonderd negentig</i> (1990).</p><div class=\"ex\">23-12 → <b>drieëntwintig december</b> (Ordnungszahl optional im Alltag).</div>"
+    },
+    {
+     "h": "Große Zahlen",
+     "html": "<table><tr><td>100 = honderd</td><td>200 = tweehonderd</td><td>1.000 = duizend</td></tr><tr><td>1.500 = vijftienhonderd / duizend vijfhonderd</td><td>10.000 = tienduizend</td><td>1.000.000 = een miljoen</td></tr></table><p>Dezimalkomma: <b>3,50</b> = drie <b>komma</b> vijf nul (Preise: <i>drie euro vijftig</i>). Tausender mit Punkt: <b>1.250</b> = duizend tweehonderdvijftig.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik ben morgen jarig.",
+     "Ich habe morgen Geburtstag."
+    ],
+    [
+     "Het is vandaag de tweeëntwintigste december.",
+     "Heute ist der zweiundzwanzigste Dezember."
+    ],
+    [
+     "Wij wonen op de derde verdieping.",
+     "Wir wohnen im dritten Stock."
+    ],
+    [
+     "Dat kost duizend euro.",
+     "Das kostet tausend Euro."
+    ],
+    [
+     "Ik ben in negentienhonderd negentig geboren.",
+     "Ich bin 1990 geboren."
+    ],
+    [
+     "De eerste keer was moeilijk.",
+     "Das erste Mal war schwierig."
+    ]
+   ],
+   "cloze": [
+    [
+     "2. = ___",
+     "tweede",
+     [
+      "twee",
+      "tweeste",
+      "tweeden"
+     ],
+     "Ordnungszahl 2. = tweede."
+    ],
+    [
+     "3. = ___",
+     "derde",
+     [
+      "drie",
+      "dritte",
+      "drieste"
+     ],
+     "3. = derde."
+    ],
+    [
+     "1. = ___",
+     "eerste",
+     [
+      "een",
+      "eenste",
+      "eerde"
+     ],
+     "1. = eerste."
+    ],
+    [
+     "100 = ___",
+     "honderd",
+     [
+      "duizend",
+      "tien",
+      "tweehonderd"
+     ],
+     "100 = honderd."
+    ],
+    [
+     "1.000 = ___",
+     "duizend",
+     [
+      "honderd",
+      "miljoen",
+      "tienduizend"
+     ],
+     "1.000 = duizend."
+    ],
+    [
+     "Ik ben ___ 5 mei jarig.",
+     "op",
+     [
+      "in",
+      "om",
+      "aan"
+     ],
+     "Tag = op."
+    ]
+   ]
+  },
+  {
+   "id": "u23",
+   "title": "Tagesablauf & Häufigkeit",
+   "level": "A1",
+   "goal": "Über deinen Tag sprechen und sagen, wie oft du etwas tust.",
+   "lesson": [
+    {
+     "h": "Häufigkeitswörter",
+     "html": "<p><b>altijd</b> (immer), <b>meestal</b> (meistens), <b>vaak</b> (oft), <b>soms</b> (manchmal), <b>zelden</b> (selten), <b>nooit</b> (nie). Stellung: im Hauptsatz <b>nach dem Verb</b>.</p><div class=\"ex\">Ik drink <b>altijd</b> koffie. – Hij komt <b>nooit</b> te laat.</div><p><b>elke dag</b> (jeden Tag), <b>elke week</b>, <b>één keer per week</b>, <b>twee keer per maand</b>.</p>"
+    },
+    {
+     "h": "Inversion: Zeitangabe vorn",
+     "html": "<p>Beginnt der Satz mit einer Zeitangabe, <b>wechseln Verb und Subjekt</b> – wie im Deutschen:</p><div class=\"ex\"><b>Om zeven uur sta ik</b> op. (nicht: Om zeven uur ik sta op)</div><div class=\"ex\"><b>Daarna eet ik</b> ontbijt. – <b>Vanavond ga ik</b> koken.</div><p>Merke: Das Verb ist <b>immer an Position 2</b>.</p>"
+    },
+    {
+     "h": "Ein Tag in Sätzen",
+     "html": "<p><i>Ik sta om zeven uur op. Ik neem een douche. Dan eet ik ontbijt en ga naar mijn werk. Om vijf uur ben ik thuis. ’s Avonds kook ik en kijk ik tv.</i></p><p>Tageszeiten: <b>’s ochtends</b>, <b>’s middags</b>, <b>’s avonds</b>, <b>’s nachts</b> (= morgens …). Sie sind kleingeschrieben und beginnen mit ’s.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik sta om zeven uur op.",
+     "Ich stehe um sieben Uhr auf."
+    ],
+    [
+     "Elke dag drink ik koffie.",
+     "Jeden Tag trinke ich Kaffee."
+    ],
+    [
+     "Ik rook nooit.",
+     "Ich rauche nie."
+    ],
+    [
+     "’s Avonds kijk ik tv.",
+     "Abends sehe ich fern."
+    ],
+    [
+     "Soms ga ik fietsen.",
+     "Manchmal fahre ich Rad."
+    ],
+    [
+     "Meestal eet ik thuis.",
+     "Meistens esse ich zu Hause."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ich rauche ___. (nie)",
+     "nooit",
+     [
+      "altijd",
+      "vaak",
+      "soms"
+     ],
+     "nooit = nie."
+    ],
+    [
+     "Om zeven uur ___ ik op. (stehe auf)",
+     "sta",
+     [
+      "staat",
+      "staan",
+      "stond"
+     ],
+     "ich sta … op."
+    ],
+    [
+     "Elke dag ___ ik koffie.",
+     "drink",
+     [
+      "drinkt",
+      "drinken",
+      "dronk"
+     ],
+     "Inversion: Verb vor ik."
+    ],
+    [
+     "___ avonds kijk ik tv.",
+     "’s",
+     [
+      "de",
+      "het",
+      "een"
+     ],
+     "’s avonds = abends."
+    ],
+    [
+     "Meestal ___ ik thuis. (esse)",
+     "eet",
+     [
+      "eten",
+      "at",
+      "gegeten"
+     ],
+     "Inversion: Verb an Position 2."
+    ]
+   ]
+  },
+  {
    "id": "u10",
    "title": "Familie & Besitz",
    "level": "A1",
@@ -1121,6 +1543,114 @@
       "uw"
      ],
      "jouw = dein (betont)."
+    ]
+   ]
+  },
+  {
+   "id": "u20",
+   "title": "Präpositionen: Ort, Richtung & Zeit",
+   "level": "A1",
+   "goal": "Die wichtigsten Verhältniswörter sicher benutzen – und die Unterschiede zum Deutschen kennen.",
+   "lesson": [
+    {
+     "h": "Ort: wo?",
+     "html": "<table><tr><th>Wort</th><th>Bedeutung</th><th>Beispiel</th></tr><tr><td><b>in</b></td><td>in (Räume, Städte)</td><td>Ik woon <b>in</b> Utrecht.</td></tr><tr><td><b>op</b></td><td>auf, an (Flächen, Veranstaltungen)</td><td>Het boek ligt <b>op</b> tafel. – <b>op</b> school</td></tr><tr><td><b>aan</b></td><td>an (Kontakt, Wasser)</td><td><b>aan</b> zee – <b>aan</b> de muur</td></tr><tr><td><b>bij</b></td><td>bei, an, in der Nähe</td><td>Ik ben <b>bij</b> de dokter.</td></tr><tr><td><b>onder / boven</b></td><td>unter / über (oben)</td><td>Hij woont <b>boven</b> mij.</td></tr><tr><td><b>naast / achter / voor</b></td><td>neben / hinter / vor</td><td>De bank is <b>naast</b> het station.</td></tr></table>"
+    },
+    {
+     "h": "Richtung: wohin? / woher?",
+     "html": "<p><b>naar</b> = nach/zu: <i>Ik ga <b>naar</b> huis / naar Amsterdam / naar de winkel.</i> <b>van</b> = von, <b>uit</b> = aus: <i>Ik kom <b>uit</b> Duitsland. Het cadeau is <b>van</b> mij.</i></p><div class=\"ex\">Duitse „zu Hause\" = <b>thuis</b> (Ort), „nach Hause\" = <b>naar huis</b>.</div><p>Zeit: <b>om</b> (Uhrzeit: <i>om acht uur</i>), <b>op</b> (Tag: <i>op maandag</i>), <b>in</b> (Monat/Jahr: <i>in mei</i>), <b>van … tot</b> (von … bis), <b>na / voor</b> (nach / vor).</p>"
+    },
+    {
+     "h": "Typische Unterschiede",
+     "html": "<p><b>met</b> = mit (auch „per\": <i>met de trein</i>), <b>zonder</b> = ohne, <b>voor</b> = für / vor, <b>door</b> = durch, <b>over</b> = über (Thema) / in (Zeit: <i>over een uur</i> = in einer Stunde).</p><div class=\"ex\">Ik wacht <b>op</b> de bus. (warten auf) – Ik denk <b>aan</b> jou. (denken an)</div><p>Verben haben feste Präpositionen, die sich oft vom Deutschen unterscheiden – lerne sie als Block: <i>wachten op, denken aan, houden van, kijken naar, luisteren naar</i>.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik woon in Utrecht.",
+     "Ich wohne in Utrecht."
+    ],
+    [
+     "Ik kom uit Duitsland.",
+     "Ich komme aus Deutschland."
+    ],
+    [
+     "Ik ga met de trein naar huis.",
+     "Ich fahre mit dem Zug nach Hause."
+    ],
+    [
+     "Ik wacht op de bus.",
+     "Ich warte auf den Bus."
+    ],
+    [
+     "Het boek ligt op tafel.",
+     "Das Buch liegt auf dem Tisch."
+    ],
+    [
+     "Over een uur ben ik er.",
+     "In einer Stunde bin ich da."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ga ___ huis. (nach Hause)",
+     "naar",
+     [
+      "in",
+      "bij",
+      "van"
+     ],
+     "Richtung = naar."
+    ],
+    [
+     "Ik kom ___ Duitsland.",
+     "uit",
+     [
+      "naar",
+      "in",
+      "bij"
+     ],
+     "Herkunft aus einem Land = uit."
+    ],
+    [
+     "Ik ___ op de bus. (warte)",
+     "wacht",
+     [
+      "wachtte",
+      "wachten",
+      "gewacht"
+     ],
+     "ich wacht (ohne -t)."
+    ],
+    [
+     "Koffie ___ suiker. (ohne)",
+     "zonder",
+     [
+      "met",
+      "door",
+      "onder"
+     ],
+     "zonder = ohne."
+    ],
+    [
+     "___ een uur ben ik er. (in einer Stunde)",
+     "Over",
+     [
+      "In",
+      "Op",
+      "Om"
+     ],
+     "Zeitspanne in der Zukunft = over."
+    ],
+    [
+     "Het ligt ___ tafel. (auf dem)",
+     "op",
+     [
+      "aan",
+      "bij",
+      "uit"
+     ],
+     "Fläche = op."
     ]
    ]
   },
@@ -1233,6 +1763,222 @@
    ]
   },
   {
+   "id": "u24",
+   "title": "Hobbys, Vorlieben & Meinungen",
+   "level": "A1",
+   "goal": "Sagen, was du magst, lieber magst und wie du etwas findest.",
+   "lesson": [
+    {
+     "h": "Mögen & lieber mögen",
+     "html": "<p><b>graag</b> + Verb = gern: <i>Ik lees <b>graag</b>.</i> <b>liever</b> = lieber, <b>het liefst</b> = am liebsten. <b>houden van</b> + Nomen = mögen: <i>Ik hou van muziek.</i></p><div class=\"ex\">Ik drink <b>graag</b> thee, maar <b>liever</b> koffie. <b>Het liefst</b> drink ik water.</div>"
+    },
+    {
+     "h": "Meinung äußern",
+     "html": "<p><b>Ik vind … leuk / mooi / lekker / vervelend</b> (ich finde … nett/schön/lecker/lästig). Mit Verb: <i>Ik vind <b>het</b> leuk <b>om te</b> fietsen.</i> Nach <b>vinden</b> steht ein Adjektiv ohne -e.</p><p>Zustimmung: <b>Ik ook!</b> / <b>Ik ook niet.</b> / <b>Ik wel!</b> (ich schon!) / <b>Echt waar?</b></p>"
+    },
+    {
+     "h": "Hobbys",
+     "html": "<p><b>sporten, fietsen, wandelen, zwemmen, koken, lezen, tekenen, muziek maken, gamen, reizen</b>. Frage: <i>Wat doe je in je vrije tijd?</i> Antwort: <i>Ik hou van wandelen en ik lees veel.</i></p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik lees graag.",
+     "Ich lese gern."
+    ],
+    [
+     "Ik drink liever thee.",
+     "Ich trinke lieber Tee."
+    ],
+    [
+     "Het liefst fiets ik.",
+     "Am liebsten fahre ich Rad."
+    ],
+    [
+     "Wat doe je in je vrije tijd?",
+     "Was machst du in deiner Freizeit?"
+    ],
+    [
+     "Ik vind dat leuk.",
+     "Das finde ich nett."
+    ],
+    [
+     "Ik hou van muziek.",
+     "Ich mag Musik."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik lees ___. (gern)",
+     "graag",
+     [
+      "liever",
+      "nooit",
+      "altijd"
+     ],
+     "graag = gern."
+    ],
+    [
+     "Ik drink ___ thee. (lieber)",
+     "liever",
+     [
+      "graag",
+      "meest",
+      "vaak"
+     ],
+     "liever = lieber."
+    ],
+    [
+     "Ik ___ van koffie. (mag)",
+     "hou",
+     [
+      "houdt",
+      "houden",
+      "vind"
+     ],
+     "houden van → ik hou van."
+    ],
+    [
+     "Ik ___ dat leuk. (finde)",
+     "vind",
+     [
+      "vindt",
+      "vinden",
+      "vond"
+     ],
+     "ik vind."
+    ],
+    [
+     "Wat doe je in je ___ tijd?",
+     "vrije",
+     [
+      "vrij",
+      "vrijen",
+      "vrijt"
+     ],
+     "vrije tijd = Freizeit."
+    ],
+    [
+     "Ik ___ naar muziek. (höre)",
+     "luister",
+     [
+      "luistert",
+      "luisteren",
+      "geluisterd"
+     ],
+     "ich luister."
+    ]
+   ]
+  },
+  {
+   "id": "u25",
+   "title": "Beruf, Schule & Arbeit",
+   "level": "A1",
+   "goal": "Beruf, Ausbildung und Arbeitsalltag beschreiben.",
+   "lesson": [
+    {
+     "h": "Beruf sagen",
+     "html": "<p><b>Ik ben</b> + Beruf (ohne Artikel): <i>Ik ben leraar. Zij is arts.</i> Frage: <i>Wat doe je voor werk?</i> / <i>Wat is je beroep?</i> Auch: <b>Ik werk als</b> … / <b>bij</b> + Firma: <i>Ik werk <b>bij</b> een bank.</i></p>"
+    },
+    {
+     "h": "Lernen & Studieren",
+     "html": "<p><b>leren</b> = lernen/lehren, <b>studeren</b> = studieren/lernen für die Prüfung, <b>naar school gaan</b> = zur Schule gehen. <i>Ik leer Nederlands. Hij studeert geneeskunde.</i></p><p>Zeitdauer: <b>al</b> + Zeit + <b>Perfekt-Gegenwart</b>: <i>Ik werk <b>al</b> drie jaar hier.</i> (arbeite seit drei Jahren hier)</p>"
+    },
+    {
+     "h": "Arbeitsalltag",
+     "html": "<p><b>de collega, de baas, de afspraak, de vergadering, het kantoor, vrij, de vakantie, parttime, fulltime</b>. <i>Ik heb morgen vrij.</i> = Ich habe morgen frei.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik ben leraar.",
+     "Ich bin Lehrer."
+    ],
+    [
+     "Wat doe je voor werk?",
+     "Was machst du beruflich?"
+    ],
+    [
+     "Ik werk bij een bank.",
+     "Ich arbeite bei einer Bank."
+    ],
+    [
+     "Ik leer Nederlands.",
+     "Ich lerne Niederländisch."
+    ],
+    [
+     "Ik heb morgen vrij.",
+     "Ich habe morgen frei."
+    ],
+    [
+     "Zij is arts.",
+     "Sie ist Ärztin."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ben ___. (Lehrer)",
+     "leraar",
+     [
+      "leraars",
+      "leraren",
+      "leraressen"
+     ],
+     "Beruf ohne Artikel: ik ben leraar."
+    ],
+    [
+     "Ik werk ___ een bank. (bei)",
+     "bij",
+     [
+      "in",
+      "op",
+      "aan"
+     ],
+     "bij + Firma."
+    ],
+    [
+     "Ik ___ Nederlands. (lerne)",
+     "leer",
+     [
+      "leert",
+      "leren",
+      "geleerd"
+     ],
+     "ik leer."
+    ],
+    [
+     "Ik heb morgen ___. (frei)",
+     "vrij",
+     [
+      "vrije",
+      "vrijen",
+      "gratis"
+     ],
+     "vrij hebben."
+    ],
+    [
+     "Wat doe je voor ___? (Arbeit)",
+     "werk",
+     [
+      "werken",
+      "werkt",
+      "gewerkt"
+     ],
+     "voor werk."
+    ],
+    [
+     "Ik woon ___ drie jaar hier.",
+     "al",
+     [
+      "nog",
+      "pas",
+      "ook"
+     ],
+     "al = seit/schon."
+    ]
+   ]
+  },
+  {
    "id": "u12",
    "title": "Einkaufen, Farben & Adjektive",
    "level": "A2",
@@ -1333,6 +2079,114 @@
       "warms"
      ],
      "de-Wort + een → -e."
+    ]
+   ]
+  },
+  {
+   "id": "u26",
+   "title": "Vergleichen: Steigerung der Adjektive",
+   "level": "A2",
+   "goal": "Komparativ und Superlativ bilden und Dinge vergleichen.",
+   "lesson": [
+    {
+     "h": "Komparativ",
+     "html": "<p>Adjektiv + <b>-er</b>, danach <b>dan</b> (als): <i>groot → groter dan, snel → sneller dan.</i> Nach -r wird <b>-der</b> eingefügt: <i>duur → duurder, ver → verder, zwaar → zwaarder.</i></p><div class=\"ex\">Utrecht is <b>kleiner dan</b> Amsterdam. – Dit is <b>goedkoper dan</b> dat.</div><p>Gleichheit: <b>even … als</b> / <b>net zo … als</b>: <i>Hij is <b>even</b> groot <b>als</b> ik.</i></p>"
+    },
+    {
+     "h": "Superlativ",
+     "html": "<p><b>het + Adjektiv + -st</b> (Prädikat): <i>Dit is <b>het mooist</b>.</i> Vor Nomen: <b>de/het + Adjektiv-ste</b>: <i>de <b>mooiste</b> stad.</i> Oder mit <b>meest</b> bei langen Adjektiven: <i>het meest interessant.</i></p><table><tr><th>Grund</th><th>Komparativ</th><th>Superlativ</th></tr><tr><td>mooi</td><td>mooier</td><td>mooist</td></tr><tr><td>groot</td><td>groter</td><td>grootst</td></tr><tr><td>goed</td><td>beter</td><td>best</td></tr><tr><td>veel</td><td>meer</td><td>meest</td></tr><tr><td>weinig</td><td>minder</td><td>minst</td></tr><tr><td>graag</td><td>liever</td><td>liefst</td></tr></table>"
+    },
+    {
+     "h": "Unregelmäßig & Tipps",
+     "html": "<p><b>goed – beter – best</b>, <b>veel – meer – meest</b>, <b>graag – liever – liefst</b>. Vor Nomen im Komparativ bekommt das Adjektiv ein <b>-e</b> (außer bei <i>een + het-Wort</i>): <i>een <b>grotere</b> kamer</i>. Wörter auf -s/-sch: Superlativ ohne zusätzliches -t (<i>het mooist</i> aber <i>het snelst</i>).</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Utrecht is kleiner dan Amsterdam.",
+     "Utrecht ist kleiner als Amsterdam."
+    ],
+    [
+     "De trein is sneller dan de bus.",
+     "Der Zug ist schneller als der Bus."
+    ],
+    [
+     "Dit is het mooist.",
+     "Das ist am schönsten."
+    ],
+    [
+     "Ik ben even groot als jij.",
+     "Ich bin genauso groß wie du."
+    ],
+    [
+     "Dat is beter dan niets.",
+     "Das ist besser als nichts."
+    ],
+    [
+     "Een grotere kamer, alstublieft.",
+     "Ein größeres Zimmer, bitte."
+    ]
+   ],
+   "cloze": [
+    [
+     "Dat is ___ dan dat. (billiger)",
+     "goedkoper",
+     [
+      "goedkoop",
+      "goedkoopst",
+      "goedkopere"
+     ],
+     "Komparativ = -er."
+    ],
+    [
+     "Utrecht is kleiner ___ Amsterdam.",
+     "dan",
+     [
+      "als",
+      "dat",
+      "van"
+     ],
+     "Vergleich = dan."
+    ],
+    [
+     "goed – ___ – best",
+     "beter",
+     [
+      "goeder",
+      "meer",
+      "gooder"
+     ],
+     "goed → beter."
+    ],
+    [
+     "veel – ___ – meest",
+     "meer",
+     [
+      "veeler",
+      "meerder",
+      "beter"
+     ],
+     "veel → meer."
+    ],
+    [
+     "Hij is even groot ___ ik.",
+     "als",
+     [
+      "dan",
+      "van",
+      "dat"
+     ],
+     "Gleichheit: even … als."
+    ],
+    [
+     "Dit is het ___ . (am schönsten)",
+     "mooist",
+     [
+      "mooier",
+      "mooi",
+      "mooie"
+     ],
+     "Superlativ = het mooist."
     ]
    ]
   },
@@ -1649,6 +2503,222 @@
    ]
   },
   {
+   "id": "u28",
+   "title": "Unregelmäßige Verben & Perfekt-Liste",
+   "level": "A2",
+   "goal": "Die häufigsten starken Verben kennen – Infinitiv, Imperfekt, Partizip.",
+   "lesson": [
+    {
+     "h": "Starke Verben",
+     "html": "<p>Viele häufige Verben verändern den Stammvokal. Lerne sie als Dreierpack: <b>Infinitiv – Imperfekt – Partizip</b>.</p><table><tr><th>Infinitiv</th><th>Imperfekt</th><th>Partizip</th><th>Deutsch</th></tr><tr><td>drinken</td><td>dronk</td><td>gedronken</td><td>trinken</td></tr><tr><td>eten</td><td>at</td><td>gegeten</td><td>essen</td></tr><tr><td>geven</td><td>gaf</td><td>gegeven</td><td>geben</td></tr><tr><td>lezen</td><td>las</td><td>gelezen</td><td>lesen</td></tr><tr><td>nemen</td><td>nam</td><td>genomen</td><td>nehmen</td></tr><tr><td>schrijven</td><td>schreef</td><td>geschreven</td><td>schreiben</td></tr><tr><td>spreken</td><td>sprak</td><td>gesproken</td><td>sprechen</td></tr><tr><td>vinden</td><td>vond</td><td>gevonden</td><td>finden</td></tr></table>"
+    },
+    {
+     "h": "Mit zijn oder hebben?",
+     "html": "<p><b>zijn</b> bei Bewegung/Zustandswechsel: <i>gaan, komen, vallen, blijven, worden, sterven</i> → <i>Ik <b>ben</b> gegaan.</i> <b>hebben</b> bei allem anderen: <i>Ik <b>heb</b> gegeten.</i></p><p>Bei <b>trennbaren</b> Verben steht <b>ge</b> in der Mitte: <i>opstaan → <b>op</b>ge<b>staan</b></i>. Bei Verben mit <b>be-, ge-, ver-, her-, ont-</b> kein ge-: <i>vergeten → vergeten</i> (nicht gevergeten).</p>"
+    },
+    {
+     "h": "Lerntipp",
+     "html": "<p>Lerne nicht alles auf einmal: erst <b>zijn, hebben, gaan, komen, doen, zien, kunnen, willen</b>, dann Essen/Trinken, dann Alltagsverben. Wiederhole sie mit dem Drill „Unregelmäßige Verben\" über den Kurs.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik heb koffie gedronken.",
+     "Ich habe Kaffee getrunken."
+    ],
+    [
+     "Zij gaf me een boek.",
+     "Sie gab mir ein Buch."
+    ],
+    [
+     "Ik ben in Parijs geweest.",
+     "Ich bin in Paris gewesen."
+    ],
+    [
+     "Hij nam de trein naar huis.",
+     "Er nahm den Zug nach Hause."
+    ],
+    [
+     "Wat heb je gedaan?",
+     "Was hast du getan?"
+    ],
+    [
+     "Ik schreef een brief.",
+     "Ich schrieb einen Brief."
+    ]
+   ],
+   "cloze": [
+    [
+     "drinken – dronk – ___",
+     "gedronken",
+     [
+      "gedrinkt",
+      "gedrunken",
+      "gedronk"
+     ],
+     "Partizip: gedronken."
+    ],
+    [
+     "eten – at – ___",
+     "gegeten",
+     [
+      "geeten",
+      "gegeet",
+      "gegetend"
+     ],
+     "Partizip: gegeten."
+    ],
+    [
+     "Ik ___ in Parijs geweest. (bin)",
+     "ben",
+     [
+      "heb",
+      "was",
+      "word"
+     ],
+     "zijn → ben geweest."
+    ],
+    [
+     "Ik ___ koffie gedronken. (habe)",
+     "heb",
+     [
+      "ben",
+      "had",
+      "hebt"
+     ],
+     "Perfekt mit hebben."
+    ],
+    [
+     "Hij ___ de trein. (nahm)",
+     "nam",
+     [
+      "neemt",
+      "genomen",
+      "nome"
+     ],
+     "nemen → nam."
+    ],
+    [
+     "Ik ___ een brief. (schrieb)",
+     "schreef",
+     [
+      "schrijft",
+      "geschreven",
+      "schrijven"
+     ],
+     "schrijven → schreef."
+    ]
+   ]
+  },
+  {
+   "id": "u27",
+   "title": "Imperfekt (einfache Vergangenheit)",
+   "level": "A2",
+   "goal": "Das Präteritum bilden und von Perfekt unterscheiden: erzählen, was war.",
+   "lesson": [
+    {
+     "h": "Wann Imperfekt?",
+     "html": "<p>Das <b>Imperfekt</b> nutzt man beim <b>Erzählen</b>, für <b>Zustände</b> und bei <b>was, had, kon, wilde, moest, mocht, ging, kwam</b>. Das <b>Perfekt</b> (hebben/zijn + ge-…) nutzt man für <b>abgeschlossene Handlungen</b> im Gespräch (siehe Einheit Perfekt). Faustregel: Hilfs- und Modalverben immer im Imperfekt (<i>Ik was ziek.</i>), sonst im Gespräch meist Perfekt.</p>"
+    },
+    {
+     "h": "Regelmäßig: -te / -de",
+     "html": "<p>Stamm + <b>-te</b> (wenn der Stamm auf <b>’t kofschip</b> endet: t, k, f, s, ch, p) sonst <b>-de</b>. Plural: <b>-ten / -den</b>.</p><table><tr><th>Infinitiv</th><th>Stamm</th><th>ik/hij …</th><th>wij …</th></tr><tr><td>werken</td><td>werk</td><td>werk<b>te</b></td><td>werk<b>ten</b></td></tr><tr><td>spelen</td><td>speel</td><td>speel<b>de</b></td><td>speel<b>den</b></td></tr><tr><td>wonen</td><td>woon</td><td>woon<b>de</b></td><td>woon<b>den</b></td></tr><tr><td>maken</td><td>maak</td><td>maak<b>te</b></td><td>maak<b>ten</b></td></tr></table><p>Eselsbrücke ’t kofschip: <b>t</b>, <b>k</b>, <b>f</b>, <b>s</b>, <b>ch</b>, <b>p</b> → -te.</p>"
+    },
+    {
+     "h": "Wichtigste unregelmäßige Formen",
+     "html": "<table><tr><th>Inf.</th><th>Sg.</th><th>Pl.</th></tr><tr><td>zijn</td><td>was</td><td>waren</td></tr><tr><td>hebben</td><td>had</td><td>hadden</td></tr><tr><td>gaan</td><td>ging</td><td>gingen</td></tr><tr><td>komen</td><td>kwam</td><td>kwamen</td></tr><tr><td>kunnen</td><td>kon</td><td>konden</td></tr><tr><td>willen</td><td>wilde</td><td>wilden</td></tr><tr><td>moeten</td><td>moest</td><td>moesten</td></tr><tr><td>zien</td><td>zag</td><td>zagen</td></tr></table>"
+    }
+   ],
+   "sentences": [
+    [
+     "Het was leuk.",
+     "Es war nett."
+    ],
+    [
+     "Ik had honger.",
+     "Ich hatte Hunger."
+    ],
+    [
+     "Wij gingen naar huis.",
+     "Wir gingen nach Hause."
+    ],
+    [
+     "Hij werkte veel.",
+     "Er arbeitete viel."
+    ],
+    [
+     "Vroeger woonde ik in Berlijn.",
+     "Früher wohnte ich in Berlin."
+    ],
+    [
+     "Ik kon niet slapen.",
+     "Ich konnte nicht schlafen."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ___ ziek. (war)",
+     "was",
+     [
+      "ben",
+      "waren",
+      "wees"
+     ],
+     "zijn → was."
+    ],
+    [
+     "Wij ___ thuis. (waren)",
+     "waren",
+     [
+      "was",
+      "zijn",
+      "geweest"
+     ],
+     "Plural = waren."
+    ],
+    [
+     "Hij ___ veel. (arbeitete)",
+     "werkte",
+     [
+      "werkde",
+      "werkt",
+      "werkten"
+     ],
+     "werk endet auf k → -te."
+    ],
+    [
+     "Ik ___ in Berlijn. (wohnte)",
+     "woonde",
+     [
+      "woonte",
+      "woon",
+      "woonden"
+     ],
+     "woon endet auf n → -de."
+    ],
+    [
+     "Ik ___ honger. (hatte)",
+     "had",
+     [
+      "heb",
+      "hebt",
+      "hadden"
+     ],
+     "hebben → had."
+    ],
+    [
+     "Zij ___ te laat. (kam)",
+     "kwam",
+     [
+      "kom",
+      "kwamen",
+      "gekomen"
+     ],
+     "komen → kwam."
+    ]
+   ]
+  },
+  {
    "id": "u16",
    "title": "Pläne, Zukunft & Nebensätze",
    "level": "A2",
@@ -1749,6 +2819,654 @@
       "gingen"
      ],
      "wij → gaan + Infinitiv."
+    ]
+   ]
+  },
+  {
+   "id": "u30",
+   "title": "Konjunktionen & Wortstellung",
+   "level": "A2",
+   "goal": "Sätze verbinden und die Wortstellung (V2, Nebensatz, Inversion) sicher beherrschen.",
+   "lesson": [
+    {
+     "h": "Hauptsatz-Konjunktionen",
+     "html": "<p><b>en</b> (und), <b>maar</b> (aber), <b>of</b> (oder), <b>want</b> (denn), <b>dus</b> (also): <b>keine Verbumstellung</b>.</p><div class=\"ex\">Ik ben moe, <b>maar</b> ik ga naar het werk.</div><div class=\"ex\">Het regent, <b>dus</b> ik blijf thuis.</div>"
+    },
+    {
+     "h": "Nebensatz-Konjunktionen",
+     "html": "<p><b>omdat</b> (weil), <b>dat</b> (dass), <b>als</b> (wenn/falls), <b>toen</b> (als, Vergangenheit), <b>terwijl</b> (während), <b>hoewel</b> (obwohl), <b>zodat</b> (damit), <b>voordat</b> (bevor), <b>nadat</b> (nachdem), <b>tot</b>/<b>totdat</b> (bis), <b>of</b> (ob) → Verb <b>ans Ende</b>.</p><div class=\"ex\">Ik wacht, <b>terwijl</b> jij <b>eet</b>.</div><div class=\"ex\">Ik ben blijven slapen, <b>hoewel</b> de wekker <b>ging</b>.</div><div class=\"ex\">Ik weet niet, <b>of</b> hij <b>komt</b>.</div><p>Zusammengesetzte Zeiten im Nebensatz: <i>… omdat ik het <b>gedaan heb</b> / gedaan <b>had</b></i> – beide Reihenfolgen sind möglich.</p>"
+    },
+    {
+     "h": "Reihenfolge im Satz",
+     "html": "<p><b>Position 2</b> = konjugiertes Verb. Mittelfeld typisch: <b>Subjekt – Zeit – Art/Weise – Ort</b> (TeKaMoLo wie im Deutschen).</p><div class=\"ex\">Ik ga <b>morgen</b> <b>met de trein</b> <b>naar Utrecht</b>.</div><p><b>Toen</b> (als/damals) für einmalige Vergangenheit, <b>als</b> für Gegenwart/Zukunft und Wiederholung: <i>Toen ik jong was, … – Als ik jong ben, …</i></p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik wacht, terwijl jij eet.",
+     "Ich warte, während du isst."
+    ],
+    [
+     "Hoewel het regent, ga ik fietsen.",
+     "Obwohl es regnet, fahre ich Rad."
+    ],
+    [
+     "Toen ik klein was, woonde ik in Berlijn.",
+     "Als ich klein war, wohnte ich in Berlin."
+    ],
+    [
+     "Het regent, dus ik blijf thuis.",
+     "Es regnet, also bleibe ich zu Hause."
+    ],
+    [
+     "Ik weet niet of hij komt.",
+     "Ich weiß nicht, ob er kommt."
+    ],
+    [
+     "Voordat ik ga, bel ik je.",
+     "Bevor ich gehe, rufe ich dich an."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik wacht, ___ jij eet. (während)",
+     "terwijl",
+     [
+      "hoewel",
+      "zodat",
+      "dus"
+     ],
+     "terwijl = während."
+    ],
+    [
+     "___ het regent, ga ik fietsen. (Obwohl)",
+     "Hoewel",
+     [
+      "Terwijl",
+      "Zodat",
+      "Want"
+     ],
+     "hoewel = obwohl."
+    ],
+    [
+     "___ ik klein was … (Als, damals)",
+     "Toen",
+     [
+      "Als",
+      "Dus",
+      "Want"
+     ],
+     "Vergangenheit: toen."
+    ],
+    [
+     "Het regent, ___ ik blijf thuis. (also)",
+     "dus",
+     [
+      "omdat",
+      "dat",
+      "hoewel"
+     ],
+     "dus = Hauptsatz."
+    ],
+    [
+     "Ik blijf thuis, ___ het regent. (weil)",
+     "omdat",
+     [
+      "dus",
+      "maar",
+      "wanneer"
+     ],
+     "omdat → Verb am Ende."
+    ],
+    [
+     "Ik weet niet ___ hij komt. (ob)",
+     "of",
+     [
+      "dat",
+      "als",
+      "toen"
+     ],
+     "of = ob."
+    ]
+   ]
+  },
+  {
+   "id": "u29",
+   "title": "Das Wörtchen „er\" & Pronominaladverbien",
+   "level": "A2",
+   "goal": "Das schwierigste Wort der Anfänger: „er\" in vier Funktionen und Wörter wie ermee, waarmee.",
+   "lesson": [
+    {
+     "h": "Vier Funktionen von „er\"",
+     "html": "<table><tr><th>Funktion</th><th>Beispiel</th></tr><tr><td>1. „da/dort\" (Ort)</td><td>Ik ben <b>er</b> al. (Ich bin schon da.)</td></tr><tr><td>2. „es gibt\" (er is/zijn)</td><td><b>Er</b> is een probleem. <b>Er</b> zijn twee tafels.</td></tr><tr><td>3. Mengenwort ersetzt Nomen</td><td>Ik heb <b>er</b> twee. (Ich habe zwei [davon].)</td></tr><tr><td>4. Präposition + er</td><td>Ik denk <b>eraan</b>. (Ich denke daran.)</td></tr></table>"
+    },
+    {
+     "h": "Pronominaladverbien",
+     "html": "<p>Statt <i>aan het</i>, <i>met het</i> (Sachen!) sagt man <b>eraan</b>, <b>ermee</b>, <b>erop</b>, <b>erover</b>, <b>ervoor</b>. Für Personen bleibt <i>aan hem</i>, <i>met haar</i>. Fragen: <b>waarmee</b> (womit), <b>waarover</b> (worüber), <b>waarvoor</b> (wofür), <b>waarom</b> (warum).</p><div class=\"ex\">Waar wacht je <b>op</b>? → Waar<b>op</b> wacht je? <i>Ik wacht <b>erop</b>.</i></div><div class=\"ex\">Wat doe je <b>ermee</b>? (Was machst du damit?)</div>"
+    },
+    {
+     "h": "Stellung",
+     "html": "<p><b>er</b> steht meist <b>direkt nach dem Verb / Subjekt</b>: <i>Ik ga <b>er</b> morgen naartoe.</i> (ich gehe morgen dahin). Bei <i>er is/zijn</i> kann <b>Er</b> auch am Satzanfang stehen: <i>Er is hier een winkel.</i> Das erste „er\" im Satz ist meist ein Ort/„es gibt\", das zweite ein Stellvertreter.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik ben er al.",
+     "Ich bin schon da."
+    ],
+    [
+     "Er is een probleem.",
+     "Es gibt ein Problem."
+    ],
+    [
+     "Ik heb er twee.",
+     "Ich habe zwei [davon]."
+    ],
+    [
+     "Ik denk eraan.",
+     "Ich denke daran."
+    ],
+    [
+     "Waarom kom je niet?",
+     "Warum kommst du nicht?"
+    ],
+    [
+     "Wat doe je ermee?",
+     "Was machst du damit?"
+    ]
+   ],
+   "cloze": [
+    [
+     "___ is een probleem. (Es gibt)",
+     "Er",
+     [
+      "Het",
+      "Dat",
+      "Zij"
+     ],
+     "Er is = es gibt."
+    ],
+    [
+     "Ik denk ___. (daran)",
+     "eraan",
+     [
+      "aan het",
+      "het aan",
+      "daaraan"
+     ],
+     "eraan = daran."
+    ],
+    [
+     "Ik wacht ___. (darauf)",
+     "erop",
+     [
+      "eraan",
+      "ermee",
+      "ervoor"
+     ],
+     "wachten op → erop."
+    ],
+    [
+     "___ kom je niet? (Warum)",
+     "Waarom",
+     [
+      "Waarmee",
+      "Waaraan",
+      "Waarover"
+     ],
+     "waarom = warum."
+    ],
+    [
+     "Ik heb ___ twee. (davon)",
+     "er",
+     [
+      "het",
+      "dat",
+      "ze"
+     ],
+     "Mengenwort er."
+    ],
+    [
+     "Wat doe je ___? (damit)",
+     "ermee",
+     [
+      "erop",
+      "eraan",
+      "ervoor"
+     ],
+     "doen met → ermee."
+    ]
+   ]
+  },
+  {
+   "id": "u31",
+   "title": "Reflexive Verben & Partikeln",
+   "level": "A2",
+   "goal": "Reflexive Verben (zich) und die kleinen Wörter, die Niederländisch natürlich klingen lassen.",
+   "lesson": [
+    {
+     "h": "Reflexive Verben",
+     "html": "<p><b>zich + Verb</b>: ik <b>me</b>, jij <b>je</b>, u <b>zich</b>, hij/zij <b>zich</b>, wij <b>ons</b>, jullie <b>je</b>, zij <b>zich</b>.</p><div class=\"ex\">Ik <b>was me</b>. – Hij <b>wast zich</b>. – Wij <b>haasten ons</b>.</div><p>Häufig: <b>zich wassen, zich voelen, zich haasten, zich vergissen, zich herinneren</b>. Oft anders als im Deutschen: <i>Ik herinner me</i>, <i>Ik vergis me</i>.</p>"
+    },
+    {
+     "h": "Modalpartikeln",
+     "html": "<p>Diese Wörter machen Sätze weicher und natürlicher: <b>maar</b> (doch/ruhig), <b>even</b> (mal kurz), <b>toch</b> (doch), <b>wel</b> (schon/doch), <b>eens</b> (mal), <b>gewoon</b> (einfach), <b>hè</b> (ne?), <b>zeg</b>, <b>nou</b>, <b>hoor</b> (versteh/ok).</p><div class=\"ex\">Kom <b>maar</b> binnen. – Wacht <b>even</b>. – Het is <b>toch</b> mooi?</div><div class=\"ex\">Ik kom <b>wel</b>. (Ich komme schon.) – Dat is <b>gewoon</b> goed. – Dank je <b>hoor</b>.</div>"
+    },
+    {
+     "h": "Ausspruch im Alltag",
+     "html": "<p>Vor allem <b>gewoon</b> hörst du in Podcasts dauernd: „einfach\", „ganz normal\", „wirklich\". <b>Nou</b> = nun/also; <b>nou ja</b> = na ja; <b>hè?</b> = ne?; <b>zeg</b> = sag mal.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik voel me goed.",
+     "Ich fühle mich gut."
+    ],
+    [
+     "Haast je!",
+     "Beeil dich!"
+    ],
+    [
+     "Kom maar binnen.",
+     "Komm ruhig rein."
+    ],
+    [
+     "Kijk eens!",
+     "Schau mal!"
+    ],
+    [
+     "Het is gewoon goed.",
+     "Es ist einfach gut."
+    ],
+    [
+     "Ik herinner me dat niet.",
+     "Ich erinnere mich nicht daran."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ___ me goed. (fühle)",
+     "voel",
+     [
+      "voelt",
+      "voelen",
+      "gevoeld"
+     ],
+     "ik voel me."
+    ],
+    [
+     "Hij wast ___ . (sich)",
+     "zich",
+     [
+      "me",
+      "je",
+      "ons"
+     ],
+     "3. Person: zich."
+    ],
+    [
+     "Wij haasten ___ . (uns)",
+     "ons",
+     [
+      "zich",
+      "je",
+      "me"
+     ],
+     "wij … ons."
+    ],
+    [
+     "Kom ___ binnen. (ruhig)",
+     "maar",
+     [
+      "dus",
+      "toch",
+      "nou"
+     ],
+     "maar = ruhig."
+    ],
+    [
+     "Kijk ___ ! (mal)",
+     "eens",
+     [
+      "ook",
+      "nou",
+      "hoor"
+     ],
+     "eens = mal."
+    ],
+    [
+     "Ik kom ___ . (schon)",
+     "wel",
+     [
+      "maar",
+      "gewoon",
+      "eens"
+     ],
+     "wel = schon."
+    ]
+   ]
+  },
+  {
+   "id": "u32",
+   "title": "Höflich & hypothetisch: zou, zouden, wensen",
+   "level": "A2",
+   "goal": "Wünsche, höfliche Bitten und „würde/hätte\"-Sätze bilden.",
+   "lesson": [
+    {
+     "h": "zou / zouden",
+     "html": "<p><b>zou</b> (Sg.) / <b>zouden</b> (Pl.) + Infinitiv = „würde\". Höflicher als der Imperativ: <i>Ik <b>zou</b> graag een kamer willen.</i> Rat: <i>Je <b>zou</b> naar de dokter moeten gaan.</i></p><div class=\"ex\"><b>Zou</b> u dat kunnen herhalen? – Ik <b>zou</b> graag meer willen weten.</div>"
+    },
+    {
+     "h": "Wenn-Sätze (irreal)",
+     "html": "<p><b>Als</b> + Imperfekt, <b>dan zou</b> + Infinitiv: <i>Als ik tijd had, <b>zou</b> ik meer reizen.</i> (Wenn ich Zeit hätte, würde ich mehr reisen.) Nach „als\" im Nebensatz: Verb ans Ende. Hauptsatz mit <i>dan</i>: Inversion (<i>dan zou ik</i>).</p><div class=\"ex\">Als ik rijk was, <b>zou ik</b> een huis kopen.</div>"
+    },
+    {
+     "h": "Wünsche & Tipps",
+     "html": "<p><b>Ik wou dat…</b> + Imperfekt: <i>Ik wou dat ik meer tijd had.</i> (Ich wollte, ich hätte mehr Zeit.) <b>Misschien kunnen we…</b> (Vielleicht könnten wir …), <b>Wat dacht je van…?</b> (Wie wäre es mit …?). Kurze Höflichkeitsform: <b>Mag ik…?</b> bleibt Standard.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik zou graag koffie willen.",
+     "Ich hätte gern Kaffee."
+    ],
+    [
+     "Zou u dat kunnen herhalen?",
+     "Könnten Sie das wiederholen?"
+    ],
+    [
+     "Als ik tijd had, zou ik meer reizen.",
+     "Wenn ich Zeit hätte, würde ich mehr reisen."
+    ],
+    [
+     "Ik wou dat ik meer tijd had.",
+     "Ich wollte, ich hätte mehr Zeit."
+    ],
+    [
+     "Wat dacht je van koffie?",
+     "Wie wäre es mit Kaffee?"
+    ],
+    [
+     "Je zou naar de dokter moeten gaan.",
+     "Du solltest zum Arzt gehen."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ___ graag koffie willen. (würde)",
+     "zou",
+     [
+      "zal",
+      "zouden",
+      "wil"
+     ],
+     "zou + willen."
+    ],
+    [
+     "Wij ___ komen. (würden)",
+     "zouden",
+     [
+      "zou",
+      "zullen",
+      "zal"
+     ],
+     "Plural = zouden."
+    ],
+    [
+     "Als ik tijd ___ , zou ik reizen. (hätte)",
+     "had",
+     [
+      "heb",
+      "hadden",
+      "gehad"
+     ],
+     "Als + Imperfekt."
+    ],
+    [
+     "Als ik rijk ___ , zou ik … (wäre)",
+     "was",
+     [
+      "ben",
+      "waren",
+      "geweest"
+     ],
+     "Als + was."
+    ],
+    [
+     "Wat dacht je ___ koffie?",
+     "van",
+     [
+      "aan",
+      "met",
+      "over"
+     ],
+     "wat dacht je van."
+    ],
+    [
+     "Ik wou dat ik meer tijd ___ . (hätte)",
+     "had",
+     [
+      "heb",
+      "hebben",
+      "zou"
+     ],
+     "Wunsch: wou dat + Imperfekt."
+    ]
+   ]
+  },
+  {
+   "id": "u33",
+   "title": "Infinitivsätze: om te, te + Infinitiv",
+   "level": "A2",
+   "goal": "„um zu\" und „zu\"-Sätze bilden.",
+   "lesson": [
+    {
+     "h": "om te",
+     "html": "<p><b>om … te + Infinitiv</b> = „um … zu\": <i>Ik ga naar de winkel <b>om</b> brood <b>te</b> kopen.</i> Das <b>te</b> steht direkt vor dem Infinitiv, das <b>om</b> am Satzanfang des Nebensatzes. Auch nach Adjektiven: <i>Het is moeilijk <b>om</b> Nederlands <b>te</b> leren.</i></p>"
+    },
+    {
+     "h": "te ohne om / mit Modalverben",
+     "html": "<p>Nach <b>proberen, beginnen, hopen, vergeten, durven, beloven</b> wird meist <b>om … te</b> gebraucht: <i>Ik probeer <b>om</b> vroeg <b>te</b> komen.</i> Modalverben & <b>gaan, laten, zien, horen</b> brauchen <b>kein te</b>: <i>Ik kan komen. Ik ga eten.</i></p><div class=\"ex\">Trennbare Verben: <i>op te staan</i> (te zwischen Präfix und Stamm: <b>op</b> + <b>te</b> + <b>staan</b>)</div>"
+    },
+    {
+     "h": "Typische Muster",
+     "html": "<p><b>Het is leuk / moeilijk / belangrijk om … te …</b>: <i>Het is belangrijk om water te drinken.</i> <b>Ik heb geen zin om …</b> (Ich habe keine Lust zu …). <b>Ik ben van plan om …</b> (Ich habe vor …).</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik ga naar de winkel om brood te kopen.",
+     "Ich gehe zum Laden, um Brot zu kaufen."
+    ],
+    [
+     "Het is moeilijk om Nederlands te leren.",
+     "Es ist schwer, Niederländisch zu lernen."
+    ],
+    [
+     "Ik probeer vroeg te komen.",
+     "Ich versuche, früh zu kommen."
+    ],
+    [
+     "Ik heb geen zin om te werken.",
+     "Ich habe keine Lust zu arbeiten."
+    ],
+    [
+     "Ik ben van plan om te gaan.",
+     "Ich habe vor zu gehen."
+    ],
+    [
+     "Het is belangrijk om water te drinken.",
+     "Es ist wichtig, Wasser zu trinken."
+    ]
+   ],
+   "cloze": [
+    [
+     "Ik ga naar de winkel ___ brood te kopen.",
+     "om",
+     [
+      "in",
+      "tot",
+      "voor"
+     ],
+     "om … te = um … zu."
+    ],
+    [
+     "Het is moeilijk om Nederlands ___ leren.",
+     "te",
+     [
+      "om",
+      "dat",
+      "van"
+     ],
+     "om … te."
+    ],
+    [
+     "Ik probeer vroeg ___ komen.",
+     "te",
+     [
+      "om",
+      "met",
+      "aan"
+     ],
+     "proberen + te."
+    ],
+    [
+     "Ik ___ geen zin. (habe)",
+     "heb",
+     [
+      "ben",
+      "heeft",
+      "hebt"
+     ],
+     "ik heb."
+    ],
+    [
+     "Ik ga je ___. (abholen)",
+     "ophalen",
+     [
+      "opgehaald",
+      "haal op",
+      "ophaalt"
+     ],
+     "Infinitiv getrennt gebraucht."
+    ],
+    [
+     "Ik ___ niet. (traue mich)",
+     "durf",
+     [
+      "durft",
+      "durven",
+      "gedurfd"
+     ],
+     "ik durf."
+    ]
+   ]
+  },
+  {
+   "id": "u34",
+   "title": "Relativsätze & Passiv",
+   "level": "A2",
+   "goal": "Dinge näher beschreiben (der Mann, der …) und das Passiv erkennen.",
+   "lesson": [
+    {
+     "h": "Relativsätze",
+     "html": "<p>Bezugswort + <b>die</b> (de-Wort / Plural) oder <b>dat</b> (het-Wort) + Verb am Ende.</p><div class=\"ex\">De man <b>die</b> daar staat, is mijn vader.</div><div class=\"ex\">Het huis <b>dat</b> ik koop, is groot.</div><div class=\"ex\">De mensen <b>die</b> hier wonen, zijn aardig.</div><p>Mit Präposition: <b>waar</b> + Präp.: <i>Het boek <b>waar ik naar kijk</b></i> / Personen: <i>De man <b>met wie</b> ik praat.</i> Auch <b>wat</b> nach <i>alles, iets, niets</i>: <i>Alles <b>wat</b> je zegt.</i></p>"
+    },
+    {
+     "h": "Passiv",
+     "html": "<p><b>worden + Partizip</b> = Vorgangspassiv: <i>De brief <b>wordt</b> geschreven.</i> (Der Brief wird geschrieben.) <b>Zijn + Partizip</b> = Zustand: <i>Het raam <b>is</b> kapot.</i> Agens mit <b>door</b>: <i>De brief wordt <b>door</b> hem geschreven.</i></p><div class=\"ex\">Hier <b>wordt</b> Nederlands <b>gesproken</b>. – Het eten <b>is</b> klaar.</div><p>Imperfekt: <i>De brief <b>werd</b> geschreven.</i> Meist hörst du es in Durchsagen: <i>De trein wordt vertraagd.</i></p>"
+    },
+    {
+     "h": "Beim Hören",
+     "html": "<p>Schilder & Durchsagen: <i>Dit station wordt verbouwd. De deur wordt gesloten.</i> Erkenne <b>wordt + Partizip</b> als „wird …\". Relativpronomen am Satzbeginn: <b>die/dat</b> markiert eine nähere Beschreibung.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "De man die daar staat, is mijn vader.",
+     "Der Mann, der dort steht, ist mein Vater."
+    ],
+    [
+     "Het huis dat ik koop, is groot.",
+     "Das Haus, das ich kaufe, ist groß."
+    ],
+    [
+     "Hier wordt Nederlands gesproken.",
+     "Hier wird Niederländisch gesprochen."
+    ],
+    [
+     "De trein is vertraagd.",
+     "Der Zug ist verspätet."
+    ],
+    [
+     "Het station wordt verbouwd.",
+     "Der Bahnhof wird umgebaut."
+    ],
+    [
+     "Alles wat je zegt, is waar.",
+     "Alles, was du sagst, ist wahr."
+    ]
+   ],
+   "cloze": [
+    [
+     "De man ___ daar staat … (der)",
+     "die",
+     [
+      "dat",
+      "wat",
+      "dit"
+     ],
+     "de-Wort → die."
+    ],
+    [
+     "Het huis ___ ik koop … (das)",
+     "dat",
+     [
+      "die",
+      "wat",
+      "dit"
+     ],
+     "het-Wort → dat."
+    ],
+    [
+     "Alles ___ je zegt … (was)",
+     "wat",
+     [
+      "die",
+      "dat",
+      "dit"
+     ],
+     "nach alles → wat."
+    ],
+    [
+     "Hier ___ Nederlands gesproken. (wird)",
+     "wordt",
+     [
+      "is",
+      "worden",
+      "werd"
+     ],
+     "Passiv: wordt + Partizip."
+    ],
+    [
+     "De trein is ___ . (verspätet)",
+     "vertraagd",
+     [
+      "vertragen",
+      "vertraagde",
+      "vertrag"
+     ],
+     "Partizip als Adjektiv."
+    ],
+    [
+     "Het raam ___ kapot. (ist)",
+     "is",
+     [
+      "wordt",
+      "was",
+      "heeft"
+     ],
+     "Zustand: zijn."
     ]
    ]
   },
@@ -1959,6 +3677,222 @@
      "zenuwachtig = nervös."
     ]
    ]
+  },
+  {
+   "id": "u35",
+   "title": "Gesprochenes Niederländisch (für Podcasts)",
+   "level": "A2",
+   "goal": "Schnelle, verschluckte Alltagssprache verstehen – der Schlüssel zu Podcasts und Gesprächen.",
+   "lesson": [
+    {
+     "h": "Verschluckte Wörter",
+     "html": "<p>In schneller Sprache werden Wörter verkürzt: <b>ik heb</b> → „k heb\", <b>het is</b> → „’t is\", <b>hebben we</b> → „hebbe we\", <b>gewoon</b> → „gwoon\", <b>eigenlijk</b> → „eigelijk\", <b>natuurlijk</b> → „natuurlijk\" (klingt wie „natürlijk\"), <b>wat is dat</b> → „wassat?\".</p><div class=\"ex\"><b>’k Weet ’t niet.</b> = Ik weet het niet.</div><div class=\"ex\"><b>Ge-</b> am Wortanfang wird fast nur „ch-\" gehaucht: <i>gedaan</i> → „chedaan\".</div>"
+    },
+    {
+     "h": "Füllwörter erkennen",
+     "html": "<p><b>eigenlijk</b> (eigentlich), <b>zeg maar</b> (sozusagen), <b>weet je</b> (weißt du), <b>nou ja</b> (na ja), <b>dus</b> (also), <b>toch</b>, <b>best</b> (ziemlich: <i>best leuk</i>), <b>echt</b> (wirklich), <b>wel</b>, <b>hè</b>. Nicht jedes Füllwort musst du übersetzen – achte auf <b>Verben, Zeit- und Ortsangaben</b>.</p>"
+    },
+    {
+     "h": "Strategie für Podcasts",
+     "html": "<p>1. Erst im Tempo „langsam\" hören. 2. Beim zweiten Hören auf <b>Wörter, die du kennst</b>, achten. 3. Transkript lesen. 4. Nachsprechen. Anfänger-Podcasts: Nederlands met Anna / NOS Journaal in makkelijke taal / Easy Dutch (YouTube). Nutze die Szenarien in der App, in denen die Sprecher in Alltagstempo reden.</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik weet het niet.",
+     "Ich weiß es nicht."
+    ],
+    [
+     "Eigenlijk wel.",
+     "Eigentlich schon."
+    ],
+    [
+     "Dat is best leuk.",
+     "Das ist ziemlich nett."
+    ],
+    [
+     "Weet je, het is zo.",
+     "Weißt du, es ist so."
+    ],
+    [
+     "Echt waar?",
+     "Wirklich wahr?"
+    ],
+    [
+     "Wat bedoel je?",
+     "Was meinst du?"
+    ]
+   ],
+   "cloze": [
+    [
+     "___ waar? (Wirklich)",
+     "Echt",
+     [
+      "Eigenlijk",
+      "Zeg",
+      "Hoor"
+     ],
+     "echt = wirklich."
+    ],
+    [
+     "Dat is ___ leuk. (ziemlich)",
+     "best",
+     [
+      "beste",
+      "beter",
+      "goed"
+     ],
+     "best = ziemlich."
+    ],
+    [
+     "Ik ___ het niet. (weiß)",
+     "weet",
+     [
+      "weten",
+      "weett",
+      "wet"
+     ],
+     "ik weet."
+    ],
+    [
+     "Ik ___ het. (verstehe)",
+     "snap",
+     [
+      "snapt",
+      "snappen",
+      "gesnapt"
+     ],
+     "ik snap."
+    ],
+    [
+     "Wat ___ je? (meinst)",
+     "bedoel",
+     [
+      "bedoelt",
+      "bedoelen",
+      "bedoeld"
+     ],
+     "bedoelen → je bedoelt/bedoel je."
+    ],
+    [
+     "___ , het gaat. (Na ja)",
+     "Nou ja",
+     [
+      "Ook al",
+      "Toch",
+      "Wel"
+     ],
+     "nou ja = na ja."
+    ]
+   ]
+  },
+  {
+   "id": "u36",
+   "title": "Nachrichten, Termine & E-Mails",
+   "level": "A2",
+   "goal": "Kurze Nachrichten, Termine und formelle E-Mails schreiben und verstehen.",
+   "lesson": [
+    {
+     "h": "Formelle E-Mail",
+     "html": "<p><b>Geachte heer/mevrouw,</b> (Sehr geehrte/r …) · <b>Hierbij</b> … (Hiermit …) · <b>Ik schrijf u omdat…</b> · <b>Alvast bedankt.</b> (Schon im Voraus danke) · <b>Met vriendelijke groet,</b> (Mit freundlichen Grüßen).</p><div class=\"ex\">Geachte mevrouw Jansen,<br>Ik wil graag een afspraak maken voor volgende week. Kunt u mij laten weten wanneer het schikt?<br>Met vriendelijke groet, A. Schmidt</div>"
+    },
+    {
+     "h": "Kurze Nachrichten (informell)",
+     "html": "<p><b>Hoi!</b> · <b>Tot zo!</b> (bis gleich) · <b>Ik ben onderweg.</b> (ich bin unterwegs) · <b>Ik ben er over 10 minuten.</b> · <b>Sorry, ik ben iets later.</b> · <b>Groetjes</b> / <b>Liefs</b> (Liebe Grüße) / <b>X</b>.</p>"
+    },
+    {
+     "h": "Termine",
+     "html": "<p><b>de afspraak</b> (Termin), <b>afzeggen</b> (absagen), <b>verzetten</b> (verschieben), <b>bevestigen</b> (bestätigen). <i>Kan ik mijn afspraak verzetten naar donderdag?</i> Zeit: <b>om half drie</b> (14:30), <b>kwart over drie</b> (15:15), <b>kwart voor vier</b> (15:45).</p>"
+    }
+   ],
+   "sentences": [
+    [
+     "Ik wil graag een afspraak maken.",
+     "Ich möchte gern einen Termin machen."
+    ],
+    [
+     "Kan ik mijn afspraak verzetten?",
+     "Kann ich meinen Termin verschieben?"
+    ],
+    [
+     "Ik ben onderweg.",
+     "Ich bin unterwegs."
+    ],
+    [
+     "Met vriendelijke groet.",
+     "Mit freundlichen Grüßen."
+    ],
+    [
+     "Wanneer schikt het u?",
+     "Wann passt es Ihnen?"
+    ],
+    [
+     "Alvast bedankt.",
+     "Schon vielen Dank im Voraus."
+    ]
+   ],
+   "cloze": [
+    [
+     "___ mevrouw, … (Sehr geehrte)",
+     "Geachte",
+     [
+      "Beste",
+      "Hoi",
+      "Hallo"
+     ],
+     "formell: Geachte."
+    ],
+    [
+     "Met vriendelijke ___ . (Grüße)",
+     "groet",
+     [
+      "groeten",
+      "goed",
+      "groen"
+     ],
+     "Met vriendelijke groet."
+    ],
+    [
+     "Ik ben ___ . (unterwegs)",
+     "onderweg",
+     [
+      "onderzee",
+      "onderop",
+      "onderdag"
+     ],
+     "onderweg = unterwegs."
+    ],
+    [
+     "Kan ik mijn afspraak ___ ? (verschieben)",
+     "verzetten",
+     [
+      "verzet",
+      "verzette",
+      "verzetting"
+     ],
+     "verzetten = verschieben."
+    ],
+    [
+     "___ bedankt. (Im Voraus)",
+     "Alvast",
+     [
+      "Altijd",
+      "Alles",
+      "Allen"
+     ],
+     "alvast bedankt."
+    ],
+    [
+     "Laat het me ___ . (wissen)",
+     "weten",
+     [
+      "weet",
+      "wist",
+      "geweten"
+     ],
+     "laten weten."
+    ]
+   ]
   }
  ],
  "placement": [
@@ -2095,6 +4029,17 @@
    "A2"
   ],
   [
+   "Der Zug ist schneller als der Bus. →",
+   [
+    "sneller",
+    "snel",
+    "snelst",
+    "het snelst"
+   ],
+   "u26",
+   "A2"
+  ],
+  [
    "Was bedeutet „Heeft u een kamer vrij?\"",
    [
     "Haben Sie ein Zimmer frei?",
@@ -2128,6 +4073,17 @@
    "A2"
   ],
   [
+   "Gestern war es sehr schön.",
+   [
+    "Het was gisteren erg mooi.",
+    "Het is gisteren erg mooi.",
+    "Het was gisteren erg mooi geweest.",
+    "Het wassen gisteren erg mooi."
+   ],
+   "u27",
+   "A2"
+  ],
+  [
    "Ich bleibe zu Hause, weil es regnet.",
    [
     "Ik blijf thuis omdat het regent.",
@@ -2136,6 +4092,28 @@
     "Ik blijf thuis want regent het."
    ],
    "u16",
+   "A2"
+  ],
+  [
+   "Wie sagt man „Ich bin schon da\"?",
+   [
+    "Ik ben er al.",
+    "Ik ben het al.",
+    "Ik ben daar al het.",
+    "Ik er ben al."
+   ],
+   "u29",
+   "A2"
+  ],
+  [
+   "Wenn ich Zeit hätte, würde ich reisen.",
+   [
+    "Als ik tijd had, zou ik reizen.",
+    "Als ik tijd heb, zou ik reizen.",
+    "Als ik tijd had, zal ik reizen.",
+    "Als had ik tijd, ik zou reizen."
+   ],
+   "u32",
    "A2"
   ]
  ],
@@ -2382,6 +4360,18 @@
   ]
  ],
  "lessons": {
+  "grammatik": {
+   "title": "Grammatik-Übersicht",
+   "html": "<p>Alle Grammatikthemen des Kurses in der Reihenfolge, in der du sie lernst. Tippe auf ein Thema, um die Lektion zu öffnen.</p><ul><li><a href=\"#/kurs/u01\">Aussprache & Schreibung</a></li><li><a href=\"#/kurs/u04\">Artikel de/het, Plural</a></li><li><a href=\"#/kurs/u05\">Verben im Präsens, Wortstellung</a></li><li><a href=\"#/kurs/u19\">Personalpronomen</a></li><li><a href=\"#/kurs/u06\">hebben/zijn, geen/niet</a></li><li><a href=\"#/kurs/u07\">Fragewörter</a></li><li><a href=\"#/kurs/u21\">Imperativ & Höflichkeit</a></li><li><a href=\"#/kurs/u08\">Modalverben</a></li><li><a href=\"#/kurs/u09\">Uhrzeit, Tage, Monate</a></li><li><a href=\"#/kurs/u22\">Ordnungszahlen & Datum</a></li><li><a href=\"#/kurs/u23\">Häufigkeit & Tagesablauf</a></li><li><a href=\"#/kurs/u10\">Possessiv</a></li><li><a href=\"#/kurs/u20\">Präpositionen</a></li><li><a href=\"#/kurs/u11\">Wegbeschreibung</a></li><li><a href=\"#/kurs/u12\">Adjektiv-Endungen</a></li><li><a href=\"#/kurs/u26\">Steigerung</a></li><li><a href=\"#/kurs/u14\">Trennbare Verben</a></li><li><a href=\"#/kurs/u15\">Perfekt</a></li><li><a href=\"#/kurs/u28\">Unregelmäßige Verben</a></li><li><a href=\"#/kurs/u27\">Imperfekt</a></li><li><a href=\"#/kurs/u16\">Futur & Nebensätze</a></li><li><a href=\"#/kurs/u30\">Konjunktionen & Satzstellung</a></li><li><a href=\"#/kurs/u29\">Das Wörtchen „er\"</a></li><li><a href=\"#/kurs/u31\">Reflexive Verben & Partikeln</a></li><li><a href=\"#/kurs/u32\">Konditional (zou)</a></li><li><a href=\"#/kurs/u33\">om … te</a></li><li><a href=\"#/kurs/u34\">Relativsätze & Passiv</a></li></ul><p><b>Merksätze:</b> Das konjugierte Verb steht in Hauptsätzen immer an Position 2, im Nebensatz am Ende. Es gibt nur zwei Artikel (de/het) und keine Fälle. Das Perfekt nutzt man im Gespräch, das Imperfekt beim Erzählen und bei was/had/kon/wilde/moest.</p>"
+  },
+  "a1check": {
+   "title": "A1-Checkliste",
+   "html": "<p>Nach A1 solltest du:</p><ul><li>Dich vorstellen, nach Namen, Herkunft und Beruf fragen.</li><li>Zahlen bis 1000, Uhrzeit, Wochentage, Monate und Datum verstehen.</li><li>Im Café/Restaurant bestellen, nach dem Weg fragen, einkaufen.</li><li>Einfache Sätze mit Präsens, hebben/zijn, Modalverben und Verneinung bilden.</li><li>Kurze Durchsagen und Schilder verstehen.</li></ul><p>Wenn du das kannst, hast du die Einheiten 1–18 des Kurses (Stufe A1) geschafft.</p>"
+  },
+  "a2check": {
+   "title": "A2-Checkliste",
+   "html": "<p>Nach A2 solltest du:</p><ul><li>Über Vergangenheit (Perfekt, Imperfekt), Zukunft und Pläne sprechen.</li><li>Nebensätze mit omdat/dat/als/toen/hoewel bilden.</li><li>Dinge vergleichen, Meinungen äußern und höflich bitten (zou).</li><li>Kurze E-Mails, Nachrichten und Termine schreiben.</li><li>Alltagsgespräche und langsame Podcasts im Kern verstehen.</li></ul><p>Das entspricht dem Niveau A2 des GER. Für B1 brauchst du dann viel Hören und Sprechen – nutze Podcasts mit Transkript.</p>"
+  },
   "aussprache": {
    "title": "Aussprache auf einen Blick",
    "html": "<p>Siehe auch Einheit 1 im Kurs. Kurzfassung: <b>ij/ei</b> = „ei\", <b>ui</b> = œy, <b>eu</b> = langes ö, <b>oe</b> = u, <b>ou/au</b> = „au\", <b>g/ch</b> = Kratzlaut, <b>sch</b> = s+ch, <b>w</b> weicher als im Deutschen.</p><p>Übe mit dem Sprech-Drill und höre jedes Wort im Tempo „langsam\".</p>"

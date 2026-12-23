@@ -1,6 +1,6 @@
 # Oefenen – Niederländisch für den Alltag
 
-Eine App, mit der du Niederländisch **von Grund auf** lernst: ein Kurs mit 18 Einheiten (Aussprache bis Smalltalk, A1 → A2), über 540 Wörter, 18 Alltags-Szenarien (Bestellen, Durchsagen, Schilder, Podcasts), Sprech-, Satzbau- und Falsche-Freunde-Übungen, Statistik und Einstufungstest. Hören geht wahlweise **normal oder langsam**. Sie läuft im Browser, lässt sich installieren und funktioniert offline.
+Eine App, mit der du Niederländisch **von Grund auf** lernst: ein Kurs mit 36 Einheiten (Aussprache bis E-Mails, komplett A1 → A2 mit allen Grammatikthemen), über 700 Wörter, 18 Alltags-Szenarien (Bestellen, Durchsagen, Schilder, Podcasts), Sprech-, Satzbau- und Falsche-Freunde-Übungen, Statistik und Einstufungstest. Hören geht wahlweise **normal oder langsam**. Sie läuft im Browser, lässt sich installieren und funktioniert offline.
 
 **Du brauchst nur Schritt 1 und 2.** Schritt 3 (Sync) und 4 (bessere Stimme) sind optional.
 
