@@ -2,8 +2,10 @@
 // Die App läuft immer lokal weiter – Supabase ist optional und blockiert nie.
 import { Store } from './storage.js';
 import { mergeReview } from './srs.js';
+import { mergeProgress, mergePlan } from './merge.js';
+import { APP_ID } from './appid.js';
 
-const CDN = 'https://esm.sh/@supabase/supabase-js@2';
+const LOCAL_LIB = './vendor-supabase.js';   // lokal gebündelt (kein CDN nötig)
 let cfg = {}, sb = null, user = null, status = 'local', detail = '';
 let busy = false, again = false, pushTimer = null, retry = 0;
 const subs = new Set();
@@ -32,9 +34,9 @@ export const Sync = {
     await loadConfig();
     if (!this.configured) { set('local', 'Supabase nicht konfiguriert – lokaler Modus'); return cfg; }
     try {
-      const { createClient } = await import(CDN);
+      const { createClient } = await import(LOCAL_LIB);
       sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        auth: { storageKey: APP_ID + '-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
       });
     } catch (e) {
       set('local', 'Supabase-Modul nicht ladbar (offline?) – lokaler Modus');
@@ -149,19 +151,7 @@ export const Sync = {
       // --- Fortschritt ---
       if (prog[0]) {
         const r = prog[0].data || {}, l = st.progress;
-        const newer = ms(r.updated_at) > ms(l.updated_at) ? r : l;
-        const merged = { ...l, ...newer };
-        merged.settings = { ...l.settings, ...(newer.settings || {}) };
-        merged.xp = Math.max(l.xp || 0, r.xp || 0);
-        merged.best = Math.max(l.best || 0, r.best || 0);
-        const lastWins = (r.lastDay || '') > (l.lastDay || '') ? r : l;
-        merged.lastDay = lastWins.lastDay; merged.streak = lastWins.streak;
-        const sc = { ...(r.scenarios || {}) };
-        for (const [k, v] of Object.entries(l.scenarios || {})) {
-          const o = sc[k]; sc[k] = o ? { count: Math.max(o.count, v.count), best: Math.max(o.best, v.best) } : v;
-        }
-        merged.scenarios = sc;
-        merged.updated_at = Math.max(ms(r.updated_at), ms(l.updated_at));
+        const merged = mergeProgress(l, r);
         st.progress = merged;
         if (JSON.stringify(merged) !== JSON.stringify(r)) requeue.push(['user_progress', 'me', merged]);
       }
@@ -182,15 +172,7 @@ export const Sync = {
       // --- Pläne: neueres gewinnt, erledigte Aufgaben bleiben erledigt ---
       for (const row of plans) {
         const r = row.data; if (!r || !r.day) continue;
-        const l = st.plans[r.day];
-        if (!l) { st.plans[r.day] = r; continue; }
-        const base = ms(r.updated_at) > ms(l.updated_at) ? r : l;
-        const other = base === r ? l : r;
-        const done = new Set([...(r.tasks || []), ...(l.tasks || [])].filter(t => t.done).map(t => t.id));
-        const merged = { ...base, tasks: base.tasks.map(t => done.has(t.id) ? { ...t, done: true } : t) };
-        // Aufgaben, die nur die andere Seite kennt und erledigt hat, nicht verlieren
-        (other.tasks || []).forEach(t => { if (t.done && !merged.tasks.some(x => x.id === t.id)) merged.tasks.push(t); });
-        st.plans[r.day] = merged;
+        st.plans[r.day] = mergePlan(st.plans[r.day], r);
       }
       st.meta.lastPull = Date.now();
     });

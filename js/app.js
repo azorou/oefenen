@@ -3,8 +3,10 @@ import { Store, dayKey } from './storage.js';
 import { AudioEngine } from './audio.js';
 import { Sync } from './supabase-sync.js';
 import { summary, dueList } from './srs.js';
-import { ensurePlan, completeTask, planProgress, DURATIONS } from './planner.js';
+import { ensurePlan, completeTask, planProgress, DURATIONS, taskIcon } from './planner.js';
 import { runSession, buildSession, scenarioItems, esc } from './exercises.js';
+import { prepareCourse, PHASES, unitProg, wordStats, nextStep, phaseOf, reachedSet, unitItems, placementItems, placeFromResults } from './course.js';
+import { renderStats } from './stats.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -15,13 +17,19 @@ const SESSION_KINDS = {
   srs:    { title: 'Fällige Wiederholungen', sub: 'Karten, die jetzt dran sind', n: 12 },
   neu:    { title: 'Neue Wörter', sub: 'Kennenlernen + sofort abfragen', n: 5 },
   mc:     { title: 'Schnell-Drill', sub: 'Multiple Choice NL ⇄ DE', n: 10 },
+  bauen:  { title: 'Sätze bauen', sub: 'Wörter in die richtige Reihenfolge', n: 6 },
+  satz:   { title: 'Lückensätze', sub: 'Welches Wort passt?', n: 8 },
+  uebersetzen: { title: 'Übersetzen', sub: 'Deutsch → Niederländisch tippen', n: 6 },
+  falsch: { title: 'Falsche Freunde', sub: 'Wörter, die täuschen', n: 8 },
+  sprechen: { title: 'Sprech-Drill', sub: 'Nachsprechen, Erkennung per Mikrofon', n: 6 },
+  schwach: { title: 'Schwächen üben', sub: 'Wörter mit den meisten Fehlern', n: 8 },
   hoeren: { title: 'Hör-Drill', sub: 'Hören, dann Bedeutung wählen', n: 10 },
   tippen: { title: 'Tipp-Drill', sub: 'Wörter & Digraphen tippen', n: 8 },
   luecke: { title: 'Lücken-Drill', sub: 'ij · ui · eu · oe · ou/au', n: 8 },
 };
 
-let data = { vocab: [], scenarios: [], lessons: {} };
-let ctx = { vocab: [], vocabById: {}, scenarios: [], lessons: {} };
+let data = { vocab: [], scenarios: [], lessons: {}, course: {} };
+let ctx = { vocab: [], vocabById: {}, scenarios: [], lessons: {}, units: [], sentences: [], clozes: [], falsefriends: [], placement: [] };
 let session = null;
 let deferredInstall = null;
 let drillCat = '';
@@ -30,10 +38,11 @@ let drillCat = '';
 async function loadData() {
   const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
   try {
-    const [v, s] = await Promise.all([get('data/vocab.json'), get('data/scenarios.json')]);
+    const [v, s, c] = await Promise.all([get('data/vocab.json'), get('data/scenarios.json'), get('data/course.json')]);
+    data.course = c;
     data.vocab = Array.isArray(v) ? v : v.vocab || [];
     data.scenarios = s.scenarios || [];
-    data.lessons = s.lessons || {};
+    data.lessons = { ...(s.lessons || {}), ...(c.lessons || {}) };
   } catch (e) {
     console.error(e);
     view.innerHTML = '<h1>Daten konnten nicht geladen werden</h1><p class="sub">Bitte einmal online öffnen, damit die App offline verfügbar wird.</p>';
@@ -44,7 +53,7 @@ function buildCtx() {
   const custom = Store.state.custom.filter(c => !c.deleted);
   const vocab = [...data.vocab, ...custom];
   const vocabById = Object.fromEntries(vocab.map(v => [v.id, v]));
-  ctx = { vocab, vocabById, scenarios: data.scenarios, lessons: data.lessons };
+  ctx = { vocab, vocabById, scenarios: data.scenarios, ...prepareCourse(data.course || {}, vocab), lessons: { ...data.lessons, ...((data.course || {}).lessons || {}) } };
 }
 
 // ---------- Helfer ----------
@@ -78,12 +87,13 @@ const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 function route() {
   if (session) { session.destroy(); session = null; }
   AudioEngine.stop();
+  setBanner('b-heute', null);
   const [path, qs] = (location.hash.slice(1) || '/heute').split('?');
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const q = parseQuery(qs);
   const name = parts[0] || 'heute';
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.route === name || (name === 'szenario' && a.dataset.route === 'szenarien') || (name === 'lektion' && a.dataset.route === 'vokabeln')));
-  const views = { heute: viewHeute, szenarien: viewSzenarien, szenario: viewSzenario, ueben: viewUeben, vokabeln: viewVokabeln, lektion: viewLektion, einstellungen: viewSettings };
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.route === name || (name === 'szenario' && a.dataset.route === 'szenarien') || (name === 'lektion' && a.dataset.route === 'kurs')));
+  const views = { heute: viewHeute, kurs: viewKurs, statistik: viewStatistik, szenarien: viewSzenarien, szenario: viewSzenario, ueben: viewUeben, vokabeln: viewVokabeln, lektion: viewLektion, einstellungen: viewSettings };
   (views[name] || viewHeute)(parts.slice(1), q);
   view.focus({ preventScroll: true });
   scrollTo(0, 0);
@@ -97,6 +107,7 @@ function viewHeute() {
   const sum = summary(ctx.vocab, st.reviews);
   const dur = st.progress.settings.duration;
   const date = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  heuteBanners();
   view.innerHTML = `
     <div class="row sp"><div><h1>Heute dran</h1><p class="sub">${esc(date)}</p></div>
       <div class="seg" role="group" aria-label="Dauer">${Object.entries(DURATIONS).map(([k, d]) => `<button data-dur="${k}" class="${k === dur ? 'on' : ''}" title="${d.range}">${d.label}</button>`).join('')}</div></div>
@@ -107,7 +118,7 @@ function viewHeute() {
       <div class="stat"><b>${pr.pct}%</b><span>heute erledigt</span></div></div>
     <div class="bar" style="margin:.8rem 0"><i style="width:${pr.pct}%"></i></div>
     ${plan.tasks.length ? plan.tasks.map(t => `<a class="task ${t.done ? 'done' : ''}" href="${t.href}">
-      <span class="ic">${t.done ? '✓' : taskIc(t)}</span><span style="flex:1"><span class="t">${esc(t.label)}</span>
+      <span class="ic">${t.done ? '✓' : taskIcon(t)}</span><span style="flex:1"><span class="t">${esc(t.label)}</span>
       ${t.carry ? '<span class="tag carry">von früher</span>' : ''}<br><span class="meta">${esc(t.sub || '')}</span></span><span class="meta mono">~${t.est} Min</span></a>`).join('')
       : '<div class="card">Heute ist nichts fällig. Mach gern einen <a href="#/ueben">Schnell-Drill</a>.</div>'}
     ${pr.done === pr.total && pr.total ? '<div class="card"><b>Alles erledigt.</b> <span class="mute">Bonus: </span><a href="#/ueben/mc">Schnell-Drill</a> · <a href="#/szenarien">Szenario</a></div>' : `<p class="small mute">Noch ca. ${pr.minLeft} Min.</p>`}
@@ -115,7 +126,6 @@ function viewHeute() {
   view.querySelectorAll('[data-dur]').forEach(b => b.onclick = () => { Store.setSetting('duration', b.dataset.dur); route(); });
   $('#replan').onclick = () => { ensurePlan(ctx, { force: true }); route(); toast('Plan aktualisiert'); };
 }
-const taskIc = t => ({ srs: '↻', new: '+', scenario: '◎' }[t.type] || ({ typing: 'Aa', listen: '♪', gap: '__', mc: '1–4' }[t.ref] || '•'));
 
 // ---------- Szenarien ----------
 function viewSzenarien() {
@@ -158,6 +168,8 @@ function viewSzenario([id], q) {
 }
 
 // ---------- Üben ----------
+function sessionCtx(extra = {}) { return { ...ctx, reached: reachedSet(ctx, Store.state), ...extra }; }
+
 function viewUeben([mode], q) {
   const st = Store.state;
   if (!mode) {
@@ -173,7 +185,7 @@ function viewUeben([mode], q) {
   if (!m) { location.hash = '#/ueben'; return; }
   const run = () => {
     const n = Math.max(1, Math.min(60, +q.n || m.n));
-    const c = { ...ctx, filter: drillCat && !['srs', 'neu'].includes(mode) ? (v => v.category === drillCat) : null };
+    const c = { ...ctx, reached: reachedSet(ctx, Store.state), filter: drillCat && !['srs', 'neu'].includes(mode) ? (v => v.category === drillCat) : null };
     const root = document.createElement('div'); view.replaceChildren(root);
     session = runSession({
       root, items: buildSession(mode, c, n), title: m.title, again: run,
@@ -331,6 +343,12 @@ function viewSettings() {
     <div class="card small"><b>Audio-Kaskade:</b> <span class="audio-badge t1">Clip</span> vorab gerenderte Dateien (<code>audio/&lt;id&gt;.mp3</code>) →
       <span class="audio-badge t2">Neural-URL</span> → <span class="audio-badge t3">TTS-Fallback</span> Browser-Stimme (nl-NL).
       <span id="voice" class="mute"></span></div>
+    <h2>Hören & Erinnerung</h2><div class="card">
+      <div class="row"><span class="small">Standard-Tempo beim Anhören:</span><div class="seg" role="group" aria-label="Tempo"><button data-sp="normal" class="${s.speed !== 'slow' ? 'on' : ''}">normal</button><button data-sp="slow" class="${s.speed === 'slow' ? 'on' : ''}">langsam</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:.8rem 0">
+      <div class="row"><label class="row small"><input type="checkbox" id="rem-on" ${s.reminder.on ? 'checked' : ''}> Tägliche Erinnerung um</label><input type="time" id="rem-time" value="${esc(s.reminder.time)}">
+        <button class="btn sm" id="rem-perm">Benachrichtigungen erlauben</button></div>
+      <p class="small mute">Hinweis: Echte Hintergrund-Benachrichtigungen sind ohne eigenen Server nicht möglich. Die App erinnert, solange sie geöffnet oder im Hintergrund aktiv ist, und zeigt beim Öffnen einen Hinweis, wenn heute noch nicht gelernt wurde.</p></div>
     <h2>Sync (Supabase)</h2><div class="card" id="sync-box"></div>
     <h2>Backup</h2><div class="card"><div class="row"><button class="btn" id="exp">Lernstand exportieren (JSON)</button>
       <button class="btn" id="imp-b">Backup importieren …</button><input type="file" id="imp-f" accept=".json" hidden></div></div>
@@ -340,6 +358,10 @@ function viewSettings() {
     <h2>Gefahrenzone</h2><div class="card"><button class="btn" id="reset" style="color:var(--bad)">Lokale Daten löschen</button></div>`;
   view.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { Store.setSetting('theme', b.dataset.th); applyTheme(); viewSettings(); });
   $('#auto').onchange = e => Store.setSetting('autoAudio', e.target.checked);
+  view.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { Store.setSetting('speed', b.dataset.sp); viewSettings(); });
+  const saveRem = () => { Store.setSetting('reminder', { ...Store.state.progress.settings.reminder, on: $('#rem-on').checked, time: $('#rem-time').value || '19:00' }); scheduleReminder(); };
+  $('#rem-on').onchange = saveRem; $('#rem-time').onchange = saveRem;
+  $('#rem-perm').onclick = async () => { if (!('Notification' in window)) return toast('Dieser Browser unterstützt keine Benachrichtigungen'); const r = await Notification.requestPermission(); toast(r === 'granted' ? 'Benachrichtigungen erlaubt' : 'Nicht erlaubt'); };
   const voices = 'speechSynthesis' in window ? speechSynthesis.getVoices().filter(v => /^nl/i.test(v.lang)).length : 0;
   $('#voice').textContent = voices ? ` (${voices} nl-Stimme(n) gefunden)` : ' (keine nl-Browserstimme gefunden)';
   paintSyncBox();
@@ -354,15 +376,153 @@ function viewSettings() {
   $('#reset').onclick = () => { if (confirm('Wirklich alle lokalen Daten löschen? (Cloud-Daten bleiben bestehen)')) { Store.reset(); buildCtx(); applyTheme(); route(); } };
 }
 
+
+// ---------- Banner (Update, Einstufung, Erinnerung) ----------
+function setBanner(id, html, onclick) {
+  const box = $('#banners'); let el = $('#' + id, box);
+  if (!html) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = id; el.className = 'banner'; box.appendChild(el); }
+  el.innerHTML = html; el.onclick = onclick || null;
+}
+function todayStats() { return Store.state.progress.daily[dayKey()] || { answers: 0 }; }
+function heuteBanners() {
+  const st = Store.state, c = st.progress.course, any = Object.keys(c.units).length || Object.keys(st.reviews).length;
+  if (!c.placed && !any && ctx.units.length) {
+    setBanner('b-heute', `<span><b>Neu hier?</b> Mach den 3-Minuten-Einstufungstest oder starte ganz von vorn.</span>
+      <span class="row"><a class="btn pri sm" href="#/kurs/test">Einstufungstest</a><button class="btn sm" data-start0>Bei Null starten</button></span>`,
+      e => { if (e.target.closest('[data-start0]')) { Store.setCourse({ placed: true, start: ctx.units[0].id }); setBanner('b-heute', null); route(); } });
+    return;
+  }
+  const r = st.progress.settings.reminder;
+  if (r.on && !todayStats().answers) {
+    const [h, m] = r.time.split(':').map(Number), now = new Date();
+    if (now.getHours() * 60 + now.getMinutes() >= h * 60 + m) { setBanner('b-heute', `<span><b>Heute noch nicht gelernt.</b> Schon ein kurzer Durchgang hält deinen Streak (${st.progress.streak} Tage).</span>`); return; }
+  }
+  setBanner('b-heute', null);
+}
+let remTimer = null;
+function scheduleReminder() {
+  clearTimeout(remTimer);
+  const r = Store.state.progress.settings.reminder; if (!r.on) return;
+  const [h, m] = r.time.split(':').map(Number), t = new Date(); t.setHours(h, m, 0, 0);
+  const wait = t - Date.now(); if (wait < 0 || wait > 864e5) return;
+  remTimer = setTimeout(async () => {
+    if (todayStats().answers || !('Notification' in window) || Notification.permission !== 'granted') return;
+    try { const reg = await navigator.serviceWorker.ready; reg.showNotification('Zeit für Niederländisch', { body: 'Dein Tagesplan wartet – ein paar Minuten reichen.', icon: 'icons/icon-192.png', tag: 'oefenen-daily' }); } catch { /* ignorieren */ }
+  }, wait);
+}
+function watchServiceWorker(reg) {
+  const show = () => setBanner('b-update', '<span><b>Neue Version verfügbar.</b></span><button class="btn pri sm" data-upd>Jetzt aktualisieren</button>',
+    e => { if (e.target.closest('[data-upd]') && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); });
+  if (reg.waiting && navigator.serviceWorker.controller) show();
+  reg.addEventListener('updatefound', () => {
+    const nw = reg.installing; if (!nw) return;
+    nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) show(); });
+  });
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+}
+
+// ---------- Kurs ----------
+function viewKurs([id, phase], q) {
+  if (!id) return kursList();
+  if (id === 'test') return viewPlacement();
+  const u = ctx.units.find(x => x.id === id);
+  if (!u) { view.innerHTML = '<h1>Einheit nicht gefunden</h1><p><a href="#/kurs">Zur Übersicht</a></p>'; return; }
+  if (phase) return runUnit(u, phase, q);
+  unitPage(u, q);
+}
+const unitNum = u => String(ctx.units.indexOf(u) + 1).padStart(2, '0');
+
+function kursList() {
+  const st = Store.state, nx = nextStep(ctx, st), c = st.progress.course;
+  const done = ctx.units.filter(u => unitProg(st, u.id).done).length;
+  view.innerHTML = `<h1>Kurs: Niederländisch von Grund auf</h1>
+    <p class="sub">${ctx.units.length} Einheiten von A1 bis B1-Vorschau. Jede Einheit: Lektion → Wörter → Üben → Abschlusstest. ${done}/${ctx.units.length} geschafft.</p>
+    <div class="bar" style="margin-bottom:1rem"><i style="width:${ctx.units.length ? Math.round(done / ctx.units.length * 100) : 0}%"></i></div>
+    ${!c.placed ? '<div class="card row sp"><span>Du hast schon Vorkenntnisse?</span><a class="btn sm" href="#/kurs/test">Einstufungstest</a></div>' : ''}
+    ${['A1', 'A2', 'B1'].map(l => { const us = ctx.units.filter(u => u.level === l); if (!us.length) return ''; return `<h2>${l}</h2>` + us.map(u => {
+      const p = unitProg(st, u.id), w = wordStats(ctx, st, u), rec = nx && nx.unit === u;
+      return `<a class="unit ${p.done ? 'done' : ''} ${rec ? 'rec' : ''}" href="#/kurs/${u.id}"><span class="n">${p.done ? '✓' : unitNum(u)}</span>
+        <span style="flex:1"><b>${esc(u.title)}</b>${rec ? ' <span class="tag carry">als Nächstes</span>' : ''}<br><span class="small mute">${esc(u.goal)}</span></span>
+        <span class="small mono mute">${w.seen}/${w.total} Wörter${p.test ? ' · Test ' + p.test + '%' : ''}</span></a>`;
+    }).join(''); }).join('')}`;
+}
+
+function unitPage(u, q) {
+  const st = Store.state, p = unitProg(st, u.id), w = wordStats(ctx, st, u), cur = phaseOf(ctx, st, u);
+  const status = { lesson: p.lesson, words: w.seen >= Math.min(w.total, 6) && (p.words || w.seen === w.total), practice: p.practice >= 70, test: p.done };
+  const sub = { lesson: p.lesson ? 'gelesen' : PHASES[0].sub, words: `${w.seen}/${w.total} Wörter begonnen`, practice: p.practice ? `Bestwert ${p.practice}%` : PHASES[2].sub, test: p.test ? `Bestwert ${p.test}%` : PHASES[3].sub };
+  view.innerHTML = `<p><a class="small" href="#/kurs">← Kurs</a></p><h1>${unitNum(u)} · ${esc(u.title)} ${tag(u.level)}</h1><p class="sub">${esc(u.goal)}</p>
+    <div class="steps">${PHASES.map(ph => `<div class="step ${status[ph.key] ? 'ok' : ''} ${cur === ph.key ? 'on' : ''}"><span class="ic">${status[ph.key] ? '✓' : '○'}</span>
+      <span style="flex:1"><b>${ph.label}</b><br><span class="small mute">${esc(sub[ph.key])}</span></span>
+      ${ph.key === 'lesson' ? '<a class="btn sm" href="#lesson-body" data-scroll>Lesen</a>' : `<a class="btn sm ${cur === ph.key ? 'pri' : ''}" href="#/kurs/${u.id}/${ph.key}${q.task ? '?task=' + encodeURIComponent(q.task) : ''}">Start</a>`}</div>`).join('')}</div>
+    <h2 id="lesson-body">Lektion</h2><div class="lesson card">${(u.lesson || []).map(b => `<h3>${esc(b.h)}</h3>${b.html}`).join('')}
+      <p><button class="btn ${p.lesson ? '' : 'pri'}" id="read">${p.lesson ? 'Als gelesen markiert ✓' : 'Gelesen – weiter'}</button></p></div>
+    <h2>Wörter dieser Einheit</h2><div class="card"><table><tbody>${(u.vocabIds || []).map(id => ctx.vocabById[id]).filter(Boolean).map(v => `<tr><td><button class="btn sm" data-p="${esc(v.id)}" aria-label="Anhören">▶</button></td><td><b>${esc(v.nl)}</b> <span class="mono small mute">${esc(v.ipa || '')}</span></td><td>${esc(v.de)}</td><td>${tag(v.cefr)}</td></tr>`).join('')}</tbody></table></div>`;
+  view.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const v = ctx.vocabById[b.dataset.p]; AudioEngine.play({ id: v.id, text: v.nl, audio_url: v.audio_url }, { slow: Store.state.progress.settings.speed === 'slow' }); });
+  const sc = view.querySelector('[data-scroll]'); if (sc) sc.onclick = e => { e.preventDefault(); $('#lesson-body').scrollIntoView({ behavior: 'smooth' }); };
+  $('#read').onclick = () => { Store.markUnit(u.id, { lesson: true }); completeTask(`course:${u.id}:lesson`); ensurePlan(ctx, { force: true }); unitPage(u, q); };
+}
+
+function runUnit(u, phase, q) {
+  if (!PHASES.some(p => p.key === phase)) { location.hash = '#/kurs/' + u.id; return; }
+  const run = () => {
+    const root = document.createElement('div'); view.replaceChildren(root);
+    session = runSession({
+      root, items: unitItems(sessionCtx(), Store.state, u, phase), backHref: '#/kurs/' + u.id, again: run,
+      onFinish: res => {
+        const pct = res.total ? Math.round(res.correct / res.total * 100) : 0;
+        if (phase === 'words') Store.markUnit(u.id, { words: true });
+        if (phase === 'practice') Store.markUnit(u.id, { practice: pct });
+        if (phase === 'test') { Store.markUnit(u.id, { test: pct }); if (pct >= 75) { Store.markUnit(u.id, { done: true, lesson: true }); toast('Einheit geschafft! 🎉', 4000); } else toast('Noch ' + (75 - pct) + ' % bis zum Bestehen – nochmal versuchen', 4000); }
+        completeTask(q.task || `course:${u.id}:${phase}`);
+        ensurePlan(ctx, { force: true });
+      },
+    });
+  };
+  run();
+}
+
+function viewPlacement() {
+  const items = placementItems(ctx);
+  if (!items.length) { view.innerHTML = '<h1>Kein Einstufungstest vorhanden</h1>'; return; }
+  const start = () => {
+    const root = document.createElement('div'); view.replaceChildren(root);
+    session = runSession({
+      root, items, backHref: '#/kurs', again: start,
+      onFinish: res => {
+        const idx = placeFromResults(ctx, res.results);
+        ctx.units.slice(0, idx).forEach(u => Store.markUnit(u.id, { done: true, lesson: true }));
+        Store.setCourse({ placed: true, start: ctx.units[idx].id });
+        toast(`Start bei Einheit ${idx + 1}: ${ctx.units[idx].title}`, 5000);
+        ensurePlan(ctx, { force: true });
+      },
+    });
+  };
+  view.innerHTML = `<p><a class="small" href="#/kurs">← Kurs</a></p><h1>Einstufungstest</h1><div class="card">
+    <p>${items.length} kurze Fragen, vom Einfachen zum Schwierigeren. Bei der ersten Lücke starten wir den Kurs – frühere Einheiten gelten als erledigt (du kannst sie jederzeit öffnen).</p>
+    <p class="small mute">Rate nicht wild: „Weiß ich nicht" ist völlig in Ordnung.</p>
+    <button class="btn pri" id="go">Start <kbd>Enter</kbd></button></div>`;
+  $('#go').onclick = start;
+  const onEnter = e => { if (e.key === 'Enter' && $('#go')) { document.removeEventListener('keydown', onEnter); start(); } };
+  setTimeout(() => document.addEventListener('keydown', onEnter), 0);
+  session = { destroy() { document.removeEventListener('keydown', onEnter); } };
+}
+
+function viewStatistik() { renderStats(view, ctx); }
+
 // ---------- Start ----------
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
 addEventListener('hashchange', route);
 
 (async function boot() {
   applyTheme(); updatePills();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(watchServiceWorker).catch(e => console.warn('SW', e));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleReminder(); });
   await loadData();
   Sync.onPulled(() => { buildCtx(); updatePills(); applyTheme(); if (/^#\/(heute|szenarien|vokabeln|einstellungen)?$/.test(location.hash)) route(); });
-  route();
+  route(); scheduleReminder();
   Sync.init().then(cfg => AudioEngine.setConfig(cfg || {})).catch(e => console.warn('Sync init', e));
 })();

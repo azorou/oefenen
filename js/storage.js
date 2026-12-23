@@ -1,5 +1,5 @@
 // Lokaler Store (Single Source of Truth) + Outbox für Supabase-Sync.
-const KEY = 'oefenen:v1';
+import { STATE_KEY as KEY, LEGACY_KEYS, SCHEMA } from './appid.js';
 
 export function dayKey(d = new Date()) {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
@@ -12,11 +12,13 @@ export function addDays(key, n) {
 }
 
 const defaults = () => ({
-  v: 1,
+  v: SCHEMA,
   progress: {
     xp: 0, streak: 0, best: 0, lastDay: null,
     scenarios: {},            // id -> {count, best}
-    settings: { theme: 'dark', duration: 'normal', autoAudio: true },
+    course: { units: {}, placed: false, start: null },
+    daily: {},                // 'YYYY-MM-DD' -> {xp,answers,correct,sec}
+    settings: { theme: 'dark', duration: 'normal', autoAudio: true, speed: 'normal', reminder: { on: false, time: '19:00', last: '' } },
     updated_at: 0,
   },
   reviews: {},                // vocabId -> {id,ease,interval,reps,step,lapses,due,log[],updated_at}
@@ -26,16 +28,27 @@ const defaults = () => ({
   meta: { lastPull: 0, userId: null },
 });
 
+function normalize(s) {
+  const d = defaults();
+  return {
+    ...d, ...s, v: SCHEMA,
+    progress: {
+      ...d.progress, ...s.progress,
+      course: { ...d.progress.course, ...((s.progress || {}).course || {}) },
+      daily: { ...((s.progress || {}).daily || {}) },
+      settings: { ...d.progress.settings, ...((s.progress || {}).settings || {}), reminder: { ...d.progress.settings.reminder, ...((((s.progress || {}).settings) || {}).reminder || {}) } },
+    },
+    meta: { ...d.meta, ...(s.meta || {}) },
+  };
+}
+
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.v === 1) {
-      const d = defaults();
-      return {
-        ...d, ...s,
-        progress: { ...d.progress, ...s.progress, settings: { ...d.progress.settings, ...(s.progress || {}).settings } },
-        meta: { ...d.meta, ...s.meta },
-      };
+    for (const k of [KEY, ...LEGACY_KEYS]) {
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+      const s = JSON.parse(raw);
+      if (s && (s.v === 1 || s.v === 2)) return normalize(s);   // Migration v1 → v2 passiert hier
     }
   } catch (e) { console.warn('Store load', e); }
   return defaults();
@@ -73,9 +86,22 @@ export const Store = {
     queue('user_progress', 'me', state.progress);
     persist();
   },
+  _day() {
+    const t = dayKey(), d = state.progress.daily;
+    if (!d[t]) { d[t] = { xp: 0, answers: 0, correct: 0, sec: 0 }; const ks = Object.keys(d).sort(); ks.slice(0, Math.max(0, ks.length - 180)).forEach(k => delete d[k]); }
+    return d[t];
+  },
+  logAnswer(correct) { const d = this._day(); d.answers++; if (correct) d.correct++; this.touchProgress(); },
+  logTime(sec) { this._day().sec += Math.round(sec); this.touchProgress(); },
+  markUnit(id, patch) {
+    const u = state.progress.course.units; u[id] = { lesson: false, words: false, practice: 0, test: 0, done: false, ...(u[id] || {}) };
+    for (const [k, v] of Object.entries(patch)) u[id][k] = typeof v === 'number' ? Math.max(u[id][k] || 0, v) : v;
+    this.touchProgress();
+  },
+  setCourse(patch) { Object.assign(state.progress.course, patch); this.touchProgress(); },
   addXP(n) {
     const p = state.progress, today = dayKey();
-    p.xp += n;
+    p.xp += n; this._day().xp += n;
     if (p.lastDay !== today) {
       p.streak = p.lastDay === addDays(today, -1) ? p.streak + 1 : 1;
       p.lastDay = today;
@@ -154,9 +180,8 @@ export const Store = {
   importJSON(text) {
     const o = JSON.parse(text);
     const d = o.data || o;
-    if (!d || d.v !== 1) throw new Error('Unbekanntes Backup-Format');
-    const base = defaults();
-    state = { ...base, ...d, progress: { ...base.progress, ...d.progress, settings: { ...base.progress.settings, ...(d.progress || {}).settings } }, outbox: [], meta: state.meta };
+    if (!d || (d.v !== 1 && d.v !== 2)) throw new Error('Unbekanntes Backup-Format');
+    state = normalize({ ...d, outbox: [], meta: state.meta });
     this.queueEverything();
   },
   reset() { state = defaults(); persist(); },

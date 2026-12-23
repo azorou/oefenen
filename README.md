@@ -1,68 +1,110 @@
-# Oefenen – Niederländisch für den Alltag (PWA)
+# Oefenen – Niederländisch für den Alltag
 
-Installierbare, offlinefähige Lern-App für Deutschsprachige: Bestellen & Urlaub, Durchsagen (Fähre/Zug), Schilder, Podcast-/Alltagssprache. 175 Vokabeln (A1–B1), 10 Szenarien, SRS, Tagesplaner und optionaler Supabase-Sync. Kein Build-Schritt – reine statische Dateien.
+Eine App, mit der du Niederländisch **von Grund auf** lernst: ein Kurs mit 18 Einheiten (Aussprache bis Smalltalk, A1 → A2), über 540 Wörter, 18 Alltags-Szenarien (Bestellen, Durchsagen, Schilder, Podcasts), Sprech-, Satzbau- und Falsche-Freunde-Übungen, Statistik und Einstufungstest. Hören geht wahlweise **normal oder langsam**. Sie läuft im Browser, lässt sich installieren und funktioniert offline.
 
-## 3-Minuten-Setup
+**Du brauchst nur Schritt 1 und 2.** Schritt 3 (Sync) und 4 (bessere Stimme) sind optional.
 
-1. **GitHub Pages**
-   - Neues Repo anlegen, alle Dateien hochladen (Branch `main`).
-   - *Settings → Pages → Deploy from a branch → `main` / `(root)`* → nach ~1 Minute erreichbar unter `https://<user>.github.io/<repo>/`.
-2. **Supabase (optional – die App läuft auch ohne)**
-   - Projekt auf supabase.com anlegen.
-   - *SQL Editor* → Inhalt von `supabase/schema.sql` einfügen → **Run**.
-   - *Authentication → URL Configuration*: **Site URL** und **Redirect URLs** auf deine Pages-URL setzen (`https://<user>.github.io/<repo>/`).
-3. **Keys eintragen**
-   - `js/config.example.js` nach `js/config.js` kopieren, `SUPABASE_URL` und `SUPABASE_ANON_KEY` (*Project Settings → API*) eintragen, committen.
-   - Der anon-Key ist öffentlich vorgesehen; der Schutz kommt von den RLS-Policies. **Niemals** den `service_role`-Key eintragen.
-4. App öffnen → *Mehr → Sync* → E-Mail → Magic-Link anklicken. Fertig.
+---
 
-Installieren: Android/Chrome/Edge/Windows über das Browser-Menü *App installieren* (oder Button unter *Mehr*).
+## Schritt 1 – Dateien auf GitHub hochladen (ca. 2 Min.)
 
-## Lokal testen
-```bash
-python3 -m http.server 8080   # dann http://localhost:8080
-```
-(Service Worker und Installation funktionieren auf `localhost` und HTTPS.)
+1. Auf github.com einloggen → oben rechts **+** → **New repository**.
+2. Name z. B. `oefenen`, **Public** wählen → **Create repository**.
+3. Auf der neuen Seite **uploading an existing file** anklicken.
+4. Den **Inhalt** des entpackten Ordners `nl-app` in das Fenster ziehen (nicht den Ordner selbst – `index.html` muss ganz oben im Repo liegen).
+5. Unten **Commit changes** klicken.
 
-## Audio-Kaskade
-`js/audio.js` wählt pro Wiedergabe automatisch die beste Stufe:
+## Schritt 2 – Webseite einschalten (ca. 1 Min.)
 
-| Stufe | Quelle | Anzeige |
-|---|---|---|
-| 1 | `audio/<id>.mp3` (laut `audio/manifest.json`) oder lokale `audio_url`, im Service Worker gecacht | Clip |
-| 2 | `audio_url` (https) im Vokabeleintrag oder `NEURAL_TTS_URL` aus `config.js`; Forvo-Button als „Original-Check" | Neural-URL |
-| 3 | Browser-`speechSynthesis` (`nl-NL`), nur wenn nichts anderes existiert | TTS-Fallback |
+1. Im Repo: **Settings** → links **Pages**.
+2. Bei *Branch* **main** und **/ (root)** wählen → **Save**.
+3. Nach 1–2 Minuten steht oben die Adresse: `https://DEIN-NAME.github.io/oefenen/`
+4. Adresse öffnen – fertig, die App läuft.
 
-Clips einmalig erzeugen und committen:
-```bash
-pip install edge-tts
-python scripts/build_audio.py                 # Vokabeln + Szenarien → audio/*.mp3 + manifest.json
-python scripts/build_audio.py --voice nl-NL-FennaNeural --force
-```
+**Installieren:** Android/Chrome: Menü ⋮ → *App installieren*. Windows (Chrome/Edge): Symbol rechts in der Adressleiste oder Menü → *App installieren*. Alternativ: App öffnen → **Mehr** → *App installieren*.
 
-## Sync-Design
-- `localStorage` ist die Wahrheit; jede Änderung landet sofort lokal **und** in einer Outbox.
-- Push im Hintergrund (Debounce, Retry mit Backoff), zusätzlich bei `online`, `visibilitychange` und Start; Pull beim Start.
-- Konflikte: Reviews → höchste `reps` gewinnt, Logs werden vereinigt; Fortschritt → neueres `updated_at`, XP/Best = Maximum; Pläne → neueres `updated_at`, erledigte Aufgaben bleiben erledigt; eigene Vokabeln → neueres `updated_at`.
-- Ohne `config.js` oder ohne Login bleibt alles lokal. Manueller JSON-Export/Import unter *Mehr → Backup*.
+---
 
-## Eigene Vokabeln
-*Vokabeln → Import*: JSON-Array oder CSV mit Kopfzeile
-`cefr,category,nl,de,ipa,example_nl,example_de,audio_url,cognate_hint` (Vorlage per Button). `category`: `Urlaub/Bestellen`, `Durchsagen`, `Podcast/Alltag`, `Schilder`.
+## Schritt 3 – Lernstand zwischen Geräten synchronisieren (optional, ca. 5 Min.)
 
-## Tastatur
-`Space`/`Enter` weiter · `1`–`4` Antwort/Bewertung · `A` Audio · `S` langsam · `H` Hinweis (50:50 / Buchstaben) · `T` Text zeigen · beim Tippen `Alt+A` / `Alt+H`.
+Ohne diesen Schritt wird alles nur auf diesem Gerät gespeichert. Mit Sync hast du denselben Stand auf Handy und PC.
 
-## Updates ausrollen
-Der Service Worker liefert zuerst aus dem Cache und lädt im Hintergrund nach – nach einem Deploy ist die neue Version nach dem zweiten Öffnen aktiv. Bei größeren Änderungen `VERSION` in `sw.js` erhöhen.
+**3a. Konto und Datenbank anlegen**
+1. Auf supabase.com kostenlos registrieren → **New project** (Name und Passwort frei wählen, Region z. B. Frankfurt).
+2. Warten, bis das Projekt bereit ist.
+3. Links **SQL Editor** → **New query**.
+4. Den ganzen Inhalt der Datei `supabase/schema.sql` einfügen → **Run**. Meldung „Success" = erledigt.
 
-## Struktur
-```
-index.html  manifest.json  sw.js
-css/style.css
-js/ config.example.js storage.js supabase-sync.js audio.js srs.js planner.js exercises.js app.js
-data/ vocab.json scenarios.json
-supabase/schema.sql
-scripts/build_audio.py
-icons/ audio/
-```
+**3b. Login-Link erlauben**
+1. Links **Authentication** → **URL Configuration**.
+2. Bei **Site URL** deine Seiten-Adresse eintragen (`https://DEIN-NAME.github.io/oefenen/`).
+3. Unter **Redirect URLs** dieselbe Adresse hinzufügen → **Save**.
+
+**3c. Schlüssel in die App eintragen**
+1. In Supabase: **Project Settings** → **API**. Dort stehen **Project URL** und **anon public key**.
+2. In deinem GitHub-Repo die Datei `js/config.example.js` öffnen → Stift-Symbol → Inhalt kopieren.
+3. **Add file → Create new file**, Name `js/config.js`, Inhalt einfügen, die zwei Werte ersetzen → **Commit**.
+4. Wichtig: nur den **anon**-Schlüssel verwenden, **nie** den `service_role`-Schlüssel.
+
+**3d. Einloggen**
+App öffnen → **Mehr** → E-Mail eingeben → **Magic-Link senden** → Link in der Mail anklicken. Oben rechts steht danach „sync ✓". Ab jetzt läuft alles automatisch im Hintergrund.
+
+---
+
+## Schritt 4 – Bessere Stimme statt Computerstimme (optional, ca. 5 Min.)
+
+Die App spielt zuerst fertige Audio-Dateien ab. Gibt es keine, nimmt sie die Browser-Stimme (wird in der App als „TTS-Fallback" angezeigt). Dateien erzeugst du einmalig am Computer:
+
+1. Python installieren (python.org), dann im Ordner der App ein Terminal öffnen.
+2. `pip install edge-tts`
+3. `python scripts/build_audio.py`
+4. Es entsteht der Ordner `audio/` mit vielen `.mp3`-Dateien und einer `manifest.json`. Diesen Ordner ins GitHub-Repo hochladen (wie in Schritt 1).
+
+Andere Stimme: `python scripts/build_audio.py --voice nl-NL-FennaNeural --force` (Liste: `--list-voices`).
+
+**Langsame Variante:** `python scripts/build_audio.py --slow` erzeugt zusätzlich `*.slow.mp3`. Ohne diese Dateien spielt die App normale Clips mit 70 % Tempo ab.
+
+Beispielsätze zusätzlich vertonen: `--examples`.
+
+---
+
+## Bedienung in Kürze
+
+- **Kurs** (empfohlen für Anfänger): Einheit für Einheit – Lektion lesen → Wörter lernen → Üben → Test (ab 75 % geschafft). Beim **Einstufungstest** (Kurs → Einstufungstest) startest du an der richtigen Stelle.
+- **Heute**: Dein Tagesplan mit Kurs-Schritt, Wiederholungen, Szenario und Drill (kurz / normal / ausführlich). Unerledigtes wird übernommen.
+- **Hören**: ▶ Anhören spielt im bevorzugten Tempo, ▶ Langsam immer langsam. Das Standard-Tempo stellst du unter *Mehr → Einstellungen* ein.
+- **Übungsarten**: Auswahl, Tippen (mit Hinweisen zu ij, ui, eu, oe, sch), Satz bauen, Lückentext, Übersetzen, Falsche Freunde, Nachsprechen (Mikrofon, je nach Browser), schwache Wörter.
+- **Statistik**: Tagesbalken, Wochen-Kalender, schwierigste Wörter.
+- **Erinnerung**: Einstellungen → Erinnerung. Achtung: Die Mitteilung kommt nur, solange die App offen ist (Browser-Einschränkung, kein Hintergrund-Push).
+- **Tasten**: Leertaste/Enter = weiter, 1–4 = Antwort, A = anhören, S = langsam, H = Hinweis.
+- **Neue Version**: Gibt es ein Update, erscheint oben „Neue Version" – einmal anklicken.
+
+## Wenn etwas nicht klappt
+
+| Problem | Lösung |
+|---|---|
+| Seite zeigt 404 | `index.html` muss direkt im Repo liegen, nicht in einem Unterordner. Pages braucht 1–2 Min. |
+| Nach Update sieht man noch die alte Version | App einmal schließen und neu öffnen (zweites Laden zeigt die neue Version). |
+| Magic-Link führt ins Leere | Schritt 3b prüfen: die Adresse muss exakt stimmen (mit `https://` und `/` am Ende). |
+| Oben steht „Sync-Fehler" | `schema.sql` (3a) ausgeführt? Werte in `js/config.js` richtig? Fehlertext erscheint beim Darüberfahren mit der Maus. |
+| Nur Computerstimme | Normal ohne Schritt 4. |
+| Lernstand weg (Handy-Daten gelöscht) | Mit Sync: einfach neu einloggen. Ohne: **Mehr → Backup importieren**. Mach ab und zu ein Backup. |
+
+## Für Technikfans
+
+- Lokal testen: `python3 -m http.server 8080` → http://localhost:8080
+- Lernstand liegt zuerst lokal, Änderungen werden per Outbox mit Retry nach Supabase gepusht. Konflikte: höchste Wiederholungszahl gewinnt, Logs werden zusammengeführt, XP = Maximum.
+- Neue Version ausrollen: `VERSION` in `sw.js` erhöhen.
+- Struktur: `index.html`, `sw.js`, `manifest.json`, `css/`, `js/`, `data/` (Vokabeln, Szenarien), `supabase/schema.sql`, `scripts/build_audio.py`.
+
+---
+
+## Eindeutige App-ID (keine Konflikte mit anderen GitHub-Pages-Seiten)
+
+Alle Seiten unter `NAME.github.io` teilen sich Speicher des Browsers. Deshalb haben alle Schlüssel der App das Präfix `oefenen-nl-k7q2m9` (Speicher, Cache, Manifest-`id`, Login-Speicher). Zwei Apps stören sich so nicht. Wenn du die App **kopierst** und parallel betreibst, ändere die ID an drei Stellen identisch: `js/appid.js`, `sw.js` (oben), `manifest.json` (`id`).
+
+## Tests und Updates
+
+- Tests (Node 20+): `npm test` – prüft Lernalgorithmus, Sync-Zusammenführung und Datenqualität.
+- Nach Änderungen an Dateien in `sw.js` die Zahl `BUILD` erhöhen, damit Geräte das Update erkennen.
+- Der Supabase-Client liegt lokal in `js/vendor-supabase.js` (funktioniert offline, kein CDN nötig).

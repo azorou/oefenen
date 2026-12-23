@@ -941,6 +941,509 @@
      "context": "Spreekt u Engels?"
     }
    ]
+  },
+  {
+   "id": "hotel-inchecken",
+   "title": "Hotel: Einchecken",
+   "type": "dialog",
+   "level": "A2",
+   "intro": "Du kommst im Hotel an und checkst ein.",
+   "phrases": [
+    {
+     "nl": "Ik heb gereserveerd.",
+     "de": "Ich habe reserviert."
+    },
+    {
+     "nl": "Hoe laat is het ontbijt?",
+     "de": "Wann ist das Frühstück?"
+    },
+    {
+     "nl": "Is er wifi?",
+     "de": "Gibt es WLAN?"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was fragt die Rezeption?",
+     "options": [
+      "Auf welchen Namen haben Sie reserviert?",
+      "Wie lange bleiben Sie nicht?",
+      "Wo ist Ihr Auto?",
+      "Möchten Sie bezahlen?"
+     ],
+     "short": "„Op welke naam?\" = Auf welchen Namen?",
+     "hideContext": true,
+     "transcript_de": "Guten Tag. Auf welchen Namen haben Sie reserviert?",
+     "audio": {
+      "id": "sc-hotel-inchecken-1",
+      "text": "Goedemiddag. Op welke naam heeft u gereserveerd?"
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Ich habe reserviert.\"",
+     "answer": "ik heb gereserveerd",
+     "accept": [
+      "ik heb gereserveerd."
+     ],
+     "short": "„reserveren\" → gereserveerd (Perfekt mit „hebben\")."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wann gibt es Frühstück?",
+     "options": [
+      "Von 7 bis 10 Uhr",
+      "Von 10 bis 12 Uhr",
+      "Ab 6 Uhr abends",
+      "Nur sonntags"
+     ],
+     "short": "„ontbijt\" = Frühstück; „tot\" = bis.",
+     "hideContext": true,
+     "transcript_de": "Das Frühstück ist von sieben bis zehn Uhr.",
+     "audio": {
+      "id": "sc-hotel-inchecken-3",
+      "text": "Het ontbijt is van zeven tot tien uur."
+     }
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „kamer 214\"?",
+     "options": [
+      "Zimmer 214",
+      "Kammer 14",
+      "Küche 214",
+      "Keller 2"
+     ],
+     "short": "„kamer\" = Zimmer."
+    }
+   ]
+  },
+  {
+   "id": "arts-apotheek",
+   "title": "Arzt & Apotheke",
+   "type": "dialog",
+   "level": "A2",
+   "intro": "Du fühlst dich nicht gut und gehst zur Apotheke.",
+   "phrases": [
+    {
+     "nl": "Ik heb hoofdpijn.",
+     "de": "Ich habe Kopfschmerzen."
+    },
+    {
+     "nl": "Heeft u iets tegen keelpijn?",
+     "de": "Haben Sie etwas gegen Halsschmerzen?"
+    },
+    {
+     "nl": "Ik ben allergisch voor …",
+     "de": "Ich bin allergisch gegen …"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was sagt der Apotheker?",
+     "options": [
+      "Dreimal täglich eine Tablette",
+      "Einmal im Monat",
+      "Nur mit Wasser nehmen, nie mit Essen",
+      "Nicht einnehmen"
+     ],
+     "short": "„driemaal daags\" = dreimal täglich.",
+     "hideContext": true,
+     "transcript_de": "Sie nehmen dreimal täglich eine Tablette.",
+     "audio": {
+      "id": "sc-arts-apotheek-1",
+      "text": "U neemt driemaal daags een tablet."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Ich habe Kopfschmerzen.\"",
+     "answer": "ik heb hoofdpijn",
+     "accept": [
+      "ik heb hoofdpijn."
+     ],
+     "short": "„hoofd\" = Kopf, „pijn\" = Schmerz."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „keelpijn\"?",
+     "options": [
+      "Halsschmerzen",
+      "Kopfschmerzen",
+      "Bauchschmerzen",
+      "Zahnschmerzen"
+     ],
+     "short": "„keel\" = Hals/Kehle."
+    }
+   ]
+  },
+  {
+   "id": "weg-vragen",
+   "title": "Nach dem Weg fragen",
+   "type": "dialog",
+   "level": "A1",
+   "intro": "Du suchst den Bahnhof.",
+   "phrases": [
+    {
+     "nl": "Waar is het station?",
+     "de": "Wo ist der Bahnhof?"
+    },
+    {
+     "nl": "Is het ver?",
+     "de": "Ist es weit?"
+    },
+    {
+     "nl": "Rechtdoor",
+     "de": "Geradeaus"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Wie kommst du zum Bahnhof?",
+     "options": [
+      "Geradeaus, dann links",
+      "Rechts, dann geradeaus",
+      "Zurück und rechts",
+      "Mit dem Bus Nr. 5"
+     ],
+     "short": "„rechtdoor, dan links\".",
+     "hideContext": true,
+     "transcript_de": "Gehen Sie geradeaus und dann links.",
+     "audio": {
+      "id": "sc-weg-vragen-1",
+      "text": "Ga rechtdoor en dan linksaf."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Frage: „Wo ist der Bahnhof?\"",
+     "answer": "waar is het station",
+     "accept": [
+      "waar is het station?"
+     ],
+     "short": "„waar\" = wo."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Wie weit ist es?",
+     "options": [
+      "Fünf Minuten zu Fuß",
+      "Eine Stunde mit dem Auto",
+      "Zehn Kilometer",
+      "Gleich um die Ecke, zwei Schritte"
+     ],
+     "short": "„vijf minuten lopen\".",
+     "hideContext": true,
+     "transcript_de": "Es sind fünf Minuten zu Fuß.",
+     "audio": {
+      "id": "sc-weg-vragen-3",
+      "text": "Het is vijf minuten lopen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "taxi-ov",
+   "title": "Bus, Tram & OV-Chipkaart",
+   "type": "dialog",
+   "level": "A1",
+   "intro": "Du fährst mit dem öffentlichen Verkehr.",
+   "phrases": [
+    {
+     "nl": "Een kaartje naar Utrecht.",
+     "de": "Eine Fahrkarte nach Utrecht."
+    },
+    {
+     "nl": "Welk perron?",
+     "de": "Welcher Bahnsteig?"
+    },
+    {
+     "nl": "Ik moet uitchecken.",
+     "de": "Ich muss auschecken."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Von welchem Gleis fährt der Zug?",
+     "options": [
+      "Gleis 7",
+      "Gleis 17",
+      "Gleis 70",
+      "Gleis 2"
+     ],
+     "short": "„zeven\" = 7.",
+     "hideContext": true,
+     "transcript_de": "Der Zug nach Utrecht fährt von Gleis sieben ab.",
+     "audio": {
+      "id": "sc-taxi-ov-1",
+      "text": "De trein naar Utrecht vertrekt van spoor zeven."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Eine Fahrkarte nach Utrecht.\"",
+     "answer": "een kaartje naar utrecht",
+     "accept": [
+      "een kaartje naar utrecht, alstublieft"
+     ],
+     "short": "„kaartje\" = Fahrkarte."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „uitchecken\"?",
+     "options": [
+      "Auschecken beim Aussteigen",
+      "Einsteigen",
+      "Umsteigen",
+      "Fahrkarte kaufen"
+     ],
+     "short": "Mit der OV-Chipkaart: einchecken und auschecken."
+    }
+   ]
+  },
+  {
+   "id": "markt-prijs",
+   "title": "Auf dem Markt",
+   "type": "dialog",
+   "level": "A1",
+   "intro": "Du kaufst Obst auf dem Markt.",
+   "phrases": [
+    {
+     "nl": "Wat kost dit?",
+     "de": "Was kostet das?"
+    },
+    {
+     "nl": "Een kilo appels.",
+     "de": "Ein Kilo Äpfel."
+    },
+    {
+     "nl": "Dat is te duur.",
+     "de": "Das ist zu teuer."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was kosten die Äpfel?",
+     "options": [
+      "2,50 € pro Kilo",
+      "25 € pro Kilo",
+      "12,50 € pro Kilo",
+      "0,25 € pro Kilo"
+     ],
+     "short": "„twee euro vijftig\".",
+     "hideContext": true,
+     "transcript_de": "Die Äpfel kosten 2,50 Euro pro Kilo.",
+     "audio": {
+      "id": "sc-markt-prijs-1",
+      "text": "De appels kosten twee euro vijftig per kilo."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Das ist zu teuer.\"",
+     "answer": "dat is te duur",
+     "accept": [
+      "dat is te duur."
+     ],
+     "short": "„te duur\" = zu teuer."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „gratis\"?",
+     "options": [
+      "Kostenlos",
+      "Günstig",
+      "Frisch",
+      "Reif"
+     ],
+     "short": "Wie im Deutschen: gratis."
+    }
+   ]
+  },
+  {
+   "id": "weer-praat",
+   "title": "Wetter-Smalltalk",
+   "type": "podcast",
+   "level": "A2",
+   "intro": "Du hörst eine Wettervorhersage.",
+   "phrases": [
+    {
+     "nl": "Het regent.",
+     "de": "Es regnet."
+    },
+    {
+     "nl": "Het is koud.",
+     "de": "Es ist kalt."
+    },
+    {
+     "nl": "Morgen wordt het zonnig.",
+     "de": "Morgen wird es sonnig."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Wie wird das Wetter morgen?",
+     "options": [
+      "Sonnig, 18 Grad",
+      "Regen, 8 Grad",
+      "Schnee, 0 Grad",
+      "Stürmisch, 12 Grad"
+     ],
+     "short": "„zonnig\" = sonnig, „graden\" = Grad.",
+     "hideContext": true,
+     "transcript_de": "Morgen wird es sonnig, mit achtzehn Grad.",
+     "audio": {
+      "id": "sc-weer-praat-1",
+      "text": "Morgen wordt het zonnig, met achttien graden."
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Es regnet.\"",
+     "answer": "het regent",
+     "accept": [
+      "het regent."
+     ],
+     "short": "„regenen\" → het regent."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „bewolkt\"?",
+     "options": [
+      "Bewölkt",
+      "Windig",
+      "Neblig",
+      "Heiß"
+     ],
+     "short": "„wolk\" = Wolke."
+    }
+   ]
+  },
+  {
+   "id": "feestdag-groeten",
+   "title": "Feiertage & Glückwünsche",
+   "type": "dialog",
+   "level": "A1",
+   "intro": "Du wünschst jemandem etwas.",
+   "phrases": [
+    {
+     "nl": "Gefeliciteerd!",
+     "de": "Herzlichen Glückwunsch!"
+    },
+    {
+     "nl": "Prettige feestdagen!",
+     "de": "Schöne Feiertage!"
+    },
+    {
+     "nl": "Gelukkig nieuwjaar!",
+     "de": "Frohes neues Jahr!"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Was wird gewünscht?",
+     "options": [
+      "Alles Gute zum Geburtstag",
+      "Gute Besserung",
+      "Gute Reise",
+      "Guten Appetit"
+     ],
+     "short": "„gefeliciteerd\" = gratuliere.",
+     "hideContext": true,
+     "transcript_de": "Alles Gute zum Geburtstag!",
+     "audio": {
+      "id": "sc-feestdag-groeten-1",
+      "text": "Gefeliciteerd met je verjaardag!"
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Wünsche: „Frohes neues Jahr!\"",
+     "answer": "gelukkig nieuwjaar",
+     "accept": [
+      "gelukkig nieuwjaar!"
+     ],
+     "short": "„nieuwjaar\" = Neujahr."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „eet smakelijk\"?",
+     "options": [
+      "Guten Appetit",
+      "Danke schön",
+      "Prost",
+      "Gute Nacht"
+     ],
+     "short": "Beim Essen üblich."
+    }
+   ]
+  },
+  {
+   "id": "telefoon",
+   "title": "Telefonieren",
+   "type": "dialog",
+   "level": "A2",
+   "intro": "Du rufst an, um einen Termin zu machen.",
+   "phrases": [
+    {
+     "nl": "Kan ik een afspraak maken?",
+     "de": "Kann ich einen Termin machen?"
+    },
+    {
+     "nl": "Wanneer past het u?",
+     "de": "Wann passt es Ihnen?"
+    },
+    {
+     "nl": "Ik bel later terug.",
+     "de": "Ich rufe später zurück."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "mc",
+     "prompt": "Wann ist der Termin?",
+     "options": [
+      "Dienstag um 14:30",
+      "Donnerstag um 9:00",
+      "Montag um 16:00",
+      "Freitag um 11:15"
+     ],
+     "short": "„dinsdag half drie\".",
+     "hideContext": true,
+     "transcript_de": "Dienstag um halb drei, passt das?",
+     "audio": {
+      "id": "sc-telefoon-1",
+      "text": "Dinsdag om half drie, past dat?"
+     }
+    },
+    {
+     "kind": "type",
+     "prompt": "Sage: „Kann ich einen Termin machen?\"",
+     "answer": "kan ik een afspraak maken",
+     "accept": [
+      "kan ik een afspraak maken?"
+     ],
+     "short": "„afspraak\" = Termin."
+    },
+    {
+     "kind": "mc",
+     "prompt": "Was bedeutet „ik bel u terug\"?",
+     "options": [
+      "Ich rufe Sie zurück",
+      "Ich warte auf Sie",
+      "Ich komme zurück",
+      "Ich bestelle Sie"
+     ],
+     "short": "„terugbellen\" = zurückrufen."
+    }
+   ]
   }
  ],
  "lessons": {

@@ -1,24 +1,27 @@
 // Service Worker: App-Shell offline, Daten & Audio gecacht.
-const VERSION = 'oefenen-v1';
+// Kennung muss zu js/appid.js passen. Nur Caches mit diesem Präfix werden angefasst (andere Projekte auf derselben Domain bleiben unberührt).
+const APP_ID = 'oefenen-nl-k7q2m9';
+const BUILD = '3';   // bei jedem Deploy erhöhen → löst den Update-Hinweis aus
+const VERSION = APP_ID + '-v' + BUILD;
 const SHELL = [
   './', 'index.html', 'manifest.json', 'css/style.css',
-  'js/app.js', 'js/storage.js', 'js/supabase-sync.js', 'js/audio.js', 'js/srs.js', 'js/planner.js', 'js/exercises.js',
-  'data/vocab.json', 'data/scenarios.json',
+  'js/app.js', 'js/appid.js', 'js/storage.js', 'js/merge.js', 'js/supabase-sync.js', 'js/vendor-supabase.js', 'js/audio.js', 'js/srs.js',
+  'js/planner.js', 'js/exercises.js', 'js/course.js', 'js/stats.js',
+  'data/vocab.json', 'data/scenarios.json', 'data/course.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png',
 ];
-const CDN_HOSTS = ['esm.sh', 'cdn.jsdelivr.net', 'unpkg.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
-    await Promise.all(SHELL.map(u => c.add(u).catch(() => {})));  // fehlende Dateien blockieren die Installation nicht
-    await self.skipWaiting();
+    await Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));  // fehlende Dateien blockieren die Installation nicht
+    // kein skipWaiting hier: die Seite zeigt "Neue Version" und schickt SKIP_WAITING auf Klick
   })());
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith(APP_ID + '-v') && k !== VERSION) await caches.delete(k);   // Audio-Cache (…-audio) bleibt
     await self.clients.claim();
   })());
 });
@@ -38,13 +41,15 @@ async function staleWhileRevalidate(req, cacheName = VERSION) {
 }
 
 async function cacheFirst(req) {
-  const cache = await caches.open(VERSION);
+  const cache = await caches.open(APP_ID + '-audio');
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
   if (res.ok && res.status === 200) cache.put(req, res.clone());
   return res;
 }
+
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -57,5 +62,4 @@ self.addEventListener('fetch', e => {
     e.respondWith(staleWhileRevalidate(req));
     return;
   }
-  if (CDN_HOSTS.includes(url.hostname)) e.respondWith(staleWhileRevalidate(req, VERSION + '-cdn'));
 });

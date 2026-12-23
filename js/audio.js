@@ -32,10 +32,11 @@ export const AudioEngine = {
   },
 
   /** Ermittelt die beste Stufe: {tier:1|2|3, url?} */
-  async resolve(item) {
+  async resolve(item, slow = false) {
     await this.loadManifest();
     const id = item.id;
     if (id) {
+      if (slow && manifest && manifest[id + '~slow']) return { tier: 1, url: manifest[id + '~slow'], native: true };
       if (manifest && manifest[id]) return { tier: 1, url: manifest[id] };
       if (!manifest && await this.exists(`audio/${id}.mp3`)) return { tier: 1, url: `audio/${id}.mp3` };
     }
@@ -56,9 +57,10 @@ export const AudioEngine = {
   },
 
   /** item: {id?, text, audio_url?}. rate: 1 normal, 0.7 langsam. Liefert die genutzte Stufe. */
-  async play(item, { rate = 1 } = {}) {
+  async play(item, { slow = false } = {}) {
     this.stop();
-    const r = await this.resolve(item);
+    const r = await this.resolve(item, slow);
+    const rate = slow && !r.native ? 0.7 : 1;   // echter Langsam-Clip hat schon das richtige Tempo
     if (r.tier < 3) {
       try {
         // Als Blob laden → Service Worker cached die komplette Datei (kein Range-Problem).
@@ -67,7 +69,7 @@ export const AudioEngine = {
         const blob = await resp.blob();
         currentUrl = URL.createObjectURL(blob);
         const a = new Audio(currentUrl);
-        a.playbackRate = rate;
+        a.preservesPitch = true; a.playbackRate = rate;
         current = a;
         await a.play();
         this.emit(r.tier);
@@ -76,7 +78,7 @@ export const AudioEngine = {
         console.warn('Audio-Clip fehlgeschlagen, falle zurück', e);
       }
     }
-    const ok = this.speak(item.text, rate);
+    const ok = this.speak(item.text, slow ? 0.7 : 1);
     this.emit(ok ? 3 : 0);
     return ok ? 3 : 0;
   },

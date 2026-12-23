@@ -3,6 +3,7 @@
 
 Installation:   pip install edge-tts
 Aufruf:         python scripts/build_audio.py                # Vokabeln + Szenarien, vorhandene Dateien werden übersprungen
+                python scripts/build_audio.py --slow         # zusätzlich langsame Clips (für die Tempo-Wahl)
                 python scripts/build_audio.py --only vocab   # nur data/vocab.json
                 python scripts/build_audio.py --voice nl-BE-ArnaudNeural --force
                 python scripts/build_audio.py --list-voices
@@ -45,14 +46,14 @@ def collect(only: str, examples: bool = False):
     return items
 
 
-async def render(edge_tts, items, voice, rate, force, jobs):
+async def render(edge_tts, items, voice, rate, force, jobs, slow_rate=None):
     AUDIO.mkdir(exist_ok=True)
     sem = asyncio.Semaphore(jobs)
     done = skipped = failed = 0
 
-    async def one(i, text):
+    async def one(i, text, rate=rate, suffix=''):
         nonlocal done, skipped, failed
-        out = AUDIO / f"{i}.mp3"
+        out = AUDIO / f"{i}{suffix}.mp3"
         if out.exists() and out.stat().st_size > 500 and not force:
             skipped += 1
             return
@@ -70,12 +71,15 @@ async def render(edge_tts, items, voice, rate, force, jobs):
                     else:
                         await asyncio.sleep(1.5 * (attempt + 1))
 
-    await asyncio.gather(*(one(i, t) for i, t in items.items()))
+    jobs_list = [one(i, t) for i, t in items.items()]
+    if slow_rate:   # Langsam-Variante: audio/<id>.slow.mp3 (Manifest-Schlüssel "<id>~slow")
+        jobs_list += [one(i, t, slow_rate, '.slow') for i, t in items.items()]
+    await asyncio.gather(*jobs_list)
     return done, skipped, failed
 
 
 def write_manifest():
-    manifest = {p.stem: f"audio/{p.name}" for p in sorted(AUDIO.glob("*.mp3")) if p.stat().st_size > 500}
+    manifest = {p.stem.replace(".slow", "~slow"): f"audio/{p.name}" for p in sorted(AUDIO.glob("*.mp3")) if p.stat().st_size > 500}
     (AUDIO / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(manifest)
 
@@ -87,6 +91,7 @@ def main():
     ap.add_argument("--rate", default="-5%", help='Sprechtempo, z. B. "-10%%" (langsamer) oder "+0%%"')
     ap.add_argument("--force", action="store_true", help="vorhandene Dateien neu erzeugen")
     ap.add_argument("--jobs", type=int, default=4, help="parallele Anfragen")
+    ap.add_argument("--slow", action="store_true", help="zusätzlich langsame Variante (<id>.slow.mp3, -40%%)")
     ap.add_argument("--examples", action="store_true", help="auch Beispielsätze rendern (<id>-ex.mp3)")
     ap.add_argument("--list-voices", action="store_true")
     args = ap.parse_args()
@@ -105,7 +110,7 @@ def main():
 
     items = collect(args.only, args.examples)
     print(f"{len(items)} Texte, Stimme {args.voice}")
-    done, skipped, failed = asyncio.run(render(edge_tts, items, args.voice, args.rate, args.force, args.jobs))
+    done, skipped, failed = asyncio.run(render(edge_tts, items, args.voice, args.rate, args.force, args.jobs, "-40%" if args.slow else None))
     n = write_manifest()
     print(f"Fertig: {done} neu, {skipped} übersprungen, {failed} Fehler · Manifest mit {n} Clips")
     if failed:

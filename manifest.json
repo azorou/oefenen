@@ -1,4 +1,5 @@
 {
+  "id": "oefenen-nl-k7q2m9",
   "name": "Oefenen – Niederländisch für den Alltag",
   "short_name": "Oefenen",
   "description": "Alltags- und Reise-Niederländisch für Deutschsprachige: Bestellen, Durchsagen, Schilder, Podcasts.",
@@ -9,14 +10,38 @@
   "orientation": "any",
   "background_color": "#0e1116",
   "theme_color": "#0e1116",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Heute dran", "url": "./index.html#/heute" },
-    { "name": "Wiederholen", "url": "./index.html#/ueben/srs" }
+    {
+      "name": "Heute dran",
+      "url": "./index.html#/heute"
+    },
+    {
+      "name": "Wiederholen",
+      "url": "./index.html#/ueben/srs"
+    }
   ]
 }

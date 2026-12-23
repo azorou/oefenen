@@ -6,6 +6,7 @@ import { applyGrade, newReview, GRADES, previewInterval } from './srs.js';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const stripArt = s => String(s).replace(/^(de|het|een)\s+/i, '');
+export const lessonHref = id => id.startsWith('unit:') ? '#/kurs/' + encodeURIComponent(id.slice(5)) : '#/lektion/' + encodeURIComponent(id);
 const audioOf = v => ({ id: v.id, text: v.nl, audio_url: v.audio_url || '' });
 
 // ---------- Rechtschreib-Regeln (Kurz-Erklärungen) ----------
@@ -107,6 +108,49 @@ export function scenarioItems(sc, ctx) {
   });
 }
 
+// ----- Satz-Übungen aus dem Kurs -----
+const unitLesson = u => ({ id: 'unit:' + u, label: 'Kurs: Lektion nachlesen' });
+export function clozeItem(c) {
+  const [sent, ans, wrong, why, unit] = c;
+  const opts = shuffle([ans, ...wrong]);
+  return {
+    kind: 'mc', mode: 'cloze', prompt: sent, sub: 'Welches Wort passt?', options: opts, answer: opts.indexOf(ans), word: ans,
+    explain: { short: `„${sent.replace('___', ans)}" – ${why}`, long: '', lesson: unitLesson(unit) },
+  };
+}
+export function buildItem(sn) {
+  const [nl, de, alts, unit] = sn;
+  const words = nl.replace(/[.?!]+$/, '').split(' ');
+  let tiles = words.map(w => ({ w }));
+  for (let k = 0; k < 6 && words.length > 1; k++) { tiles = shuffle(tiles); if (tiles.map(t => t.w).join(' ') !== words.join(' ')) break; }
+  return {
+    kind: 'build', prompt: de, sub: 'Bilde den niederländischen Satz', tiles, answer: nl, alts: alts || [], word: nl,
+    audio: { text: nl }, audioAfter: true,
+    explain: { short: `Richtig: ${nl}`, long: '', lesson: unitLesson(unit) },
+  };
+}
+export function translateItem(sn) {
+  const [nl, de, alts, unit] = sn;
+  return {
+    kind: 'type', prompt: de, sub: 'Übersetze ins Niederländische', answer: nl, alts: alts || [], word: nl,
+    audio: { text: nl }, audioAfter: true,
+    explain: { short: `Richtig: ${nl}`, long: '', lesson: unitLesson(unit) },
+  };
+}
+export function falseFriendItem(f) {
+  const [nl, de, wrong, tip] = f;
+  const opts = shuffle([de, ...wrong]);
+  return {
+    kind: 'mc', mode: 'ff', prompt: `Was bedeutet „${nl}"?`, sub: 'Vorsicht, falscher Freund?', options: opts, answer: opts.indexOf(de),
+    audio: { text: nl }, autoplay: false, word: nl,
+    explain: { short: `„${nl}" = ${de}. ${tip}`, long: '', lesson: { id: 'falschefreunde', label: 'Lektion: Falsche Freunde' } },
+  };
+}
+export function speakItem(text, de, vocabId) {
+  return { kind: 'speak', prompt: text, sub: de, vocabId, word: text, audio: vocabId ? { id: vocabId, text } : { text }, autoplay: false,
+    explain: { short: `Sprich: ${text}`, long: '', lesson: { id: 'aussprache', label: 'Lektion: Aussprache' } } };
+}
+
 export function buildSession(kind, ctx, n = 10, opts = {}) {
   const st = Store.state, now = Date.now();
   const pick = (arr, k) => shuffle(arr).slice(0, k);
@@ -121,7 +165,7 @@ export function buildSession(kind, ctx, n = 10, opts = {}) {
       return due.map(cardItem);
     }
     case 'neu': {
-      const fresh = ctx.vocab.filter(v => !st.reviews[v.id]).map((v, i) => ({ v, i }))
+      const fresh = ctx.vocab.filter(v => !st.reviews[v.id] && (!opts.ids || opts.ids.includes(v.id))).map((v, i) => ({ v, i }))
         .sort((a, b) => ['A1', 'A2', 'B1'].indexOf(a.v.cefr) - ['A1', 'A2', 'B1'].indexOf(b.v.cefr) || a.i - b.i).slice(0, n).map(x => x.v);
       return fresh.flatMap(v => [learnItem(v), mcFromVocab(ctx, v, Math.random() < .5 ? 'nl2de' : 'listen')]);
     }
@@ -137,9 +181,24 @@ export function buildSession(kind, ctx, n = 10, opts = {}) {
       const cands = ctx.vocab.filter(v => v.nl.split(' ').some(w => findDig(w) && findDig(w) !== 'sch'));
       return pick(cands, n).map(gapFromVocab).filter(Boolean);
     }
+    case 'bauen': return pick(reach(ctx.sentences, ctx), n).map(buildItem);
+    case 'satz': return pick(reach(ctx.clozes, ctx), n).map(clozeItem);
+    case 'uebersetzen': return pick(reach(ctx.sentences, ctx), n).map(translateItem);
+    case 'falsch': return pick(ctx.falsefriends || [], n).map(falseFriendItem);
+    case 'sprechen': {
+      const words = pick(base.filter(v => v.nl.split(' ').length <= 3), Math.ceil(n / 2)).map(v => speakItem(v.nl, v.de, v.id));
+      const sents = pick(reach(ctx.sentences, ctx), Math.floor(n / 2)).map(x => speakItem(x[0], x[1]));
+      return shuffle([...words, ...sents]);
+    }
+    case 'schwach': {
+      const weak = Object.values(st.reviews).map(r => ({ r, miss: (r.lapses || 0) + (r.log || []).slice(-5).filter(l => l.g === 0).length }))
+        .filter(x => x.miss > 0 && ctx.vocabById[x.r.id]).sort((a, b) => b.miss - a.miss).slice(0, n).map(x => ctx.vocabById[x.r.id]);
+      return shuffle(weak).flatMap(v => [mcFromVocab(ctx, v, 'de2nl'), typeFromVocab(v, false)]).slice(0, n * 2);
+    }
     default: return [];
   }
 }
+const reach = (arr, ctx) => { const r = (arr || []).filter(x => !ctx.reached || ctx.reached.has(x[x.length - 1])); return r.length >= 4 ? r : (arr || []); };
 
 // ---------- Tipp-Prüfung ----------
 const norm = s => String(s).toLowerCase().normalize('NFC').replace(/[.,!?;:"“”'’]/g, '').replace(/\s+/g, ' ').trim();
@@ -171,6 +230,7 @@ function spellExplain(item, input) {
 export function runSession({ root, items, title = '', onFinish, backHref = '#/heute', again }) {
   const settings = Store.state.progress.settings;
   items = [...items];
+  let built = [], recState = 'idle', recMsg = '', t0 = Date.now(), hintTile = -1;
   let i = 0, sel = null, phase = 'ask', results = [], revealed = false, hintLvl = 0, showHint = false, showCtx = false, xp = 0, finished = false, destroyed = false;
   const elim = new Set();
   const cur = () => items[i];
@@ -178,10 +238,13 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
   const head = () => `<div class="ex-head"><a class="btn sm ghost" href="${backHref}" aria-label="Beenden">✕</a>
     <div class="bar"><i style="width:${Math.round(i / items.length * 100)}%"></i></div><span class="mono small mute">${Math.min(i + 1, items.length)}/${items.length}</span></div>`;
 
+  const speedPref = () => Store.state.progress.settings.speed || 'normal';
   const audioBar = it => {
-    if (!it.audio) return '';
+    if (!it.audio || (it.audioAfter && phase !== 'fb')) return '';
     return `<div class="row"><button class="btn sm" data-act="audio">▶ Anhören <kbd>A</kbd></button>
-      <button class="btn sm ghost" data-act="slow">langsam <kbd>S</kbd></button><span class="audio-badge" id="tier"></span>
+      <button class="btn sm" data-act="slow">▶ Langsam <kbd>S</kbd></button>
+      <span class="seg" role="group" aria-label="Tempo beim Anhören"><button data-speed="normal" class="${speedPref() === 'normal' ? 'on' : ''}">normal</button><button data-speed="slow" class="${speedPref() === 'slow' ? 'on' : ''}">langsam</button></span>
+      <span class="audio-badge" id="tier"></span>
       ${it.vocabId ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="${AudioEngine.forvoUrl(it.audio.text)}">Forvo ↗</a>` : ''}
       ${it.hideCtx && !showCtx ? '<button class="btn sm ghost" data-act="ctx">Text zeigen <kbd>T</kbd></button>' : ''}</div>`;
   };
@@ -191,7 +254,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
 
   function feedback(ok, extra = '') {
     const it = cur(), ex = it.explain || {};
-    const lesson = ex.lesson ? `<p><a href="#/lektion/${encodeURIComponent(ex.lesson.id)}">→ ${esc(ex.lesson.label)}</a></p>` : '';
+    const lesson = ex.lesson ? `<p><a href="${lessonHref(ex.lesson.id)}">→ ${esc(ex.lesson.label)}</a></p>` : '';
     const trans = it.transcriptDe && it.transcript && it.hideCtx ? `<p class="small mute">„${esc(it.transcript)}" = ${esc(it.transcriptDe)}</p>` : '';
     return `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="h">${ok ? 'Richtig!' : 'Nicht ganz.'}</div>
       <div>${esc(ex.short || '')}${extra}</div>${trans}
@@ -234,6 +297,27 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
         }).join('')}</div>`;
       if (phase === 'ask') h += `<div class="row"><button class="btn ghost" data-act="hint">50:50 <kbd>H</kbd></button></div>`;
       else h += feedback(sel === it.answer);
+    } else if (it.kind === 'build') {
+      const rest = it.tiles.map((_, k) => k).filter(k => !built.includes(k));
+      const sentence = built.map(k => it.tiles[k].w).join(' ');
+      h += `<div class="q">${esc(it.prompt)}<small>${esc(it.sub)}</small></div>${audioBar(it)}
+        <div class="ctx" style="min-height:3.2rem">${built.length ? built.map(k => `<button class="btn sm" data-un="${k}" ${phase === 'fb' ? 'disabled' : ''}>${esc(it.tiles[k].w)}</button>`).join(' ') : '<span class="mute">Tippe die Wörter in der richtigen Reihenfolge …</span>'}</div>
+        <div class="row">${rest.map((k, pos) => `<button class="btn ${k === hintTile ? 'pri' : ''}" data-tile="${k}" ${phase === 'fb' ? 'disabled' : ''}>${esc(it.tiles[k].w)}${pos < 9 ? ` <kbd>${pos + 1}</kbd>` : ''}</button>`).join('')}</div>`;
+      if (phase === 'ask') h += `<div class="row"><button class="btn pri" data-act="check" ${rest.length ? 'disabled' : ''}>Prüfen <kbd>Enter</kbd></button><button class="btn ghost" data-act="back">⌫ zurück <kbd>Backspace</kbd></button><button class="btn ghost" data-act="hint">Hinweis <kbd>H</kbd></button></div>`;
+      else h += feedback(sel.ok, sel.ok ? '' : ` Dein Satz: ${esc(sentence)}`);
+    } else if (it.kind === 'speak') {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      h += `<div class="q">${esc(it.prompt)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div>${audioBar({ ...it, audioAfter: false })}`;
+      if (phase === 'ask') {
+        h += SR
+          ? `<div class="row"><button class="btn pri" data-act="rec" ${recState === 'listen' ? 'disabled' : ''}>${recState === 'listen' ? '● Ich höre zu …' : '🎤 Aufnehmen'} <kbd>Space</kbd></button></div><p class="small mute">${esc(recMsg) || 'Erst anhören, dann nachsprechen. (Chrome/Edge senden die Aufnahme zur Erkennung an den Browser-Anbieter.)'}</p>`
+          : `<p class="small mute">Dieser Browser hat keine Spracherkennung. Sprich laut nach und bewerte dich selbst:</p><div class="row"><button class="btn pri" data-self="1">Hat geklappt</button><button class="btn" data-self="0">Nochmal üben</button></div>`;
+      } else {
+        h += `<div class="fb ${sel.ok ? 'ok' : 'bad'}"><div class="h">${sel.ok ? 'Gut verstanden!' : 'Noch nicht ganz.'}</div>
+          ${sel.heard ? `<div>Erkannt: <b>${esc(sel.heard)}</b> (${Math.round(sel.ratio * 100)} % Übereinstimmung)</div>` : ''}<div class="small mute">Ziel: ${esc(it.prompt)}</div>
+          ${!sel.ok ? `<p class="small"><a href="${lessonHref('aussprache')}">→ Lektion: Aussprache</a></p>` : ''}</div>
+          <div class="row"><button class="btn pri" data-act="next">Weiter <kbd>Enter</kbd></button></div>`;
+      }
     } else if (it.kind === 'type') {
       const hintTxt = showHint ? stripArt(it.answer).split('').map((c, k) => k < hintLvl ? c : (c === ' ' ? ' ' : '_')).join(' ') : '';
       h += `<div class="q">${esc(it.prompt)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div>${audioBar(it)}${ctxBox(it)}
@@ -242,7 +326,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
       if (phase === 'ask') h += `<div class="row"><button class="btn pri" data-act="submit">Prüfen <kbd>Enter</kbd></button><button class="btn ghost" data-act="hint">Hinweis <kbd>Alt+H</kbd></button><span class="small mute">ë é ï: ohne Akzent zählt „fast richtig"</span></div>`;
       else {
         const note = sel.status === 'accent' ? ' Achte auf die Akzente: ' + esc(it.answer) + '.' : sel.ok ? '' : ` Richtig: <b>${esc(it.answer)}</b>` + (sel.status === 'close' ? ' (fast – Tippfehler?)' : '');
-        const se = !sel.ok ? spellExplain(it, sel.text) : null;
+        const se = !sel.ok && it.vocabId ? spellExplain(it, sel.text) : null;
         const ex = { ...(it.explain || {}) };
         if (se) { ex.short = se.short + ' ' + (ex.short || ''); ex.lesson = se.lesson; }
         const saved = it.explain; it.explain = ex;
@@ -261,14 +345,19 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     root.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.opt != null) return answerMc(+b.dataset.opt);
+      if (b.dataset.tile != null) { built.push(+b.dataset.tile); hintTile = -1; return render(); }
+      if (b.dataset.un != null) { built = built.filter(k => k !== +b.dataset.un); return render(); }
+      if (b.dataset.speed) { Store.setSetting('speed', b.dataset.speed); return render(); }
+      if (b.dataset.self != null) return speakDone({ ok: b.dataset.self === '1', ratio: b.dataset.self === '1' ? 1 : 0 });
       if (b.dataset.grade != null) return grade(+b.dataset.grade);
-      ({ audio: () => play(1), slow: () => play(.7), next, reveal, hint, submit, ctx: toggleCtx })[b.dataset.act]?.();
+      ({ audio: () => play(false), slow: () => play(true), next, reveal, hint, submit, ctx: toggleCtx, check: checkBuild, back: () => { built.pop(); render(); }, rec: startRec })[b.dataset.act]?.();
     };
   }
 
-  async function play(rate = 1) {
+  async function play(slow) {
     const it = cur(); if (!it || !it.audio) return;
-    const t = await AudioEngine.play(it.audio, { rate });
+    if (slow === undefined || slow === false) slow = speedPref() === 'slow';
+    const t = await AudioEngine.play(it.audio, { slow });
     const el = root.querySelector('#tier');
     if (el) { el.textContent = AudioEngine.tierLabel(t); el.className = 'audio-badge t' + t; }
   }
@@ -284,9 +373,41 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
       const v = root.querySelector('#typed') ? root.querySelector('#typed').value : '';
       showHint = true; hintLvl = Math.min(stripArt(it.answer).length - 1, hintLvl + 1); render();
       const inp = root.querySelector('#typed'); if (inp) { inp.value = v; inp.focus(); }
+    } else if (it.kind === 'build' && phase === 'ask') {
+      const want = it.answer.replace(/[.?!]+$/, '').split(' ')[built.length];
+      const okPrefix = built.every((k, n) => it.tiles[k].w === it.answer.replace(/[.?!]+$/, '').split(' ')[n]);
+      if (!okPrefix) built = [];
+      const w2 = it.answer.replace(/[.?!]+$/, '').split(' ')[built.length];
+      hintTile = it.tiles.findIndex((t, k) => !built.includes(k) && t.w === w2); void want; render();
     } else if (it.kind === 'card' && !revealed) { showHint = true; render(); }
   }
   function award(n) { xp += n; Store.addXP(n); }
+  function log(ok) { Store.logAnswer(ok); Store.logTime(Math.min(45, (Date.now() - t0) / 1000)); }
+  function checkBuild() {
+    const it = cur(); if (phase !== 'ask' || it.kind !== 'build' || built.length !== it.tiles.length) return;
+    const text = built.map(k => it.tiles[k].w).join(' ');
+    const ok = checkTyped(text, it.answer, it.alts).status === 'ok';
+    sel = { ok, text }; phase = 'fb'; results.push({ item: it, correct: ok }); award(ok ? 6 : 1); log(ok); render();
+  }
+  function startRec() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; const it = cur();
+    if (!SR || recState === 'listen' || phase !== 'ask') return;
+    const r = new SR(); r.lang = 'nl-NL'; r.maxAlternatives = 3; r.interimResults = false;
+    recState = 'listen'; recMsg = ''; render();
+    r.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript);
+      const sc = alts.map(t => ({ t, ratio: 1 - lev(noAccent(t), noAccent(it.prompt)) / Math.max(noAccent(t).length, noAccent(it.prompt).length, 1) }));
+      const best = sc.sort((a, b) => b.ratio - a.ratio)[0];
+      recState = 'idle'; speakDone({ ok: best.ratio >= 0.75, ratio: best.ratio, heard: best.t });
+    };
+    r.onerror = e => { recState = 'idle'; recMsg = e.error === 'not-allowed' ? 'Mikrofon nicht erlaubt.' : e.error === 'no-speech' ? 'Nichts gehört – nochmal versuchen.' : 'Erkennung fehlgeschlagen (' + e.error + ').'; render(); };
+    r.onend = () => { if (recState === 'listen') { recState = 'idle'; render(); } };
+    try { r.start(); } catch { recState = 'idle'; render(); }
+  }
+  function speakDone(res) {
+    const it = cur(); if (it.kind !== 'speak' || phase !== 'ask') return;
+    sel = res; phase = 'fb'; results.push({ item: it, correct: res.ok }); srsUpdate(it, res.ok); award(res.ok ? 6 : 1); log(res.ok); render();
+  }
 
   function srsUpdate(it, correct) {
     if (!it.vocabId || it.noSrs) return;
@@ -296,7 +417,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     const it = cur(); if (phase !== 'ask' || it.kind !== 'mc' || elim.has(k)) return;
     sel = k; phase = 'fb';
     const ok = k === it.answer;
-    results.push({ item: it, correct: ok }); srsUpdate(it, ok); award(ok ? 5 : 1);
+    results.push({ item: it, correct: ok }); srsUpdate(it, ok); award(ok ? 5 : 1); log(ok);
     render();
   }
   function submit() {
@@ -307,13 +428,13 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     const ok = r.status === 'ok' || r.status === 'accent';
     sel = { text, status: r.status, ok };
     phase = 'fb';
-    results.push({ item: it, correct: ok, typed: text }); srsUpdate(it, ok); award(ok ? 6 : 1);
+    results.push({ item: it, correct: ok, typed: text }); srsUpdate(it, ok); award(ok ? 6 : 1); log(ok);
     render();
   }
   function grade(g) {
     const it = cur(); if (it.kind !== 'card' || !revealed) return;
     Store.saveReview(applyGrade(Store.state.reviews[it.vocabId] || newReview(it.vocabId), g));
-    results.push({ item: it, correct: g > 0 }); award([1, 4, 6, 8][g]);
+    results.push({ item: it, correct: g > 0 }); award([1, 4, 6, 8][g]); log(g > 0);
     if (g === 0 && !it.requeued) items.push({ ...it, requeued: true });
     next();
   }
@@ -322,13 +443,13 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     if (it.kind === 'learn' && !Store.state.reviews[it.vocabId]) {
       const r = newReview(it.vocabId); r.due = Date.now(); Store.saveReview(r);
     }
-    i++; phase = 'ask'; sel = null; revealed = false; hintLvl = 0; showHint = false; showCtx = false; elim.clear();
+    i++; phase = 'ask'; sel = null; built = []; hintTile = -1; recState = 'idle'; recMsg = ''; t0 = Date.now(); revealed = false; hintLvl = 0; showHint = false; showCtx = false; elim.clear();
     render();
     autoplay();
   }
   function autoplay() {
     const it = cur();
-    if (it && it.audio && it.autoplay && settings.autoAudio) play(1).catch(() => {});
+    if (it && it.audio && it.autoplay && settings.autoAudio) play().catch(() => {});
   }
 
   function finish() {
@@ -344,7 +465,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
       <div class="stats"><div class="stat"><b>${ok}/${total}</b><span>richtig</span></div><div class="stat"><b>+${xp}</b><span>XP</span></div>
       <div class="stat"><b>${Store.state.progress.streak}</b><span>Tage Streak</span></div></div>
       ${wrong.length ? `<h2>Zum Nachschauen</h2><div class="card">${wrong.map(r => `<div style="margin:.3rem 0"><b>${esc(r.item.word || (r.item.v && r.item.v.nl) || r.item.prompt)}</b> <span class="mute small">${esc((r.item.explain && r.item.explain.short) || '')}</span></div>`).join('')}</div>` : ''}
-      ${lessons.length ? `<p>${lessons.map(l => `<a class="btn sm" href="#/lektion/${encodeURIComponent(l.id)}">${esc(l.label)}</a>`).join(' ')}</p>` : ''}
+      ${lessons.length ? `<p>${lessons.map(l => `<a class="btn sm" href="${lessonHref(l.id)}">${esc(l.label)}</a>`).join(' ')}</p>` : ''}
       <div class="row"><a class="btn pri" href="#/heute">Zurück zu „Heute"</a>${again ? '<button class="btn" id="again">Nochmal <kbd>Enter</kbd></button>' : ''}</div></div>`;
     const ag = root.querySelector('#again'); if (ag) ag.onclick = again;
   }
@@ -356,6 +477,8 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     else if (it.kind === 'card') { if (!revealed) reveal(); else grade(2); }
     else if (it.kind === 'mc') { if (phase === 'fb') next(); }
     else if (it.kind === 'type') { if (phase === 'ask') submit(); else next(); }
+    else if (it.kind === 'build') { if (phase === 'ask') checkBuild(); else next(); }
+    else if (it.kind === 'speak') { if (phase === 'ask') startRec(); else next(); }
   }
 
   function onKey(e) {
@@ -363,7 +486,7 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     const inInput = e.target && e.target.matches && e.target.matches('input,textarea');
     const k = e.key, kl = k.toLowerCase();
     if (inInput) {
-      if (e.altKey && kl === 'a') { e.preventDefault(); play(1); }
+      if (e.altKey && kl === 'a') { e.preventDefault(); play(); }
       else if (e.altKey && kl === 'h') { e.preventDefault(); hint(); }
       else if (k === 'Enter') { e.preventDefault(); primary(); }
       return;
@@ -371,13 +494,18 @@ export function runSession({ root, items, title = '', onFinish, backHref = '#/he
     if (finished) { if (k === 'Enter') primary(); return; }
     const it = cur(); if (!it) return;
     if (k === ' ' || k === 'Enter') { e.preventDefault(); primary(); }
+    else if (k === 'Backspace' && it.kind === 'build' && phase === 'ask') { built.pop(); render(); }
+    else if (it.kind === 'build' && phase === 'ask' && /^[1-9]$/.test(k)) {
+      const rest = it.tiles.map((_, q) => q).filter(q => !built.includes(q)); const q = rest[+k - 1];
+      if (q != null) { built.push(q); hintTile = -1; render(); }
+    }
     else if (/^[1-4]$/.test(k)) {
       const n = +k - 1;
       if (it.kind === 'card' && revealed) grade(n);
       else if (it.kind === 'mc' && phase === 'ask' && n < it.options.length) answerMc(n);
     }
-    else if (kl === 'a') play(1);
-    else if (kl === 's') play(.7);
+    else if (kl === 'a') play();
+    else if (kl === 's') play(true);
     else if (kl === 'h') hint();
     else if (kl === 't' && it.hideCtx) toggleCtx();
   }

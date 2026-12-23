@@ -1,32 +1,39 @@
 // Smarter Tagesplaner: "Heute dran" mit Carry-Over und variabler Dauer.
 import { Store, dayKey, addDays } from './storage.js';
 import { dueList } from './srs.js';
+import { nextStep, PHASES } from './course.js';
 
 export const DURATIONS = {
-  short:  { label: 'Kurz',        range: '3–5 Min.',   reviews: 6,  newWords: 2, modules: 0, drills: 1, carry: 1 },
-  normal: { label: 'Normal',      range: '10–12 Min.', reviews: 12, newWords: 4, modules: 1, drills: 1, carry: 2 },
-  long:   { label: 'Ausführlich', range: '20+ Min.',   reviews: 25, newWords: 8, modules: 2, drills: 2, carry: 3 },
+  short:  { label: 'Kurz',        range: '3–5 Min.',   reviews: 6,  newWords: 2, modules: 0, drills: 1, carry: 1, course: 1 },
+  normal: { label: 'Normal',      range: '10–12 Min.', reviews: 12, newWords: 4, modules: 1, drills: 1, carry: 2, course: 1 },
+  long:   { label: 'Ausführlich', range: '20+ Min.',   reviews: 25, newWords: 8, modules: 2, drills: 2, carry: 3, course: 2 },
 };
 
 const DRILLS = [
-  { key: 'typing', label: 'Tipp-Drill',          sub: 'Wörter & Digraphen (ij, ui, eu, oe, sch) tippen', href: '#/ueben/tippen',  ic: 'Aa', est: 2 },
-  { key: 'listen', label: 'Hör-Drill',           sub: 'Hören & das Richtige anklicken',                   href: '#/ueben/hoeren',  ic: '♪',  est: 2 },
-  { key: 'gap',    label: 'Lücken-Drill',        sub: 'Welcher Laut fehlt? ij · ui · eu · oe · sch',      href: '#/ueben/luecke',  ic: '__', est: 2 },
-  { key: 'mc',     label: 'Schnell-Drill',       sub: 'Mehrfachauswahl Niederländisch ⇄ Deutsch',         href: '#/ueben/mc',      ic: '1–4', est: 2 },
+  { key: 'typing', label: 'Tipp-Drill',     sub: 'Wörter & Digraphen (ij, ui, eu, oe, sch) tippen', href: '#/ueben/tippen',  ic: 'Aa',  est: 2 },
+  { key: 'listen', label: 'Hör-Drill',      sub: 'Hören & die Bedeutung wählen (normal oder langsam)', href: '#/ueben/hoeren', ic: '♪',   est: 2 },
+  { key: 'bauen',  label: 'Sätze bauen',    sub: 'Wörter in die richtige Reihenfolge bringen',       href: '#/ueben/bauen',   ic: '▦',   est: 3 },
+  { key: 'gap',    label: 'Lücken-Drill',   sub: 'Welcher Laut fehlt? ij · ui · eu · oe · ou/au',    href: '#/ueben/luecke',  ic: '__',  est: 2 },
+  { key: 'satz',   label: 'Lückensätze',    sub: 'Welches Wort passt in den Satz?',                  href: '#/ueben/satz',    ic: '…',   est: 3 },
+  { key: 'falsch', label: 'Falsche Freunde', sub: 'Wörter, die täuschen',                             href: '#/ueben/falsch',  ic: '≠',   est: 2 },
+  { key: 'sprechen', label: 'Sprech-Drill', sub: 'Nachsprechen mit Spracherkennung',                  href: '#/ueben/sprechen', ic: '🎤', est: 3 },
+  { key: 'mc',     label: 'Schnell-Drill',  sub: 'Mehrfachauswahl Niederländisch ⇄ Deutsch',         href: '#/ueben/mc',      ic: '1–4', est: 2 },
 ];
-const ICON = { srs: '↻', new: '+', scenario: '◎' };
+const ICON = { srs: '↻', new: '+', scenario: '◎', course: '▤' };
+const PEST = { lesson: 5, words: 4, practice: 5, test: 4 };
 
 function withHref(t) {
   if (t.type === 'srs') t.href = `#/ueben/srs?n=${t.n}&task=${encodeURIComponent(t.id)}`;
   else if (t.type === 'new') t.href = `#/ueben/neu?n=${t.n}&task=new`;
+  else if (t.type === 'course') t.href = t.phase === 'lesson' ? `#/kurs/${t.ref}?task=${encodeURIComponent(t.id)}` : `#/kurs/${t.ref}/${t.phase}?task=${encodeURIComponent(t.id)}`;
   else if (t.type === 'scenario') t.href = `#/szenario/${t.ref}?task=${encodeURIComponent(t.id)}`;
   else if (t.type === 'drill') {
-    const d = DRILLS.find(x => x.key === t.ref);
+    const d = t.ref === 'schwach' ? { href: '#/ueben/schwach' } : DRILLS.find(x => x.key === t.ref);
     t.href = d.href + `?task=${encodeURIComponent(t.id)}`;
   }
   return t;
 }
-export const taskIcon = t => t.type === 'drill' ? DRILLS.find(d => d.key === t.ref).ic : ICON[t.type];
+export const taskIcon = t => t.type === 'drill' ? (t.ref === 'schwach' ? '↺' : (DRILLS.find(d => d.key === t.ref) || {}).ic || '•') : ICON[t.type] || '•';
 
 /** Erstellt (oder aktualisiert) den Plan für heute. ctx: {scenarios:[]} */
 export function ensurePlan(ctx, { force = false } = {}) {
@@ -45,6 +52,17 @@ export function ensurePlan(ctx, { force = false } = {}) {
   for (let i = 1; i <= parts; i++) {
     const n = Math.min(cfg.reviews, due - (i - 1) * cfg.reviews);
     tasks.push({ id: 'srs:' + i, type: 'srs', label: 'Fällige Wiederholungen', sub: `${n} Karten${due > cfg.reviews ? ` · Teil ${i}/${Math.ceil(due / cfg.reviews)}` : ''}`, n, est: Math.max(1, Math.round(n * 0.25)) });
+  }
+
+  // 1b) Kurs: nächster Schritt der Lernreise
+  const step = (ctx.units || []).length ? nextStep(ctx, st) : null;
+  if (step) {
+    const order = ['lesson', 'words', 'practice', 'test'];
+    const ph = [step.phase, ...(cfg.course > 1 ? [order[order.indexOf(step.phase) + 1]] : [])].filter(Boolean);
+    ph.forEach(phase => {
+      const lab = PHASES.find(x => x.key === phase);
+      tasks.push({ id: `course:${step.unit.id}:${phase}`, type: 'course', ref: step.unit.id, phase, label: `Kurs: ${step.unit.title}`, sub: `${lab.label} – ${lab.sub}`, est: PEST[phase] });
+    });
   }
 
   // 2) Carry-Over: unerledigte Nicht-SRS-Aufgaben der letzten 7 Tage (dedupliziert, begrenzt)
@@ -76,7 +94,9 @@ export function ensurePlan(ctx, { force = false } = {}) {
   // 4) Neue Wörter (nur wenn der Rückstand nicht schon erschlägt)
   if (due <= cfg.reviews * 2) tasks.push({ id: 'new', type: 'new', label: 'Neue Wörter', sub: `${cfg.newWords} neue Wörter, häufigste zuerst`, n: cfg.newWords, est: 3 });
 
-  // 5) Schnell-Drills (rotierend)
+  // 5) Schnell-Drills (rotierend); Schwächen-Drill, wenn genug Fehler gesammelt
+  const weakN = Object.values(st.reviews).filter(r => (r.lapses || 0) > 0).length;
+  if (weakN >= 4 && dayNum(today) % 2 === 0) tasks.push({ id: 'drill:schwach', type: 'drill', ref: 'schwach', label: 'Schwächen üben', sub: 'Wörter, bei denen du öfter falsch lagst', est: 3 });
   for (let i = 0; i < cfg.drills; i++) {
     const d = DRILLS[(dayNum(today) + i) % DRILLS.length];
     const id = 'drill:' + d.key;
@@ -85,7 +105,10 @@ export function ensurePlan(ctx, { force = false } = {}) {
     tasks.push({ id, type: 'drill', ref: d.key, label: d.label, sub: d.sub, est: d.est });
   }
 
-  tasks.forEach(t => { t.done = doneIds.has(t.id); withHref(t); });
+  tasks.forEach(t => { t.done = doneIds.has(t.id); });
+  // Bereits erledigte Aufgaben bleiben sichtbar, auch wenn der Plan neu berechnet wird
+  (existing ? existing.tasks : []).forEach(t => { if (t.done && !tasks.some(x => x.id === t.id)) tasks.push({ ...t }); });
+  tasks.forEach(withHref);
   const plan = { day: today, duration: dur, tasks, updated_at: Date.now() };
   Store.savePlan(plan);
   return plan;
